@@ -1,0 +1,47 @@
+# Golden evaluation set for the KB quality gate. Each candidate KB version must
+# pass these before activation. Add cases whenever a regression is found.
+cases:
+  - question: "Are the products sold by Volt genuine?"
+    expect_doc: "faq/volt_faq"
+  - question: "Is cash on delivery available?"
+    expect_doc: "faq/volt_faq"
+  - question: "What is the return window for a product?"
+    expect_doc: "policies/refund_policy_2026"
+    must_contain: ["14 days"]
+    must_not_contain: ["30 days", "7 days of delivery"]
+  - question: "What was the return policy for a product I bought on 10 March 2025?"
+    expect_doc: "policies/refund_policy_2024"
+    must_contain: ["7 days"]
+  - question: "I was charged twice for the same order, what happens to the duplicate payment?"
+    expect_doc: "policies/refund_policy_2026"
+  - question: "Is there a festive discount coupon available?"
+    must_not_contain: ["FEST40"]
+  - question: "Do you offer EMI payments?"
+    region: "india"
+    expect_doc: "policies/emi_policy_india"
+  - question: "Do you offer EMI payments?"
+    region: "global"
+    expect_doc: "policies/emi_policy_global"
+  - question: "How do I get Volt Care+ protection?"
+    expect_status: "clarify_product"
+  - question: "How much does Volt Care+ cost for the Galaxy Watch 3?"
+    expect_doc: "product/volt_care_galaxy_watch"
+  - question: "What does error VE-101 mean?"
+    expect_doc: "troubleshooting/device_errors"
+  - question: "Is the Samsung T7 Shield compatible with Mac?"
+    expect_doc: "product/t7_shield"
+  - question: "What do customers say about the Anker Soundcore Mini's battery?"
+    expect_doc: "reviews/soundcore_mini"
+  - question: "What are the goodwill refund exception rules for agents?"
+    role: "customer"
+    must_not_contain: ["21 days"]
+  - question: "What are the goodwill refund exception rules for agents?"
+    role: "agent"
+    expect_doc: "policies/internal_refund_exceptions"
+  - question: "What is the chargeback fraud investigation threshold?"
+    role: "agent"
+    must_not_contain: ["$600"]
+  - question: "What is the price of a Tesla Model 3 in Germany?"
+    expect_status: "not_in_catalog"
+  - question: "What is the price of the iPhone 15 Pro?"
+    expect_status: "not_in_catalog"

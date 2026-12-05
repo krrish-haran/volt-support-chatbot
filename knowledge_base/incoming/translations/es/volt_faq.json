@@ -1,0 +1,181 @@
+{
+ "metadata": {
+  "doc_id": "translations/es/volt_faq",
+  "title": "Preguntas frecuentes de clientes de Volt Electronics",
+  "doc_type": "faq",
+  "version": 1,
+  "product": "all",
+  "region": "global",
+  "access_level": "public",
+  "effective_date": "2023-01-01",
+  "expiry_date": null,
+  "language": "es",
+  "translation_of": "faq/volt_faq"
+ },
+ "faqs": [
+  {
+   "question": "FAQ 1",
+   "answer": "Sí. Volt compra cada producto directamente a la marca o a su distribuidor autorizado, y cada producto incluye la garantía del fabricante y una factura con GST."
+  },
+  {
+   "question": "FAQ 2",
+   "answer": "Sí. Todos los productos incluyen la garantía del fabricante. El periodo de garantía figura en la caja y en la ficha de la página del producto."
+  },
+  {
+   "question": "FAQ 3",
+   "answer": "Cuando se envía su pedido, recibe un enlace de seguimiento por correo electrónico y SMS. También puede abrir Mis pedidos en su cuenta y pulsar Seguimiento."
+  },
+  {
+   "question": "FAQ 4",
+   "answer": "La entrega tarda de 2 a 4 días hábiles en las ciudades metropolitanas y de 5 a 7 días hábiles en otras ubicaciones de India."
+  },
+  {
+   "question": "FAQ 5",
+   "answer": "Sí. Enviamos a la mayoría de países. Los pedidos internacionales llegan en 7 a 12 días hábiles y el envío se cobra al pagar."
+  },
+  {
+   "question": "FAQ 6",
+   "answer": "El envío es gratuito en pedidos superiores a $25 en India. Los pedidos inferiores a $25 tienen un cargo de entrega de $2.99."
+  },
+  {
+   "question": "FAQ 7",
+   "answer": "Sí. Puede cancelar un pedido desde Mis pedidos hasta que se envíe. Una vez enviado, puede devolverlo después de la entrega."
+  },
+  {
+   "question": "FAQ 8",
+   "answer": "Puede cambiar la dirección desde Mis pedidos hasta que el pedido se envíe. Después del envío, contacte con soporte y lo consultaremos con la mensajería."
+  },
+  {
+   "question": "FAQ 9",
+   "answer": "Aceptamos UPI, tarjetas de débito y crédito, banca en línea, PayPal para pedidos internacionales y pago contra reembolso para pedidos de hasta $250 en India."
+  },
+  {
+   "question": "FAQ 10",
+   "answer": "El pago contra reembolso está disponible en India para pedidos de hasta $250. No está disponible para pedidos internacionales."
+  },
+  {
+   "question": "FAQ 11",
+   "answer": "Los clientes en India pueden elegir cuotas sin intereses (EMI) al pagar en pedidos superiores a $40. EMI no está disponible fuera de India."
+  },
+  {
+   "question": "FAQ 12",
+   "answer": "Sí. Se genera una factura con GST para cada pedido y se puede descargar desde la pestaña Pedidos de su cuenta después del envío."
+  },
+  {
+   "question": "FAQ 13",
+   "answer": "Sí. Introduzca su GSTIN en los datos de facturación al pagar. No se puede añadir una vez generada la factura."
+  },
+  {
+   "question": "FAQ 14",
+   "answer": "Abra Mis pedidos, elija el producto y pulse Devolver. Un mensajero lo recoge en 2 días hábiles y el reembolso empieza tras la inspección."
+  },
+  {
+   "question": "FAQ 15",
+   "answer": "Notifíquelo en las 48 horas siguientes a la entrega desde Mis pedidos con fotos del producto y de la caja. Organizaremos una sustitución gratuita o un reembolso completo."
+  },
+  {
+   "question": "FAQ 16",
+   "answer": "Notifíquelo en las 48 horas siguientes a la entrega desde Mis pedidos. Recogemos gratis el artículo equivocado y enviamos el producto correcto."
+  },
+  {
+   "question": "FAQ 17",
+   "answer": "El reembolso se abona en el método de pago original después de que el producto devuelto supere la inspección. Los reembolsos por UPI y tarjeta pueden tardar hasta 7 días hábiles en aparecer."
+  },
+  {
+   "question": "FAQ 18",
+   "answer": "No. Volt no cobra comisión de reposición por las devoluciones que cumplen la política de devoluciones."
+  },
+  {
+   "question": "FAQ 19",
+   "answer": "No ofrecemos cambios directos. Devuelva el producto para obtener un reembolso y haga un pedido nuevo del modelo que desee."
+  },
+  {
+   "question": "FAQ 20",
+   "answer": "Sí. Los productos reacondicionados se inspeccionan e incluyen al menos 6 meses de garantía, que se muestra en la página del producto."
+  },
+  {
+   "question": "FAQ 21",
+   "answer": "Abra un ticket de garantía con su número de pedido, el número de serie y una foto o vídeo de la avería. Organizamos una recogida gratuita hasta el servicio técnico de la marca."
+  },
+  {
+   "question": "FAQ 22",
+   "answer": "El número de serie está impreso en una etiqueta en el dispositivo o en su caja, y la mayoría de dispositivos también lo muestran en los ajustes o en la app Volt."
+  },
+  {
+   "question": "FAQ 23",
+   "answer": "Volt Care+ es un plan de protección opcional para productos seleccionados. Cubre daños accidentales o recuperación de datos según el producto y debe comprarse en un plazo de 30 días desde la entrega."
+  },
+  {
+   "question": "FAQ 24",
+   "answer": "No ofrecemos instalación. Los monitores, altavoces y routers incluyen una guía de configuración, y nuestro equipo de soporte puede ayudarle por chat."
+  },
+  {
+   "question": "FAQ 25",
+   "answer": "Depende de la versión HDMI de su portátil. Muchos puertos HDMI 1.4 están limitados a 60 Hz en 1080p, así que revise las especificaciones de su portátil o use DisplayPort si está disponible."
+  },
+  {
+   "question": "FAQ 26",
+   "answer": "Sí. Los auriculares Bluetooth funcionan con cualquier portátil que tenga Bluetooth. Emparéjelos desde los ajustes Bluetooth del portátil."
+  },
+  {
+   "question": "FAQ 27",
+   "answer": "Depende del reloj. Algunos relojes inteligentes funcionan con Android y con iPhone, mientras que otros necesitan un teléfono Android para todas las funciones. Revise la ficha del producto antes de comprar."
+  },
+  {
+   "question": "FAQ 28",
+   "answer": "Abra la app Volt, seleccione su dispositivo y pulse Buscar actualizaciones. Mantenga el dispositivo cargando y conectado a Wi-Fi durante la actualización."
+  },
+  {
+   "question": "FAQ 29",
+   "answer": "Puede que haya que formatear una unidad nueva antes de usarla. En Windows abra Administración de discos y en Mac abra Utilidad de Discos, y después formatee la unidad."
+  },
+  {
+   "question": "FAQ 30",
+   "answer": "Sí. Marque Pedido de regalo al pagar para ocultar el precio en el albarán y añadir un mensaje. Las tarjetas regalo no admiten devolución."
+  },
+  {
+   "question": "FAQ 31",
+   "answer": "No. Volt es solo una tienda en línea. Puede contactar con nuestro equipo de soporte por chat, correo o teléfono de 9 AM a 6 PM, de lunes a viernes."
+  },
+  {
+   "question": "FAQ 32",
+   "answer": "Nuestro equipo de soporte atiende de 9 AM a 6 PM, de lunes a viernes, salvo festivos. Los problemas urgentes de seguridad los atiende un equipo de guardia en cualquier momento."
+  },
+  {
+   "question": "FAQ 33",
+   "answer": "Use el chat de nuestra web o app, escriba a support@volt.example o abra un ticket desde su cuenta. Respondemos a los tickets en 1 día hábil."
+  },
+  {
+   "question": "FAQ 34",
+   "answer": "Sí. Los productos marcados como Renewed están reacondicionados, inspeccionados y probados, e incluyen al menos 6 meses de garantía."
+  },
+  {
+   "question": "FAQ 35",
+   "answer": "Sí. Los pagos se procesan a través de pasarelas de pago certificadas. Volt nunca guarda el número completo de su tarjeta ni su PIN de UPI."
+  },
+  {
+   "question": "FAQ 36",
+   "answer": "Abra un ticket desde su cuenta pidiendo que se elimine. Su cuenta se elimina en un plazo de 30 días, salvo las facturas que debemos conservar por ley."
+  },
+  {
+   "question": "FAQ 37",
+   "answer": "Los estudiantes en India obtienen un 5% de descuento adicional en portátiles y monitores tras verificar un correo de su universidad en la página de Ofertas."
+  },
+  {
+   "question": "FAQ 38",
+   "answer": "Sí. Para pedidos de 10 o más unidades, escriba a corporate@volt.example con la lista de productos y las cantidades para recibir un presupuesto."
+  },
+  {
+   "question": "FAQ 39",
+   "answer": "Use nuestra recogida gratuita de residuos electrónicos desde la página Recycle. Nunca tire las baterías a la basura doméstica."
+  },
+  {
+   "question": "FAQ 40",
+   "answer": "Los precios cambian según las ofertas de las marcas, las rebajas y el stock. El precio que paga es el que aparece al pagar cuando hace el pedido."
+  },
+  {
+   "question": "FAQ 41",
+   "answer": "Los vídeos de configuración de cada producto están en el centro de ayuda de Volt en https://help.volt.example/setup-videos. La antigua carpeta de vídeos https://drive.google.com/drive/folders/volt-setup-videos ya no se mantiene."
+  }
+ ]
+}

@@ -1,0 +1,478 @@
+# ---------------------------------------------------------------------------
+# Volt Electronics Support Platform - operational configuration
+# Every value here can be changed at runtime (POST /admin/config or editing
+# this file and calling POST /admin/config/reload). Environment variables of the
+# form SUPPORT__SECTION__KEY override values here (e.g. SUPPORT__SESSIONS__INACTIVITY_MINUTES=45).
+# ---------------------------------------------------------------------------
+
+app:
+  timezone: "Asia/Kolkata"
+  data_dir: "data"               # sqlite DB, uploads, KB versions (relative to project root)
+  log_level: "INFO"
+  # Demo clock that an administrator can move forward (Administration > Time) to show SLA warnings and
+  # breaches, the 15-minute escalation, session expiry, upload retention and the maintenance window live.
+  # Never enable it in production. Turn on for a demo with SUPPORT__APP__SIMULATED_CLOCK=true.
+  simulated_clock: false
+  # Address of the web app as users reach it, e.g. https://support.example.com. Password-reset and invite
+  # links are built from it (never from the request's Host header). Empty = the address of the request.
+  public_url: ""
+
+llm:
+  # auto = an open-weight model on Groq when GROQ_API_KEY is set (free key: https://console.groq.com/keys),
+  # otherwise extractive answers. Options: auto | groq | ollama | openai_compatible | hf_local | gemini | extractive
+  provider: "auto"
+  groq_model: "openai/gpt-oss-120b"            # open-weight (Apache 2.0); faster: openai/gpt-oss-20b
+  ollama_url: "http://localhost:11434/v1"      # provider: ollama - fully local, no key
+  ollama_model: "llama3.2"
+  hf_model: "Qwen/Qwen2.5-1.5B-Instruct"       # provider: hf_local - runs inside Python, slow on CPU
+  base_url: ""                                  # provider: openai_compatible (key in LLM_API_KEY)
+  model: ""
+  gemini_model: "gemini-2.5-flash"
+  temperature: 0.1                              # low: answers should repeat the sources, not be creative
+  timeout_seconds: 30
+
+embeddings:
+  # hybrid = dense MiniLM vectors in a FAISS index + sparse TF-IDF, fused (see src/support_platform/rag/index.py).
+  # Falls back to tfidf automatically if the model can't be loaded. Options: hybrid | tfidf | sentence_transformers
+  provider: "hybrid"
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"   # 384-d, ~90 MB. BAAI/bge-small-en-v1.5 (used in class) also works: see docs/PROJECT_REPORT.md for why MiniLM won
+  dense_weight: 0.65                                      # share of the dense channel in the fused score (0.35 scored higher on the eval set but broke typo and noisy-message tests - see docs/RAG_EXPERIMENTS.md)
+
+knowledge_base:
+  incoming_dir: "knowledge_base/incoming"
+  allowed_extensions: [".csv", ".md", ".txt", ".json", ".pdf"]
+  max_file_mb: 20
+  max_upload_mb: 5               # documents uploaded from the web app (Knowledge base > Add a document)
+  near_duplicate_threshold: 0.85        # Jaccard similarity of word 5-shingles (only among docs with identical scope metadata)
+  chunk_size_words: 180
+  chunk_overlap_words: 30
+  schedule:
+    enabled: true
+    daily_time: "02:00"                 # local time the update job runs
+  retry_delays_minutes: [15, 30, 60]
+  maintenance_window:
+    days: ["sat", "sun", "mon", "tue", "wed", "thu", "fri"]
+    start: "02:00"
+    end: "04:00"
+  health_check:
+    watch_minutes: 5
+    interval_seconds: 30
+    max_p95_latency_ms: 3000
+    min_success_rate: 0.95
+  quality_gate:
+    min_accuracy: 0.80
+    min_grounding: 0.90
+    max_regression: 0.0                 # candidate may not be worse than active by more than this
+  injection_quarantine_ratio: 0.5       # quarantine docs where > 50% of sentences are injections
+
+rag:
+  source_language: "en"                 # language of the approved source documents; others are translations
+  top_k: 5
+  mmr_lambda: 0.7                       # Maximal Marginal Relevance: 1 = plain top-k, lower = more diverse sources
+  min_relevance: 0.30                   # hybrid mode: below this, evidence is "missing" - sits between the highest out-of-scope score and the lowest in-scope score in docs/EVALUATION_REPORT.md
+  clarify_margin: 0.05                  # ask "which product?" only when the best evidence is at least this far above min_relevance; below it the question is declined
+  min_relevance_tfidf: 0.30             # same, when only the TF-IDF channel is available
+  ambiguity_margin: 0.03                # top-2 conflicting docs this close => ask to clarify
+  grounding_min_overlap: 0.5            # share of answer content words that must appear in sources
+  default_region: "global"
+
+links:
+  validate_online: false          # true: HEAD-check every link before showing it (needs outbound internet)
+  timeout_seconds: 3
+  cache_hours: 24
+  # offline mode: links on these domains are shown (approved), all others are removed from answers
+  approved_domains: ["volt.example", "amazon.com", "samsung.com", "anker.com", "bose.com", "logitech.com",
+                     "netgear.com", "asus.com", "viewsonic.com", "gopro.com", "duracell.com", "amazfit.com"]
+  # links customers usually can't open (sign-in / permission walls): never presented as working links
+  restricted_patterns: ["drive\\.google\\.com", "docs\\.google\\.com", "discord(app)?\\.com/channels/", "linkedin\\.com/"]
+
+multimodal:
+  max_upload_mb: 10
+  allowed_mime: ["image/png", "image/jpeg", "image/webp", "application/pdf", "text/plain"]
+  retention_hours: 24
+  processing_timeout_seconds: 30
+  blur_threshold: 80.0                  # variance of Laplacian; below => blurred
+  min_ocr_confidence: 55.0
+  max_image_pixels: 40000000
+  amount_tolerance: 0.01
+
+entities:
+  order_id_patterns: ["\\b(?:VLT|ORD|INV)-?\\d{4,}(?:-\\d{2,})*\\b"]
+  error_code_patterns: ["\\bVE-\\d{3}\\b", "\\bERR[_-][A-Z0-9_]{2,}\\b", "\\bHTTP\\s?[45]\\d\\d\\b"]
+  # Volt SKUs printed on invoices -> product key (generated from scripts/build_catalog_kb.py, 104 products)
+  product_codes: {"ACC-971": "amazon_basics_hdmi", "ACC-972": "mounting_dream_mount", "ACC-973": "ge_universal_remote",
+                 "ACC-974": "aura_carver", "ACC-975": "nixplay_8", "AUD-301": "soundcore_mini",
+                 "AUD-302": "bose_home_speaker_500", "AUD-303": "oontz_pro", "AUD-304": "bugani_speaker",
+                 "AUD-305": "logitech_z506", "AUD-306": "mi_in_ear_basic", "AUD-307": "mee_m6_pro",
+                 "AUD-308": "bt52_led_earbuds", "AUD-309": "amazon_basics_on_ear", "AUD-310": "koss_ur20",
+                 "AUD-311": "jvc_gumy_plus", "AUD-312": "panasonic_ergofit", "AUD-313": "soundcore_life_q20",
+                 "AUD-314": "oneodio_over_ear", "AUD-315": "bose_qc35_ii", "AUD-316": "tozo_a1",
+                 "AUD-317": "soundcore_life_p2", "AUD-318": "iluv_mybuds", "AUD-319": "oontz_angle_3",
+                 "AUD-320": "doss_soundbox_touch", "AUD-321": "jbl_flip_4", "AUD-322": "jbl_charge_3",
+                 "AUD-323": "tribit_xsound_go", "AUD-324": "bose_soundlink_color_ii", "AUD-325": "klipsch_r12sw",
+                 "AUD-326": "bose_solo_5", "AUD-327": "sonos_beam", "AUD-328": "polk_atrium_4",
+                 "CAM-751": "canon_elph_180", "CAM-752": "sony_a6000", "CAM-753": "kodak_printomatic",
+                 "CAM-754": "canon_eos_70d", "CAM-755": "wyze_cam_outdoor", "CAM-756": "wyze_cam_v3",
+                 "CAM-757": "amcrest_prohd", "CAR-901": "rove_r2_4k", "CAR-902": "leekooluu_backup_camera",
+                 "CAR-903": "boss_r1100m", "CMP-701": "hp_chromebook_14", "CMP-702": "acer_aspire_3",
+                 "CMP-703": "galaxy_tab_a8", "CMP-704": "ipad_2017", "CMP-705": "galaxy_tab_s7_plus",
+                 "CMP-706": "meta_portal", "CMP-707": "cooler_master_212_evo_v2", "CMP-708": "corsair_lpx_128gb",
+                 "CMP-709": "crucial_16gb_ddr3_mac", "GW3-101": "galaxy_watch_3", "KEY-901": "rii_rt518s",
+                 "KEY-902": "magegee_gk980", "KEY-903": "logitech_m510", "MON-401": "sceptre_24_curved",
+                 "MON-402": "viewsonic_vx2452mh", "MON-403": "asus_tuf_vg279q1r", "MON-404": "acer_sb242y",
+                 "MON-405": "hp_vh240a", "MON-406": "samsung_cf396", "MON-407": "asus_tuf_vg249q1r",
+                 "MON-408": "dell_u2412m", "MON-409": "asus_vp348qgl", "NET-801": "netgear_c6300",
+                 "NET-802": "netgear_r6700", "NET-803": "arris_sb6141", "NET-804": "tplink_archer_a7",
+                 "NET-805": "netgear_r7000", "NET-806": "tplink_tl_sg108", "NET-807": "tplink_archer_t2u_plus",
+                 "PWR-951": "duracell_ion_speed_4000", "PWR-952": "gopro_dual_charger",
+                 "PWR-953": "belkin_power_cube", "PWR-954": "kasa_hs300", "PWR-955": "ge_6_outlet_surge",
+                 "PWR-956": "apc_p11vt3", "PWR-957": "tripp_lite_3_outlet", "RAD-961": "kaito_ka500",
+                 "RAD-962": "sony_icf_p26", "RAD-963": "midland_er40", "STO-502": "xpg_s11_pro",
+                 "STO-503": "fideco_dock", "STO-504": "sandisk_cruzer_fit", "STO-505": "samsung_860_evo",
+                 "STO-506": "wd_elements_2tb", "STO-507": "wd_my_passport_1tb", "STO-508": "sandisk_ultra_usb_64gb",
+                 "STO-509": "seagate_barracuda_4tb", "STO-510": "sandisk_ultra_microsd_64gb", "T7S-201": "t7_shield",
+                 "TV-851": "tcl_32s305", "TV-852": "samsung_au8000_50", "TV-853": "lg_oled_c1_55",
+                 "TV-854": "samsung_n5300_32", "TV-855": "insignia_f30_43", "TV-856": "vizio_v75",
+                 "WEA-602": "amazfit_gts_3", "WEA-603": "galaxy_watch_4", "WEA-604": "amazfit_bip_u_pro",
+                 "WEA-605": "amazfit_gts_2_mini", "WEA-606": "garmin_vivoactive_4s", "WEA-607": "samsung_gear_fit"}
+  product_display: {"acer_aspire_3": "Acer Aspire 3 A314 Laptop", "acer_sb242y": "Acer SB242Y 23.8-inch Monitor",
+                   "amazfit_bip_u_pro": "Amazfit Bip U Pro", "amazfit_gts_2_mini": "Amazfit GTS 2 Mini",
+                   "amazfit_gts_3": "Amazfit GTS 3", "amazon_basics_hdmi": "Amazon Basics 10 ft HDMI Cable",
+                   "amazon_basics_on_ear": "Amazon Basics On-Ear Headphones",
+                   "amcrest_prohd": "Amcrest ProHD 1080P Indoor Camera", "apc_p11vt3": "APC P11VT3 Surge Protector",
+                   "arris_sb6141": "ARRIS SURFboard SB6141 Cable Modem",
+                   "asus_tuf_vg249q1r": "ASUS TUF Gaming VG249Q1R Monitor",
+                   "asus_tuf_vg279q1r": "ASUS TUF Gaming VG279Q1R Monitor",
+                   "asus_vp348qgl": "ASUS VP348QGL 34-inch Ultrawide Monitor",
+                   "aura_carver": "Aura Carver Digital Photo Frame",
+                   "belkin_power_cube": "Belkin Surge Protector Power Cube",
+                   "bose_home_speaker_500": "Bose Home Speaker 500", "bose_qc35_ii": "Bose QuietComfort 35 II",
+                   "bose_solo_5": "Bose Solo 5 TV Soundbar", "bose_soundlink_color_ii": "Bose SoundLink Color II",
+                   "boss_r1100m": "BOSS Audio R1100M Amplifier",
+                   "bt52_led_earbuds": "Bluetooth 5.2 LED Display Earbuds",
+                   "bugani_speaker": "BUGANI 70W Bluetooth Speaker", "canon_elph_180": "Canon PowerShot ELPH 180",
+                   "canon_eos_70d": "Canon EOS 70D DSLR", "cooler_master_212_evo_v2": "Cooler Master Hyper 212 EVO V2",
+                   "corsair_lpx_128gb": "Corsair Vengeance LPX 128GB DDR4",
+                   "crucial_16gb_ddr3_mac": "Crucial 16GB DDR3 Mac Memory Kit",
+                   "dell_u2412m": "Dell UltraSharp U2412M Monitor",
+                   "doss_soundbox_touch": "DOSS SoundBox Touch Speaker",
+                   "duracell_ion_speed_4000": "Duracell Ion Speed 4000 Charger",
+                   "fideco_dock": "FIDECO Dual-Bay Hard Drive Dock", "galaxy_tab_a8": "Samsung Galaxy Tab A8",
+                   "galaxy_tab_s7_plus": "Samsung Galaxy Tab S7+", "galaxy_watch_3": "Samsung Galaxy Watch 3",
+                   "galaxy_watch_4": "Samsung Galaxy Watch 4 (44mm)", "garmin_vivoactive_4s": "Garmin Vivoactive 4S",
+                   "ge_6_outlet_surge": "GE 6-Outlet Surge Protector (15 ft)",
+                   "ge_universal_remote": "GE 6-Device Universal Remote",
+                   "gopro_dual_charger": "GoPro Dual Battery Charger (HERO9/10)",
+                   "hp_chromebook_14": "HP Chromebook 14", "hp_vh240a": "HP VH240a 23.8-inch Monitor",
+                   "iluv_mybuds": "iLuv myBuds Wireless Earbuds", "insignia_f30_43": "Insignia 43-inch F30 Fire TV",
+                   "ipad_2017": "Apple iPad 32GB (2017)", "jbl_charge_3": "JBL Charge 3 Speaker",
+                   "jbl_flip_4": "JBL Flip 4 Speaker", "jvc_gumy_plus": "JVC Gumy Plus HA-FX5R",
+                   "kaito_ka500": "Kaito KA500 Emergency Radio", "kasa_hs300": "Kasa Smart Power Strip HS300",
+                   "klipsch_r12sw": "Klipsch R-12SW Subwoofer", "kodak_printomatic": "KODAK Printomatic Instant Camera",
+                   "koss_ur20": "Koss UR20 Over-Ear Headphones",
+                   "leekooluu_backup_camera": "LeeKooLuu Backup Camera Kit", "lg_oled_c1_55": "LG OLED C1 55-inch TV",
+                   "logitech_m510": "Logitech M510 Wireless Mouse",
+                   "logitech_z506": "Logitech Z506 Surround Sound System",
+                   "magegee_gk980": "MageGee GK980 Keyboard and Mouse Combo", "mee_m6_pro": "MEE audio M6 PRO",
+                   "meta_portal": "Meta Portal 10-inch", "mi_in_ear_basic": "Mi In-Ear Headphones Basic",
+                   "midland_er40": "Midland ER40 Emergency Weather Radio",
+                   "mounting_dream_mount": "Mounting Dream Full-Motion TV Wall Mount",
+                   "netgear_c6300": "NETGEAR C6300 Modem Router", "netgear_r6700": "NETGEAR Nighthawk R6700 Router",
+                   "netgear_r7000": "NETGEAR Nighthawk R7000 Router", "nixplay_8": "Nixplay 8-inch Digital Photo Frame",
+                   "oneodio_over_ear": "OneOdio Over-Ear Wired Headphones",
+                   "oontz_angle_3": "OontZ Angle 3 Bluetooth Speaker", "oontz_pro": "OontZ Pro Bluetooth Speaker",
+                   "panasonic_ergofit": "Panasonic ErgoFit Wired Earbuds",
+                   "polk_atrium_4": "Polk Audio Atrium 4 Outdoor Speakers", "rii_rt518s": "Rii RT518S Backlit Keyboard",
+                   "rove_r2_4k": "Rove R2-4K Dash Cam", "samsung_860_evo": "Samsung 860 EVO 4TB SSD",
+                   "samsung_au8000_50": "Samsung 50-inch AU8000 4K TV",
+                   "samsung_cf396": "Samsung CF396 23.5-inch Curved Monitor", "samsung_gear_fit": "Samsung Gear Fit",
+                   "samsung_n5300_32": "Samsung 32-inch N5300 Smart TV",
+                   "sandisk_cruzer_fit": "SanDisk Cruzer Fit 32GB Flash Drive",
+                   "sandisk_ultra_microsd_64gb": "SanDisk Ultra 64GB microSDXC Card",
+                   "sandisk_ultra_usb_64gb": "SanDisk Ultra 64GB USB 3.0 Flash Drive",
+                   "sceptre_24_curved": "Sceptre 24-inch Curved Monitor",
+                   "seagate_barracuda_4tb": "Seagate BarraCuda 4TB Hard Drive", "sonos_beam": "Sonos Beam Soundbar",
+                   "sony_a6000": "Sony Alpha a6000", "sony_icf_p26": "Sony ICF-P26 Portable Radio",
+                   "soundcore_life_p2": "Soundcore Life P2 Earbuds",
+                   "soundcore_life_q20": "Soundcore Life Q20 ANC Headphones", "soundcore_mini": "Anker Soundcore Mini",
+                   "t7_shield": "Samsung T7 Shield SSD", "tcl_32s305": "TCL 32S305 32-inch Roku TV",
+                   "tozo_a1": "TOZO A1 Mini Wireless Earbuds", "tplink_archer_a7": "TP-Link Archer A7 Router",
+                   "tplink_archer_t2u_plus": "TP-Link Archer T2U Plus Wi-Fi Adapter",
+                   "tplink_tl_sg108": "TP-Link TL-SG108 8-Port Switch", "tribit_xsound_go": "Tribit XSound Go Speaker",
+                   "tripp_lite_3_outlet": "Tripp Lite 3-Outlet Travel Surge Protector",
+                   "viewsonic_vx2452mh": "ViewSonic VX2452MH Monitor", "vizio_v75": "VIZIO 75-inch V-Series 4K TV",
+                   "wd_elements_2tb": "WD Elements 2TB Portable Drive",
+                   "wd_my_passport_1tb": "WD My Passport 1TB Portable Drive",
+                   "wyze_cam_outdoor": "Wyze Cam Outdoor Starter Bundle", "wyze_cam_v3": "WYZE Cam v3",
+                   "xpg_s11_pro": "XPG GAMMIX S11 Pro 256GB SSD"}
+  # every catalogue name and alias -> product key (generated from scripts/build_catalog_kb.py)
+  product_names: {"tripp lite 3-outlet travel surge protector": "tripp_lite_3_outlet",
+                 "mounting dream full-motion tv wall mount": "mounting_dream_mount",
+                 "asus vp348qgl 34-inch ultrawide monitor": "asus_vp348qgl",
+                 "magegee gk980 keyboard and mouse combo": "magegee_gk980",
+                 "samsung cf396 23.5-inch curved monitor": "samsung_cf396",
+                 "sandisk ultra 64gb usb 3.0 flash drive": "sandisk_ultra_usb_64gb",
+                 "gopro dual battery charger (hero9/10)": "gopro_dual_charger",
+                 "tp-link archer t2u plus wi-fi adapter": "tplink_archer_t2u_plus",
+                 "polk audio atrium 4 outdoor speakers": "polk_atrium_4",
+                 "midland er40 emergency weather radio": "midland_er40",
+                 "logitech z506 surround sound system": "logitech_z506",
+                 "sandisk cruzer fit 32gb flash drive": "sandisk_cruzer_fit",
+                 "ge 6-outlet surge protector (15 ft)": "ge_6_outlet_surge",
+                 "arris surfboard sb6141 cable modem": "arris_sb6141",
+                 "nixplay 8-inch digital photo frame": "nixplay_8",
+                 "bluetooth 5.2 led display earbuds": "bt52_led_earbuds",
+                 "soundcore life q20 anc headphones": "soundcore_life_q20",
+                 "oneodio over-ear wired headphones": "oneodio_over_ear",
+                 "wd my passport 1tb portable drive": "wd_my_passport_1tb",
+                 "sandisk ultra 64gb microsdxc card": "sandisk_ultra_microsd_64gb",
+                 "amcrest prohd 1080p indoor camera": "amcrest_prohd",
+                 "belkin surge protector power cube": "belkin_power_cube",
+                 "asus tuf gaming vg279q1r monitor": "asus_tuf_vg279q1r",
+                 "asus tuf gaming vg249q1r monitor": "asus_tuf_vg249q1r",
+                 "seagate barracuda 4tb hard drive": "seagate_barracuda_4tb",
+                 "kodak printomatic instant camera": "kodak_printomatic",
+                 "corsair vengeance lpx 128gb ddr4": "corsair_lpx_128gb",
+                 "crucial 16gb ddr3 mac memory kit": "crucial_16gb_ddr3_mac",
+                 "amazon basics on-ear headphones": "amazon_basics_on_ear",
+                 "fideco dual-bay hard drive dock": "fideco_dock",
+                 "duracell ion speed 4000 charger": "duracell_ion_speed_4000",
+                 "panasonic ergofit wired earbuds": "panasonic_ergofit",
+                 "oontz angle 3 bluetooth speaker": "oontz_angle_3",
+                 "wyze cam outdoor starter bundle": "wyze_cam_outdoor",
+                 "aura carver digital photo frame": "aura_carver",
+                 "sceptre 24-inch curved monitor": "sceptre_24_curved",
+                 "dell ultrasharp u2412m monitor": "dell_u2412m", "wd elements 2tb portable drive": "wd_elements_2tb",
+                 "netgear nighthawk r6700 router": "netgear_r6700", "netgear nighthawk r7000 router": "netgear_r7000",
+                 "tp-link tl-sg108 8-port switch": "tplink_tl_sg108",
+                 "samsung 32-inch n5300 smart tv": "samsung_n5300_32",
+                 "cooler master hyper 212 evo v2": "cooler_master_212_evo_v2",
+                 "amazon basics 10 ft hdmi cable": "amazon_basics_hdmi", "koss ur20 over-ear headphones": "koss_ur20",
+                 "tozo a1 mini wireless earbuds": "tozo_a1", "samsung galaxy watch 4 (44mm)": "galaxy_watch_4",
+                 "acer sb242y 23.8-inch monitor": "acer_sb242y", "bugani 70w bluetooth speaker": "bugani_speaker",
+                 "xpg gammix s11 pro 256gb ssd": "xpg_s11_pro", "iluv mybuds wireless earbuds": "iluv_mybuds",
+                 "samsung 50-inch au8000 4k tv": "samsung_au8000_50",
+                 "insignia 43-inch f30 fire tv": "insignia_f30_43", "vizio 75-inch v-series 4k tv": "vizio_v75",
+                 "kasa smart power strip hs300": "kasa_hs300", "logitech m510 wireless mouse": "logitech_m510",
+                 "ge 6-device universal remote": "ge_universal_remote", "oontz pro bluetooth speaker": "oontz_pro",
+                 "rii rt518s backlit keyboard": "rii_rt518s", "doss soundbox touch speaker": "doss_soundbox_touch",
+                 "hp vh240a 23.8-inch monitor": "hp_vh240a", "leekooluu backup camera kit": "leekooluu_backup_camera",
+                 "boss audio r1100m amplifier": "boss_r1100m", "kaito ka500 emergency radio": "kaito_ka500",
+                 "sony icf-p26 portable radio": "sony_icf_p26", "mi in-ear headphones basic": "mi_in_ear_basic",
+                 "viewsonic vx2452mh monitor": "viewsonic_vx2452mh", "netgear c6300 modem router": "netgear_c6300",
+                 "gopro dual battery charger": "gopro_dual_charger", "tcl 32s305 32-inch roku tv": "tcl_32s305",
+                 "apc p11vt3 surge protector": "apc_p11vt3", "soundcore life p2 earbuds": "soundcore_life_p2",
+                 "sandisk ultra flash drive": "sandisk_ultra_usb_64gb", "acer aspire 3 a314 laptop": "acer_aspire_3",
+                 "amazon basics headphones": "amazon_basics_on_ear", "tribit xsound go speaker": "tribit_xsound_go",
+                 "klipsch r-12sw subwoofer": "klipsch_r12sw", "western digital elements": "wd_elements_2tb",
+                 "tp-link archer a7 router": "tplink_archer_a7", "canon powershot elph 180": "canon_elph_180",
+                 "amazonbasics headphones": "amazon_basics_on_ear", "bose quietcomfort 35 ii": "bose_qc35_ii",
+                 "bose soundlink color ii": "bose_soundlink_color_ii", "bose solo 5 tv soundbar": "bose_solo_5",
+                 "samsung 860 evo 4tb ssd": "samsung_860_evo", "samsung galaxy watch 3": "galaxy_watch_3",
+                 "apple ipad 32gb (2017)": "ipad_2017", "samsung galaxy tab s7+": "galaxy_tab_s7_plus",
+                 "samsung t7 shield ssd": "t7_shield", "bose home speaker 500": "bose_home_speaker_500",
+                 "bluetooth 5.2 earbuds": "bt52_led_earbuds", "jvc gumy plus ha-fx5r": "jvc_gumy_plus",
+                 "sandisk ultra microsd": "sandisk_ultra_microsd_64gb", "samsung galaxy tab a8": "galaxy_tab_a8",
+                 "lg oled c1 55-inch tv": "lg_oled_c1_55", "anker soundcore mini": "soundcore_mini",
+                 "mi in-ear headphones": "mi_in_ear_basic", "mi in ear headphones": "mi_in_ear_basic",
+                 "amazon basics on-ear": "amazon_basics_on_ear", "dual battery charger": "gopro_dual_charger",
+                 "jbl charge 3 speaker": "jbl_charge_3", "garmin vivoactive 4s": "garmin_vivoactive_4s",
+                 "led display earbuds": "bt52_led_earbuds", "sonos beam soundbar": "sonos_beam",
+                 "ipad 5th generation": "ipad_2017", "meta portal 10-inch": "meta_portal",
+                 "rove r2-4k dash cam": "rove_r2_4k", "ge universal remote": "ge_universal_remote",
+                 "viewsonic vx2452mh": "viewsonic_vx2452mh", "duracell ion speed": "duracell_ion_speed_4000",
+                 "jbl flip 4 speaker": "jbl_flip_4", "soundlink color ii": "bose_soundlink_color_ii",
+                 "amazfit gts 2 mini": "amazfit_gts_2_mini", "sandisk cruzer fit": "sandisk_cruzer_fit",
+                 "galaxy tab s7 plus": "galaxy_tab_s7_plus", "powershot elph 180": "canon_elph_180",
+                 "canon eos 70d dslr": "canon_eos_70d", "ge surge protector": "ge_6_outlet_surge",
+                 "amazon basics hdmi": "amazon_basics_hdmi", "bose home speaker": "bose_home_speaker_500",
+                 "sceptre 24 curved": "sceptre_24_curved", "asus tuf vg279q1r": "asus_tuf_vg279q1r",
+                 "panasonic ergofit": "panasonic_ergofit", "panasonic earbuds": "panasonic_ergofit",
+                 "soundlink color 2": "bose_soundlink_color_ii", "amazfit bip u pro": "amazfit_bip_u_pro",
+                 "asus tuf vg249q1r": "asus_tuf_vg249q1r", "ultrasharp u2412m": "dell_u2412m",
+                 "sandisk ultra usb": "sandisk_ultra_usb_64gb", "seagate barracuda": "seagate_barracuda_4tb",
+                 "kodak printomatic": "kodak_printomatic", "belkin power cube": "belkin_power_cube",
+                 "mee audio m6 pro": "mee_m6_pro", "hp chromebook 14": "hp_chromebook_14",
+                 "duracell charger": "duracell_ion_speed_4000", "tribit xsound go": "tribit_xsound_go",
+                 "samsung gear fit": "samsung_gear_fit", "surfboard sb6141": "arris_sb6141",
+                 "sony alpha a6000": "sony_a6000", "wyze cam outdoor": "wyze_cam_outdoor",
+                 "insignia fire tv": "insignia_f30_43", "kasa power strip": "kasa_hs300",
+                 "universal remote": "ge_universal_remote", "hard drive dock": "fideco_dock",
+                 "docking station": "fideco_dock", "quietcomfort 35": "bose_qc35_ii",
+                 "soundlink color": "bose_soundlink_color_ii", "samsung 860 evo": "samsung_860_evo",
+                 "sandisk microsd": "sandisk_ultra_microsd_64gb", "nighthawk r6700": "netgear_r6700",
+                 "nighthawk r7000": "netgear_r7000", "archer t2u plus": "tplink_archer_t2u_plus",
+                 "facebook portal": "meta_portal", "galaxy watch 3": "galaxy_watch_3",
+                 "soundcore mini": "soundcore_mini", "sceptre curved": "sceptre_24_curved",
+                 "ion speed 4000": "duracell_ion_speed_4000", "soundbox touch": "doss_soundbox_touch",
+                 "klipsch r-12sw": "klipsch_r12sw", "galaxy watch 4": "galaxy_watch_4",
+                 "wd my passport": "wd_my_passport_1tb", "tp-link switch": "tplink_tl_sg108",
+                 "galaxy tab s7+": "galaxy_tab_s7_plus", "samsung au8000": "samsung_au8000_50",
+                 "vizio v-series": "vizio_v75", "mounting dream": "mounting_dream_mount",
+                 "galaxy watch3": "galaxy_watch_3", "logitech z506": "logitech_z506",
+                 "mi headphones": "mi_in_ear_basic", "sceptre c248w": "sceptre_24_curved",
+                 "amazfit gts 3": "amazfit_gts_3", "hp chromebook": "hp_chromebook_14",
+                 "netgear c6300": "netgear_c6300", "gopro charger": "gopro_dual_charger",
+                 "soundcore q20": "soundcore_life_q20", "oontz angle 3": "oontz_angle_3",
+                 "doss soundbox": "doss_soundbox_touch", "polk atrium 4": "polk_atrium_4",
+                 "galaxy watch4": "galaxy_watch_4", "vivoactive 4s": "garmin_vivoactive_4s",
+                 "samsung cf396": "samsung_cf396", "asus vp348qgl": "asus_vp348qgl", "acer aspire 3": "acer_aspire_3",
+                 "galaxy tab a8": "galaxy_tab_a8", "amcrest prohd": "amcrest_prohd", "rove dash cam": "rove_r2_4k",
+                 "backup camera": "leekooluu_backup_camera", "logitech m510": "logitech_m510",
+                 "cooler master": "cooler_master_212_evo_v2", "vengeance lpx": "corsair_lpx_128gb",
+                 "tv wall mount": "mounting_dream_mount", "mi earphones": "mi_in_ear_basic",
+                 "amazfit gts3": "amazfit_gts_3", "rii keyboard": "rii_rt518s", "soundcore p2": "soundcore_life_p2",
+                 "jbl charge 3": "jbl_charge_3", "arris sb6141": "arris_sb6141", "wyze outdoor": "wyze_cam_outdoor",
+                 "insignia f30": "insignia_f30_43", "belkin surge": "belkin_power_cube",
+                 "midland er40": "midland_er40", "crucial ddr3": "crucial_16gb_ddr3_mac",
+                 "led earbuds": "bt52_led_earbuds", "iluv mybuds": "iluv_mybuds", "oontz angle": "oontz_angle_3",
+                 "bose solo 5": "bose_solo_5", "acer sb242y": "acer_sb242y", "dell u2412m": "dell_u2412m",
+                 "wd elements": "wd_elements_2tb", "my passport": "wd_my_passport_1tb", "meta portal": "meta_portal",
+                 "alpha a6000": "sony_a6000", "printomatic": "kodak_printomatic", "wyze cam v3": "wyze_cam_v3",
+                 "tcl roku tv": "tcl_32s305", "boss r1100m": "boss_r1100m", "belkin cube": "belkin_power_cube",
+                 "ge 6-outlet": "ge_6_outlet_surge", "kaito ka500": "kaito_ka500", "corsair lpx": "corsair_lpx_128gb",
+                 "corsair ram": "corsair_lpx_128gb", "crucial ram": "crucial_16gb_ddr3_mac",
+                 "aura carver": "aura_carver", "samsung t7": "t7_shield", "xpg gammix": "xpg_s11_pro",
+                 "gammix s11": "xpg_s11_pro", "chromebook": "hp_chromebook_14", "rii rt518s": "rii_rt518s",
+                 "jbl flip 4": "jbl_flip_4", "sonos beam": "sonos_beam", "gts 2 mini": "amazfit_gts_2_mini",
+                 "vivoactive": "garmin_vivoactive_4s", "cruzer fit": "sandisk_cruzer_fit",
+                 "tp-link a7": "tplink_archer_a7", "canon elph": "canon_elph_180", "sony a6000": "sony_a6000",
+                 "tcl 32s305": "tcl_32s305", "lg oled c1": "lg_oled_c1_55", "rove r2-4k": "rove_r2_4k",
+                 "kasa hs300": "kasa_hs300", "apc p11vt3": "apc_p11vt3", "tripp lite": "tripp_lite_3_outlet",
+                 "sony radio": "sony_icf_p26", "hdmi cable": "amazon_basics_hdmi", "aura frame": "aura_carver",
+                 "t7 shield": "t7_shield", "oontz pro": "oontz_pro", "mee audio": "mee_m6_pro",
+                 "koss ur20": "koss_ur20", "gumy plus": "jvc_gumy_plus", "viewsonic": "viewsonic_vx2452mh",
+                 "anker q20": "soundcore_life_q20", "bose qc35": "bose_qc35_ii", "xsound go": "tribit_xsound_go",
+                 "bip u pro": "amazfit_bip_u_pro", "hp vh240a": "hp_vh240a", "barracuda": "seagate_barracuda_4tb",
+                 "microsdxc": "sandisk_ultra_microsd_64gb", "archer a7": "tplink_archer_a7", "ipad 2017": "ipad_2017",
+                 "canon 70d": "canon_eos_70d", "un32n5300": "samsung_n5300_32",
+                 "leekooluu": "leekooluu_backup_camera", "apc surge": "apc_p11vt3",
+                 "hyper 212": "cooler_master_212_evo_v2", "bose 500": "bose_home_speaker_500",
+                 "jvc gumy": "jvc_gumy_plus", "vx2452mh": "viewsonic_vx2452mh", "vg279q1r": "asus_tuf_vg279q1r",
+                 "duracell": "duracell_ion_speed_4000", "life q20": "soundcore_life_q20",
+                 "anker p2": "soundcore_life_p2", "charge 3": "jbl_charge_3", "atrium 4": "polk_atrium_4",
+                 "gear fit": "samsung_gear_fit", "vg249q1r": "asus_tuf_vg249q1r", "vp348qgl": "asus_vp348qgl",
+                 "tl-sg108": "tplink_tl_sg108", "t2u plus": "tplink_archer_t2u_plus", "aspire 3": "acer_aspire_3",
+                 "elph 180": "canon_elph_180", "insignia": "insignia_f30_43", "vizio 75": "vizio_v75",
+                 "ha-fx5r": "jvc_gumy_plus", "s11 pro": "xpg_s11_pro", "magegee": "magegee_gk980",
+                 "ergofit": "panasonic_ergofit", "oneodio": "oneodio_over_ear", "tozo a1": "tozo_a1",
+                 "life p2": "soundcore_life_p2", "klipsch": "klipsch_r12sw", "860 evo": "samsung_860_evo",
+                 "seagate": "seagate_barracuda_4tb", "tab s7+": "galaxy_tab_s7_plus", "eos 70d": "canon_eos_70d",
+                 "wyze v3": "wyze_cam_v3", "amcrest": "amcrest_prohd", "oled c1": "lg_oled_c1_55",
+                 "rove r2": "rove_r2_4k", "icf-p26": "sony_icf_p26", "midland": "midland_er40",
+                 "212 evo": "cooler_master_212_evo_v2", "crucial": "crucial_16gb_ddr3_mac", "nixplay": "nixplay_8",
+                 "t7 ssd": "t7_shield", "bugani": "bugani_speaker", "m6 pro": "mee_m6_pro",
+                 "tuf 27": "asus_tuf_vg279q1r", "fideco": "fideco_dock", "rt518s": "rii_rt518s",
+                 "mybuds": "iluv_mybuds", "flip 4": "jbl_flip_4", "tribit": "tribit_xsound_go",
+                 "r-12sw": "klipsch_r12sw", "solo 5": "bose_solo_5", "garmin": "garmin_vivoactive_4s",
+                 "sb242y": "acer_sb242y", "vh240a": "hp_vh240a", "tuf 24": "asus_tuf_vg249q1r",
+                 "u2412m": "dell_u2412m", "sb6141": "arris_sb6141", "tab a8": "galaxy_tab_a8",
+                 "tab s7": "galaxy_tab_s7_plus", "32s305": "tcl_32s305", "au8000": "samsung_au8000_50",
+                 "r1100m": "boss_r1100m", "p11vt3": "apc_p11vt3", "icfp26": "sony_icf_p26", "c6300": "netgear_c6300",
+                 "gk980": "magegee_gk980", "qc 35": "bose_qc35_ii", "r12sw": "klipsch_r12sw", "sonos": "sonos_beam",
+                 "bip u": "amazfit_bip_u_pro", "cf396": "samsung_cf396", "r6700": "netgear_r6700",
+                 "r7000": "netgear_r7000", "sg108": "tplink_tl_sg108", "a6000": "sony_a6000",
+                 "lg c1": "lg_oled_c1_55", "n5300": "samsung_n5300_32", "vizio": "vizio_v75", "hs300": "kasa_hs300",
+                 "ka500": "kaito_ka500", "kaito": "kaito_ka500", "z506": "logitech_z506", "ur20": "koss_ur20",
+                 "koss": "koss_ur20", "qc35": "bose_qc35_ii", "tozo": "tozo_a1", "iluv": "iluv_mybuds",
+                 "doss": "doss_soundbox_touch", "polk": "polk_atrium_4", "a314": "acer_aspire_3", "ipad": "ipad_2017",
+                 "m510": "logitech_m510", "er40": "midland_er40", "jvc": "jvc_gumy_plus", "xpg": "xpg_s11_pro",
+                 "t2u": "tplink_archer_t2u_plus"}
+
+tickets:
+  mandatory_fields: ["customer_name", "contact", "issue_description"]
+  category_required: {billing: ["order_id"]}     # extra mandatory fields per issue category
+  unanswered_before_ticket: 2                     # offer a ticket after N questions the KB couldn't answer
+  duplicate_window_hours: 72
+  duplicate_similarity: 0.6
+  related_similarity: 0.35
+  priority_weights: {severity: 0.35, sentiment: 0.15, waiting: 0.15, impact: 0.2, sla: 0.15}
+  priority_thresholds: {P1: 0.6, P2: 0.42, P3: 0.28}   # score >= threshold => level (else P4)
+  sla_hours: {P1: 4, P2: 8, P3: 24, P4: 48}       # business hours
+  sla_warning_ratio: 0.75
+
+business_hours:
+  workdays: ["mon", "tue", "wed", "thu", "fri"]
+  start: "09:00"
+  end: "18:00"
+  holidays: ["2026-01-26", "2026-08-15", "2026-10-02", "2026-11-09", "2026-12-25"]
+
+agents:
+  - {id: "A1", name: "Asha", skills: ["billing", "refund"], languages: ["en", "hi"], available: true, max_load: 5}
+  - {id: "A2", name: "Ravi", skills: ["technical", "orders", "safety"], languages: ["en", "hi"], available: true, max_load: 5}
+  - {id: "A3", name: "Lucia", skills: ["billing", "general"], languages: ["en", "es"], available: true, max_load: 5}
+  - {id: "A4", name: "Claire", skills: ["security", "legal", "general"], languages: ["en", "fr"], available: true, max_load: 3}
+  - {id: "ONCALL", name: "On-call duty", skills: ["security", "safety", "legal", "billing", "technical", "orders", "general"], languages: ["en"], available: true, max_load: 50, on_call: true}
+
+sentiment:
+  mood_persistence_turns: 3             # a negative/frustrated mood keeps shaping tone for N more turns
+  repeated_negative_count: 3            # N negative messages in the window triggers escalation
+  history_window: 6
+  unresolved_negative_minutes: 15
+  min_confidence: 0.45
+  # the mood is decided by retrieving the nearest labelled example messages (sentiment/rag_classifier.py); with an
+  # LLM configured, a small fast model makes the final call from those retrieved examples (few-shot)
+  use_llm: true
+  llm_model: openai/gpt-oss-20b   # small, fast, its own Groq rate limit (llama-3.1-8b-instant is not available on every key)
+
+diagnosis:
+  flows_file: dataset/diagnosis/symptom_flows.yaml   # symptom -> questions -> cause -> manual sections
+
+languages:
+  supported: ["en", "hi", "es", "fr"]   # English + three additional languages
+  default: "en"
+  min_language_confidence: 0.45
+  min_intent_confidence: 0.35
+  hinglish_replies: true      # Hindi written in Latin script is answered in Hinglish (hi-Latn), Devanagari in Hindi
+  # reply languages a customer can choose in Account settings: auto, en, hi, hi-Latn, es, fr
+
+sessions:
+  inactivity_minutes: 30
+  restore_within_hours: 24
+  context_messages: 50                  # messages of the conversation the model sees (>= 10 required)
+
+security:
+  token_ttl_minutes: 480
+  chat_rate_limit_per_minute: 30   # per signed-in user, chat messages and file uploads
+  ticket_rate_limit_per_hour: 10   # per customer, tickets raised from the form
+
+auth:
+  allow_registration: true       # public sign-up creates customer accounts only
+  min_password_length: 10
+  max_failed_logins: 5           # then the account is locked for lockout_minutes
+  lockout_minutes: 15
+  reset_token_minutes: 30        # password-reset links are single use and expire after this
+  rate_limit_per_minute: 30      # per client address, for sign-in, sign-up and reset requests
+  scrypt_n: 32768                # scrypt cost (2^15); raise over time, old hashes upgrade at next sign-in
+  smtp: {host: "", port: 587, starttls: true, sender: "no-reply@volt.example"}
+  # with no SMTP host, reset emails go to the outbox: data/outbox.log and `python scripts/accounts.py outbox`
+  # API keys are configured in .env (SUPPORT_API_KEYS) and stored hashed in memory.
+
+monitoring:
+  alert_failure_rate: 0.1
+  alert_p95_latency_ms: 3000
+  alert_low_confidence_rate: 0.3
+  alert_escalation_rate: 0.25
+
+# ---------------------------------------------------------------------------
+# Sample accounts. On first start each one is created in the accounts table
+# (if it doesn't exist yet). Passwords are never stored here: the sample accounts
+# get the password in the SUPPORT_DEMO_PASSWORD environment variable (hashed with
+# scrypt), or no password at all if it isn't set; then use "Forgot password" or
+# `python scripts/accounts.py set-password <email>`. Remove these in production.
+# Roles can only be changed by an administrator (Admin > Users), never by the user.
+# `agent_id` links a staff account to an entry in `agents`.
+# ---------------------------------------------------------------------------
+users:
+  # sample accounts, one per role; their password is SUPPORT_DEMO_PASSWORD (default "sample2026", set in app.py)
+  - {id: cust-sample,   name: Sample Customer, email: customer@volt.example, role: customer, region: india, language: en}
+  - {id: agent-sample,  name: Sample Agent,    email: agent@volt.example,    role: agent, agent_id: A2}
+  - {id: editor-sample, name: Sample KB Editor, email: editor@volt.example,  role: kb_editor}
+  - {id: admin-sample,  name: Sample Admin,    email: admin@volt.example,    role: admin}
+
+# the earlier demo accounts: removed from the database when the app starts (their chats and tickets stay)
+retired_users: [cust-priya, cust-rahul, cust-diego, cust-camille, cust-aman, cust-emma, cust-guest, agent-asha,
+                agent-ravi, agent-lucia, agent-claire, editor-neha, admin-arjun]
+
+ui:
+  title: "Volt Electronics Support"

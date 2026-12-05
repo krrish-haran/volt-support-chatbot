@@ -1,0 +1,62 @@
+---
+doc_id: "reviews/logitech_m510"
+title: "Logitech M510 Wireless Mouse - Customer Reviews"
+doc_type: "review"
+policy_key: "customer_reviews"
+version: 1
+product: "logitech_m510"
+aliases: ["logitech m510", "m510"]
+region: "global"
+access_level: "public"
+effective_date: "2024-01-01"
+expiry_date: "null"
+source_dataset: "McAuley-Lab/Amazon-Reviews-2023 (Hugging Face), Electronics category"
+source_url: "https://www.amazon.com/dp/B003NR57BY"
+---
+In a sample of 150 customer reviews of the Logitech M510 Wireless Mouse in the dataset, the star ratings are: 5 stars: 64%, 4 stars: 9%, 3 stars: 8%, 2 stars: 4%, 1 star: 15%.
+
+Of the 150 sampled reviews of the Logitech M510 Wireless Mouse, 88% are verified purchases, 73% are positive (4-5 stars) and 19% are negative (1-2 stars); 8% mention returning the product.
+
+In positive reviews of the Logitech M510 Wireless Mouse, customers most often praise comfort and fit (23% of positive reviews), value for money (17% of positive reviews), setup and ease of use (14% of positive reviews).
+
+In negative reviews of the Logitech M510 Wireless Mouse, customers most often complain about value for money (36% of negative reviews), app and software (25% of negative reviews), reliability (18% of negative reviews).
+
+Customer review (1 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: Scoll Wheel Sucks. This is the second time I've had this mouse. The reason for my 1 star is because it is the second time the scroll wheel has stopped. It is intermittent on when it works. I'm a gamer and use the scroll wheel quite often. Do you know how annoying it is to have to literally PRESS DOWN to even get a response from the scroll wheel? I even used compressed air to clean out the inside of my mouse, hoping that the scroll wheel would work again. Nope. Nothing worked.
+
+Customer review (1 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: Unsatisfactory. I've been using computers since the 1980s and between work, home and travel, I've used most brands of mouse over the years. Things have certainly improved since the days of the rubber ball beneath the mouse, which periodically got clogged with lint and dust. But today's mouse is not yet a perfect device, as my experience with the Logitech M510 Wireless demonstrates. My previous mouse for my home computer was a Logitech corded mouse, high precision model. It was a good size for my hand.
+
+Customer review (1 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: Not the quality I expected from Logitech. I've owned Logitech mice for the las 13 years, from the old MX300 to the MX Performance. Maybe it's just the unit I received, but the movement of the pointer is inconsistent with the movement of my hand. I've already tried all the tricks by customer support to make it better but it didn't fix the issue. Also, the construction feels cheap, specially on the side buttons. I'm very dissapointed, I have no problem with having less features for a 25$ mouse, but quality should be better.
+
+Customer review (1 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: Didn't work for me. I'm writing a dissenting review only to give a caveat emptor to those who might have similar issues. Every system is different, and the complexities of hardware and software combos mean it's almost impossible to predict how things will work out. The good news is that Amazon's return policy when things don't work (i.e. not your fault) is excellent, so as long as you're comfortable with that you'll be okay.
+
+Customer review (2 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: Customer service questionable. Here is my experience & you can digest as appropriate. Read all the reviews and compared, thought this would be a good purchase as I liked the wireless factor and the potential of adding other wireless devices on a single unifier. Delivery was fine, opened instructions which suggest I need go to Logitech.com to download their Setpoint software. I do and have difficulty so I wait for their Customer Service center to open at 9:00 am EDT and get to them at 9:03.
+
+Customer review (5 out of 5 stars, unverified) of the Logitech M510 Wireless Mouse: The best full sized mouse that I ever used. I have a couple logitech mice and I remain happy with their quality and features. I have to say this is by far the most comfortable mouse that I have ever used. I also have a Logitech M505 and while I was happy with the comfort of M505 mouse, I have to say that M510 is more comfortable because of the bigger full size and better rubber contoured design. If you are looking for more a portable mouse and want smaller size, go with the M505.
+
+Customer review (5 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: So Nice To Have 'Back / Forward' Buttons Again. So, I purchased this Logitech M510 mouse because it's compatible with a MAC PC, along with my OS version. Upon on receipt, unwrapped, ensured batteries were set properly, plugged in the USB wireless reader. PC recognized it immediately. I had to go to Logitech site to download the 'options' program to set the back/forward buttons. That was easy, and the entire process of setting this mouse up took approximately five (5) minutes. I couldn't be more pleased.
+
+Customer review (3 out of 5 stars, unverified) of the Logitech M510 Wireless Mouse: Scroll Wheel Action has been cheapened. A colleague of mine loaned me one of these for a few weeks when he was out of town. I loved everything about the M510, and ordered two - one for my laptop and one for my desktop. I was disappointed when I took delivery of my new units, however. The nice, smooth, well damped rotation of the scroll wheel on my colleague's mouse was gone, with both of my new units giving a sloppy, scratchy feel - like that of a super cheap, entry-level mouse.
+
+Customer review (3 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: Rubber grip becomes tacky and crumbles with use. This mouse exceeded my expectations in every way for months of use. It is amazing how well it stretches out the life of a pair of batteries, how small the receiver is, how much the feel of the mouse is improved by the heft of the batteries, how much better a mouse feels without having a tether to drag across the desk, and how little performance penalty the wireless functionality imparts. Unfortunately, after some months of use the rubber grip on the side has become sticky to the touch.
+
+Customer review (3 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: It's an OK mouse but Logitech's mandetory software needs work. This mouse has a better wheel and buttons than many other Logitech mice (which isn't saying much) and, at least when new, is reasonably ergonomic and pleasant to use. But users should beware of a few things. Because it uses a proprietary USB wireless interface it's not natively recognized by Windows. So for the PC to even see it you have to install the somewhat bloated &#34;Logitech Unifying Software&#34; which is somewhat misleading. In this case the word &#34;unifying&#34; means you can &#34;unify&#34; multiple wireless devices to ONE computer.
+
+Customer review (1 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: Poor support for interference issue. Tech support is terrible. After troubleshooting problems with the mouse with Mac customer support (issue was on a new mac) I eliminated all problems but interference. Mac pointed me to the logitech website (http://support.logitech.com/en_us/article/38032) for possible solutions. I contacted logitech and requested the USB-extender cable indicated available to their customers on the website.
+
+Customer review (1 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: Had to return it. Tracking was not smooth and . Had to return it. Tracking was not smooth and there seemed to be a delay as well. Not a big delay, but for the work I do it made a difference. Went back to wired mouse.
+
+Customer review (3 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: A general use wireless mouse. The Good - Uses 2 AA batteries that last up to 2 yrs (not verified) - Switch to power off/on to save battery life - Rubber, tacky feel on grip points - Lightweight, comfortable palm cradle The Bad - No printed materials directing you what to do next to setup the thing (yes, I know go to the website and download, but still) - Middle mouse wheel doesn't glide well. Has a friction like feel to it. Compared to three other mice I have, this feels very odd.
+
+Customer review (1 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: i should have known better. i've been dragging my feet on purchasing a new mouse to replace the last logitech that developed the clicking/non-clicking problem, mostly because i can get by using the touchpads and touch screens on my laptops, but also because i wasn't sure which way i wanted to go next. logitech makes products with nice features and all, but they're basically disposable given what a crapshoot their functional lifespan will be.
+
+Customer review (2 out of 5 stars, unverified) of the Logitech M510 Wireless Mouse: If you value your elbow, avoid buying this mouse. I'm writing to confirm Jerry in Ohio's review of the Logitech M510 Mouse, and adding my own "Yuk," and "Ouch!" I love the feel of the mouse, love the wireless aspects, love the fact that I can use it and my remote keyboard (the Logitech M350) with the same antenna. This mouse's inability to track across a page without skipping, stuttering, or simply refusing to move for several seconds at a time, however, is not only annoying, but literally painful.
+
+Customer review (1 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: Apparently only meant for laptops. Quoting from Logitech's website - &#34;In ideal situations, the M510 can operate up to 30 feet (10 meters) with the receiver in CLEAR SIGHT of mouse.&#34; - In other words if your desktop happens to actually be sitting on the top of your desk, IE laptop, you might be OK.
+
+Customer review (5 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: Perhaps the Perfect Desktop Mouse. Having wasted many dollars on Microsoft Bluetooth mice that needed to be re-paired every time I started the computer, I settled on this Logitech series of wireless mice that use a simple, tiny wireless receiver that ALWAYS works, regardless of computer. The first model I bought was the [[ASIN:B002HWRJBC Logitech Wireless Anywhere Mouse MX]].
+
+Customer review (2 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: A nice mouse with horrible tracking. [[VIDEOID:16ea2840feaa08d683676d41365ab6cf]] I bought this to replace my Microsoft branded mouse that's going on almost 5 years of use. The MS mouse never gave me any issues and aside from the unsightly USB dongle worked perfectly fine for me. I recently bought a 2015 Macbook Pro and with it I wanted to get a new mouse. I decided on this Logitech mouse because it was the best selling and rated mouse on Amazon. However, upon actually using it I'm pretty disappointed in my purchase, especially for the price. First, the good.
+
+Customer review (3 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: Not as good as other Logitech mice. I purchased the M510 on sale at Amazon to replace an M505 that started eating batteries. Even though it would have cost more I now wish I'd just purchased another M505 wireless notebook mouse [[ASIN:B00325ME7W Logitech Wireless Mouse M505 (Black)]] Here is what I find disappointing in the M510 (compared to the M505): 1. The material used for the 'feet' must be different. It doesn't feel as 'liquid' as the M505 when moving the mouse. No matter what surface the M505 was used on it felt like glass.
+
+Customer review (5 out of 5 stars, verified purchase) of the Logitech M510 Wireless Mouse: excellent item, can't beat it. I have used Logimice since the first 3-button one that worked with DOS 3 and included an interface with Wordstar 4. And, yes, I bought one of those &#34;mouse skin&#34; covers for the mouse when it was not being used.&#60;G&#62; I think I have a half dozen or more of them. A couple are not so great. But this guy, The M510 is a gem. I have two, each of my two main desktops have one. The purchase I am reviewing is the latest, received today. $14.95 on special.

@@ -1,0 +1,19 @@
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 43%]
+........................................................................ [ 57%]
+........................................................................ [ 72%]
+........................................................................ [ 86%]
+..................................................................       [100%]
+=============================== warnings summary ===============================
+tests/test_api.py::test_health
+tests/test_auth_and_access.py::test_admin_role_changes_apply_immediately_and_cannot_target_self
+  /usr/local/lib/python3.13/site-packages/huggingface_hub/utils/tqdm.py:176: UserWarning: Cannot enable progress bars: environment variable `HF_HUB_DISABLE_PROGRESS_BARS=1` is set and has priority.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+498 passed, 2 warnings in 1249.09s (0:20:49)
+EXIT 0

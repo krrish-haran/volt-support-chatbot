@@ -1,0 +1,25 @@
+# secrets and local data - never commit
+.env
+data/
+*.db
+*.sqlite
+outbox.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+data_backup_*/
+
+# Streamlit secrets (hosted link)
+.streamlit/secrets.toml

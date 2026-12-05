@@ -1,0 +1,4 @@
+# Dense embeddings + vector store (course rubric: embeddings, vector store)
+fastembed>=0.4                   # tested 0.8.x - ONNX runtime; runs sentence-transformers/all-MiniLM-L6-v2 (~90 MB model, downloaded once). No PyTorch.
+faiss-cpu>=1.8                   # tested 1.16.0 - IndexFlatIP over normalised vectors (cosine similarity)
+# Optional fallback (much bigger install, pulls PyTorch): pip install sentence-transformers

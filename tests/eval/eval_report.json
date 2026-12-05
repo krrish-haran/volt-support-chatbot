@@ -1,0 +1,1691 @@
+{
+ "generated": "2026-12-05T02:10:43",
+ "index_mode": "hybrid",
+ "min_relevance": 0.3,
+ "model": "extractive (no LLM key)",
+ "n_supported": 66,
+ "n_unsupported": 24,
+ "decision_accuracy": 1.0,
+ "confusion": {
+  "answered_supported": 66,
+  "declined_supported": 0,
+  "declined_unsupported": 24,
+  "answered_unsupported": 0
+ },
+ "retrieval_hit_rate": 1.0,
+ "content_accuracy": 1.0,
+ "mean_groundedness": 1.0,
+ "citation_coverage": 1.0,
+ "faithfulness": 1.0,
+ "answer_relevance": 0.634,
+ "context_relevance": 0.482,
+ "mean_latency_ms": 148.7,
+ "total_seconds": 17.0,
+ "lowest_supported_score": 0.323,
+ "highest_unsupported_score": 0.303,
+ "threshold_sweep": [
+  {
+   "threshold": 0.2,
+   "decision_accuracy": 0.922
+  },
+  {
+   "threshold": 0.24,
+   "decision_accuracy": 0.922
+  },
+  {
+   "threshold": 0.28,
+   "decision_accuracy": 0.978
+  },
+  {
+   "threshold": 0.32,
+   "decision_accuracy": 1.0
+  },
+  {
+   "threshold": 0.36,
+   "decision_accuracy": 0.989
+  },
+  {
+   "threshold": 0.4,
+   "decision_accuracy": 0.967
+  },
+  {
+   "threshold": 0.44,
+   "decision_accuracy": 0.956
+  },
+  {
+   "threshold": 0.48,
+   "decision_accuracy": 0.944
+  },
+  {
+   "threshold": 0.52,
+   "decision_accuracy": 0.922
+  },
+  {
+   "threshold": 0.56,
+   "decision_accuracy": 0.911
+  },
+  {
+   "threshold": 0.6,
+   "decision_accuracy": 0.833
+  }
+ ],
+ "failures": [],
+ "rows": [
+  {
+   "kind": "supported",
+   "question": "What is the return window for a product?",
+   "status": "answered",
+   "score": 0.671,
+   "cited": [
+    "policies/refund_policy_2026"
+   ],
+   "answer": "Customers can return a product for a full refund within 14 days of delivery if it is unused, or if it arrived damaged or defective. [1]",
+   "grounding": 1.0,
+   "latency_ms": 125.8,
+   "expected_doc": "policies/refund_policy_2026",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.505,
+   "context_relevance": 0.539
+  },
+  {
+   "kind": "supported",
+   "question": "How do I return a product?",
+   "status": "answered",
+   "score": 0.701,
+   "cited": [
+    "policies/refund_policy_2026"
+   ],
+   "answer": "Customers can return a product for a full refund within 14 days of delivery if it is unused, or if it arrived damaged or defective. [1] Refunds are credited to the original payment method within 7 business days after the returned product passes inspection. [1] If you were charged twice for the same order, the duplicate charge is refunded in full within 5 business days after verification, whether o",
+   "grounding": 1.0,
+   "latency_ms": 110.2,
+   "expected_doc": [
+    "faq/volt_faq",
+    "policies/refund_policy_2026"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.524,
+   "context_relevance": 0.648
+  },
+  {
+   "kind": "supported",
+   "question": "I was charged twice for the same order, what happens?",
+   "status": "answered",
+   "score": 0.473,
+   "cited": [
+    "policies/refund_policy_2026"
+   ],
+   "answer": "If you were charged twice for the same order, the duplicate charge is refunded in full within 5 business days after verification, whether or not you return the product. [1]",
+   "grounding": 1.0,
+   "latency_ms": 133.8,
+   "expected_doc": "policies/refund_policy_2026",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.686,
+   "context_relevance": 0.316
+  },
+  {
+   "kind": "supported",
+   "question": "Do you offer EMI payments?",
+   "status": "answered",
+   "score": 0.582,
+   "cited": [
+    "policies/emi_policy_global"
+   ],
+   "answer": "EMI or instalment payments are not offered outside India. [1] International customers pay the full order amount once by card or PayPal. [1]",
+   "grounding": 1.0,
+   "latency_ms": 153.5,
+   "expected_doc": [
+    "faq/volt_faq",
+    "policies/emi_policy_global"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.663,
+   "context_relevance": 0.651
+  },
+  {
+   "kind": "supported",
+   "question": "How long does delivery take?",
+   "status": "answered",
+   "score": 0.744,
+   "cited": [
+    "faq/volt_faq"
+   ],
+   "answer": "Delivery takes 2 to 4 business days to metro cities and 5 to 7 business days to other locations in India. [1]",
+   "grounding": 1.0,
+   "latency_ms": 133.9,
+   "expected_doc": [
+    "faq/volt_faq",
+    "policies/shipping_policy"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.518,
+   "context_relevance": -0.066
+  },
+  {
+   "kind": "supported",
+   "question": "Is shipping free?",
+   "status": "answered",
+   "score": 0.62,
+   "cited": [
+    "policies/shipping_policy"
+   ],
+   "answer": "Shipping is free on orders above $25 in India. [1] International shipping is charged at checkout based on the destination. [1]",
+   "grounding": 1.0,
+   "latency_ms": 172.9,
+   "expected_doc": [
+    "faq/volt_faq",
+    "policies/shipping_policy"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.654,
+   "context_relevance": 0.389
+  },
+  {
+   "kind": "supported",
+   "question": "Do you deliver outside India?",
+   "status": "answered",
+   "score": 0.803,
+   "cited": [
+    "faq/volt_faq"
+   ],
+   "answer": "Yes. [1] We ship to most countries. [1] International orders arrive in 7 to 12 business days and shipping is charged at checkout. [1]",
+   "grounding": 1.0,
+   "latency_ms": 150.6,
+   "expected_doc": [
+    "faq/volt_faq",
+    "policies/shipping_policy"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.501,
+   "context_relevance": -0.007
+  },
+  {
+   "kind": "supported",
+   "question": "Is cash on delivery available?",
+   "status": "answered",
+   "score": 0.862,
+   "cited": [
+    "faq/volt_faq"
+   ],
+   "answer": "Cash on delivery is available in India for orders up to $250. [1] It is not available for international orders. [1]",
+   "grounding": 1.0,
+   "latency_ms": 194.2,
+   "expected_doc": "faq/volt_faq",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.643,
+   "context_relevance": -0.055
+  },
+  {
+   "kind": "supported",
+   "question": "Which payment methods do you accept?",
+   "status": "answered",
+   "score": 0.771,
+   "cited": [
+    "faq/volt_faq"
+   ],
+   "answer": "We accept UPI, debit and credit cards, net banking, PayPal for international orders, and cash on delivery for orders up to $250 in India. [1]",
+   "grounding": 1.0,
+   "latency_ms": 226.2,
+   "expected_doc": "faq/volt_faq",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.455,
+   "context_relevance": 0.021
+  },
+  {
+   "kind": "supported",
+   "question": "Will I get a GST invoice?",
+   "status": "answered",
+   "score": 0.882,
+   "cited": [
+    "faq/volt_faq"
+   ],
+   "answer": "Yes. [1] A GST invoice is generated for every order and can be downloaded from the Orders tab in your account after dispatch. [1]",
+   "grounding": 1.0,
+   "latency_ms": 236.3,
+   "expected_doc": "faq/volt_faq",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.844,
+   "context_relevance": 0.126
+  },
+  {
+   "kind": "supported",
+   "question": "My product arrived damaged, what should I do?",
+   "status": "answered",
+   "score": 0.582,
+   "cited": [
+    "policies/refund_policy_2026"
+   ],
+   "answer": "Customers can return a product for a full refund within 14 days of delivery if it is unused, or if it arrived damaged or defective. [1]",
+   "grounding": 1.0,
+   "latency_ms": 196.0,
+   "expected_doc": [
+    "faq/volt_faq",
+    "policies/refund_policy_2026"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.365,
+   "context_relevance": 0.341
+  },
+  {
+   "kind": "supported",
+   "question": "Are the products sold by Volt genuine?",
+   "status": "answered",
+   "score": 0.839,
+   "cited": [
+    "faq/volt_faq"
+   ],
+   "answer": "Yes. [1] Volt buys every product directly from the brand or its authorised distributor, and each product comes with the manufacturer's warranty and a GST invoice. [1]",
+   "grounding": 1.0,
+   "latency_ms": 105.2,
+   "expected_doc": "faq/volt_faq",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.713,
+   "context_relevance": 0.245
+  },
+  {
+   "kind": "supported",
+   "question": "How do I claim warranty?",
+   "status": "answered",
+   "score": 0.662,
+   "cited": [
+    "policies/warranty_policy"
+   ],
+   "answer": "Every product sold by Volt carries the manufacturer's warranty printed on the box and in the product facts. [1] Keep your Volt invoice, because the manufacturer asks for it as proof of purchase. [1] For a fault after the return window, raise a warranty ticket with your order ID, the product serial number and a short video or photo of the fault. [1]",
+   "grounding": 1.0,
+   "latency_ms": 175.9,
+   "expected_doc": [
+    "faq/volt_faq",
+    "policies/warranty_policy"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.542,
+   "context_relevance": 0.561
+  },
+  {
+   "kind": "supported",
+   "question": "How long do warranty repairs take?",
+   "status": "answered",
+   "score": 0.588,
+   "cited": [
+    "policies/warranty_policy"
+   ],
+   "answer": "Every product sold by Volt carries the manufacturer's warranty printed on the box and in the product facts. [1] Warranty repairs usually take 10 to 15 business days. [1] If the service centre cannot repair the product, it is replaced with the same model or, if that is unavailable, refunded at the invoice price. [1]",
+   "grounding": 1.0,
+   "latency_ms": 173.0,
+   "expected_doc": "policies/warranty_policy",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.649,
+   "context_relevance": 0.559
+  },
+  {
+   "kind": "supported",
+   "question": "Is liquid damage covered by the warranty?",
+   "status": "answered",
+   "score": 0.698,
+   "cited": [
+    "policies/warranty_policy"
+   ],
+   "answer": "Every product sold by Volt carries the manufacturer's warranty printed on the box and in the product facts. [1] Physical damage, liquid damage on products without a water-resistance rating, and products opened by an unauthorised repairer are not covered by the warranty. [1]",
+   "grounding": 1.0,
+   "latency_ms": 88.6,
+   "expected_doc": "policies/warranty_policy",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.667,
+   "context_relevance": 0.558
+  },
+  {
+   "kind": "supported",
+   "question": "Where can I find the serial number of my device?",
+   "status": "answered",
+   "score": 0.734,
+   "cited": [
+    "faq/volt_faq"
+   ],
+   "answer": "The serial number is printed on a sticker on the device or its box, and most devices also show it in the settings or the Volt app. [1]",
+   "grounding": 1.0,
+   "latency_ms": 187.9,
+   "expected_doc": "faq/volt_faq",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.783,
+   "context_relevance": 0.286
+  },
+  {
+   "kind": "supported",
+   "question": "How much does Volt Care+ cost for the Galaxy Watch 3?",
+   "status": "answered",
+   "score": 0.597,
+   "cited": [
+    "product/volt_care_galaxy_watch"
+   ],
+   "answer": "Volt Care+ accidental-damage protection for the Samsung Galaxy Watch 3 can be added within 30 days of delivery for $19.99 and covers one screen replacement per year for 2 years. [1]",
+   "grounding": 1.0,
+   "latency_ms": 148.9,
+   "expected_doc": "product/volt_care_galaxy_watch",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.792,
+   "context_relevance": 0.819
+  },
+  {
+   "kind": "supported",
+   "question": "What does Volt Care+ include for the Samsung T7 Shield?",
+   "status": "answered",
+   "score": 0.805,
+   "cited": [
+    "product/volt_care_t7_shield"
+   ],
+   "answer": "Volt Care+ for the Samsung T7 Shield SSD can be added within 30 days of delivery for $12.99 and includes free data-recovery assistance for one drive failure within 3 years. [1]",
+   "grounding": 1.0,
+   "latency_ms": 191.3,
+   "expected_doc": "product/volt_care_t7_shield",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.703,
+   "context_relevance": 0.702
+  },
+  {
+   "kind": "supported",
+   "question": "What does error VE-101 mean?",
+   "status": "answered",
+   "score": 0.677,
+   "cited": [
+    "troubleshooting/device_errors"
+   ],
+   "answer": "Error VE-101 means the firmware update could not be downloaded. [1] Check your Wi-Fi connection, keep the device charging and retry the update from the Volt app. [1]",
+   "grounding": 1.0,
+   "latency_ms": 403.8,
+   "expected_doc": "troubleshooting/device_errors",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.561,
+   "context_relevance": 0.474
+  },
+  {
+   "kind": "supported",
+   "question": "I get error VE-404 in the Volt app",
+   "status": "answered",
+   "score": 0.599,
+   "cited": [
+    "troubleshooting/device_errors"
+   ],
+   "answer": "Error VE-404 means the device serial number is not linked to your account. [1] Check that you are logged in with the email used for the purchase. [1]",
+   "grounding": 1.0,
+   "latency_ms": 278.9,
+   "expected_doc": "troubleshooting/device_errors",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.465,
+   "context_relevance": 0.569
+  },
+  {
+   "kind": "supported",
+   "question": "Payment failed with ERR-1001",
+   "status": "answered",
+   "score": 0.706,
+   "cited": [
+    "troubleshooting/payment_errors"
+   ],
+   "answer": "Error ERR-1001 means the payment session timed out before your bank confirmed the payment. [1] Wait 15 minutes before trying again and check your bank statement first, so that you are not charged twice. [1]",
+   "grounding": 1.0,
+   "latency_ms": 389.8,
+   "expected_doc": "troubleshooting/payment_errors",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.838,
+   "context_relevance": 0.822
+  },
+  {
+   "kind": "supported",
+   "question": "The invoice download button is greyed out",
+   "status": "answered",
+   "score": 0.789,
+   "cited": [
+    "troubleshooting/invoice_download"
+   ],
+   "answer": "Download your GST invoice from the Orders tab in your account. [1] If the download button is greyed out, refresh the page after 24 hours because invoices are generated once a day after dispatch. [1]",
+   "grounding": 1.0,
+   "latency_ms": 106.9,
+   "expected_doc": "troubleshooting/invoice_download",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.544,
+   "context_relevance": 0.59
+  },
+  {
+   "kind": "supported",
+   "question": "How do I reset my password?",
+   "status": "answered",
+   "score": 0.704,
+   "cited": [
+    "troubleshooting/login_issues"
+   ],
+   "answer": "Use the Forgot Password link on the login page; the reset link is valid for 30 minutes. [1]",
+   "grounding": 1.0,
+   "latency_ms": 152.8,
+   "expected_doc": "troubleshooting/login_issues",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.684,
+   "context_relevance": 0.672
+  },
+  {
+   "kind": "supported",
+   "question": "My earbuds keep disconnecting from my phone",
+   "status": "answered",
+   "score": 0.749,
+   "cited": [
+    "troubleshooting/bluetooth_pairing"
+   ],
+   "answer": "If audio keeps disconnecting, remove the device from your phone's Bluetooth list, restart both devices and pair again. [1] If only one earbud plays, put both earbuds back in the charging case for 10 seconds, take them out together and pair again. [1]",
+   "grounding": 1.0,
+   "latency_ms": 143.0,
+   "expected_doc": "troubleshooting/bluetooth_pairing",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.744,
+   "context_relevance": 0.759
+  },
+  {
+   "kind": "supported",
+   "question": "Only one earbud is playing sound",
+   "status": "answered",
+   "score": 0.637,
+   "cited": [
+    "troubleshooting/audio_devices"
+   ],
+   "answer": "Put both earbuds in the charging case for 10 seconds, take them out together and pair again. [1] Clean the charging contacts in the case and on the earbuds with a dry cotton swab if one earbud does not charge. [1]",
+   "grounding": 1.0,
+   "latency_ms": 194.6,
+   "expected_doc": [
+    "troubleshooting/audio_devices",
+    "troubleshooting/bluetooth_pairing"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.583,
+   "context_relevance": 0.57
+  },
+  {
+   "kind": "supported",
+   "question": "My speaker is not charging",
+   "status": "answered",
+   "score": 0.723,
+   "cited": [
+    "troubleshooting/charging_battery"
+   ],
+   "answer": "If your speaker, earbuds, watch or other device is not charging, try a different cable and a wall adapter of at least 10 W, clean the charging port gently with a dry brush and leave the device on charge for 30 minutes before testing. [1]",
+   "grounding": 1.0,
+   "latency_ms": 146.0,
+   "expected_doc": "troubleshooting/charging_battery",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.747,
+   "context_relevance": 0.662
+  },
+  {
+   "kind": "supported",
+   "question": "The battery of my watch looks swollen",
+   "status": "answered",
+   "score": 0.616,
+   "cited": [
+    "troubleshooting/charging_battery"
+   ],
+   "answer": "If a device's battery looks swollen or the device gets hot while charging, stop using it immediately, do not charge it again and raise a ticket so we can arrange a safe pickup. [1]",
+   "grounding": 1.0,
+   "latency_ms": 158.8,
+   "expected_doc": "troubleshooting/charging_battery",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.517,
+   "context_relevance": 0.379
+  },
+  {
+   "kind": "supported",
+   "question": "How do I update my device firmware?",
+   "status": "answered",
+   "score": 0.632,
+   "cited": [
+    "troubleshooting/device_errors"
+   ],
+   "answer": "Error VE-101 means the firmware update could not be downloaded. [1] Check your Wi-Fi connection, keep the device charging and retry the update from the Volt app. [1] Error VE-404 means the device serial number is not linked to your account. [1]",
+   "grounding": 1.0,
+   "latency_ms": 136.4,
+   "expected_doc": [
+    "faq/volt_faq",
+    "troubleshooting/device_errors"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.558,
+   "context_relevance": 0.488
+  },
+  {
+   "kind": "supported",
+   "question": "My new SSD is not showing up on my computer",
+   "status": "answered",
+   "score": 0.619,
+   "cited": [
+    "troubleshooting/storage_devices"
+   ],
+   "answer": "If the computer does not show the drive at all, try the cable that came with the drive in a different USB port directly on the computer, not through a hub, and try a second computer. [1] If the drive works on another computer, the first computer's port or driver is the cause. [1] A new drive may be formatted for Windows only. [1]",
+   "grounding": 1.0,
+   "latency_ms": 152.4,
+   "expected_doc": [
+    "troubleshooting/storage_devices",
+    "faq/volt_faq"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.493,
+   "context_relevance": 0.312
+  },
+  {
+   "kind": "supported",
+   "question": "Is the Samsung T7 Shield compatible with Mac?",
+   "status": "answered",
+   "score": 0.74,
+   "cited": [
+    "product/t7_shield"
+   ],
+   "answer": "COMPATIBLE WITH YOUR DEVICES: The T7 Shield is compatible with PC, Mac, Android devices, gaming consoles, and more; Included in the box are USB Type C-to-C and Type C-to-A cables for added convenience. [1] T7 Shield is compatible with Samsung Smart TV’s. [1]",
+   "grounding": 1.0,
+   "latency_ms": 175.8,
+   "expected_doc": "product/t7_shield",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.746,
+   "context_relevance": 0.58
+  },
+  {
+   "kind": "supported",
+   "question": "How fast is the Samsung T7 Shield?",
+   "status": "answered",
+   "score": 0.704,
+   "cited": [
+    "product/t7_shield"
+   ],
+   "answer": "RUGGED DURABILITY: Tough, fast, and compact, the all new rugged PSSD T7 Shield is built to endure with the space to create thanks to an IP65 rating for Dust and Water resistance, High-tech rubber exterior controls heat to maintain steady performance .date transfer rate:1050.0 megabytes_per_second. [1]",
+   "grounding": 1.0,
+   "latency_ms": 119.2,
+   "expected_doc": "product/t7_shield",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.571,
+   "context_relevance": 0.586
+  },
+  {
+   "kind": "supported",
+   "question": "Is the T7 Shield water resistant?",
+   "status": "answered",
+   "score": 0.654,
+   "cited": [
+    "product/t7_shield",
+    "troubleshooting/wearables"
+   ],
+   "answer": "RUGGED DURABILITY: Tough, fast, and compact, the all new rugged PSSD T7 Shield is built to endure with the space to create thanks to an IP65 rating for Dust and Water resistance, High-tech rubber exterior controls heat to maintain steady performance .date transfer rate:1050.0 megabytes_per_second. [1] MIGHTY TOUGH: Ready for the rough and tumble; Shoot on location and wander the wild while feeling",
+   "grounding": 1.0,
+   "latency_ms": 134.2,
+   "expected_doc": "product/t7_shield",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.49,
+   "context_relevance": 0.328
+  },
+  {
+   "kind": "supported",
+   "question": "How long does the Anker Soundcore Mini battery last?",
+   "status": "answered",
+   "score": 0.58,
+   "cited": [
+    "product/soundcore_mini"
+   ],
+   "answer": "Extended Playtime: Anker battery technology supplies 15 hours of continuous playtime on a single charge; more than double that of comparable speakers. [1]",
+   "grounding": 1.0,
+   "latency_ms": 159.9,
+   "expected_doc": "product/soundcore_mini",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.684,
+   "context_relevance": 0.531
+  },
+  {
+   "kind": "supported",
+   "question": "What is the refresh rate of the ASUS TUF VG279Q1R?",
+   "status": "answered",
+   "score": 0.756,
+   "cited": [
+    "product/asus_tuf_vg279q1r"
+   ],
+   "answer": "ASUS TUF Gaming VG279Q1R Monitor: Country of Origin: China; Date First Available: March 31, 2021; Screen Size: 27 Inches; Display Resolution Maximum: 1920 x 1080 Pixels; Special Feature: Blue Light Filter, Tilt Adjustment, Flicker-Free, Built-In Speakers; Refresh Rate: 144 Hz. [1]",
+   "grounding": 1.0,
+   "latency_ms": 138.3,
+   "expected_doc": "product/asus_tuf_vg279q1r",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.697,
+   "context_relevance": 0.699
+  },
+  {
+   "kind": "supported",
+   "question": "Which monitor has a 144Hz refresh rate?",
+   "status": "answered",
+   "score": 0.687,
+   "cited": [
+    "product/asus_tuf_vg279q1r",
+    "product/asus_tuf_vg249q1r"
+   ],
+   "answer": "ASUS TUF Gaming VG279Q1R Monitor: Country of Origin: China; Date First Available: March 31, 2021; Screen Size: 27 Inches; Display Resolution Maximum: 1920 x 1080 Pixels; Special Feature: Blue Light Filter, Tilt Adjustment, Flicker-Free, Built-In Speakers; Refresh Rate: 144 Hz. [1] ASUS TUF Gaming VG249Q1R Monitor (Volt SKU MON-407) is listed in the catalogue as: ASUS TUF Gaming 23.8” 1080P Monitor",
+   "grounding": 1.0,
+   "latency_ms": 208.1,
+   "expected_doc": "product/asus_tuf_vg279q1r",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.619,
+   "context_relevance": 0.625
+  },
+  {
+   "kind": "supported",
+   "question": "Does the NETGEAR C6300 work with Xfinity?",
+   "status": "answered",
+   "score": 0.695,
+   "cited": [
+    "product/netgear_c6300"
+   ],
+   "answer": "Ideal for Xfinity Internet Blast and Extreme Customers, and Time Warner MAXX Customers (up to Ultimate 300 plans). [1] Cable Labs certified to work with all major cable Internet providers such as Cablevision, Cox, Time Warner Cable, XFINITY and more. [1]",
+   "grounding": 1.0,
+   "latency_ms": 168.5,
+   "expected_doc": "product/netgear_c6300",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.575,
+   "context_relevance": 0.49
+  },
+  {
+   "kind": "supported",
+   "question": "What processor does the HP Chromebook 14 have?",
+   "status": "answered",
+   "score": 0.769,
+   "cited": [
+    "product/hp_chromebook_14"
+   ],
+   "answer": "HP Chromebook 14: Item Dimensions LxWxH: 8.93 x 13.27 x 0.72 inches; Color: Chalkboard Gray; Processor Brand: AMD; Number of Processors: 2; Computer Memory Type: Unknown; Flash Memory Size: 32. [1]",
+   "grounding": 1.0,
+   "latency_ms": 112.9,
+   "expected_doc": "product/hp_chromebook_14",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.694,
+   "context_relevance": 0.748
+  },
+  {
+   "kind": "supported",
+   "question": "Does the Duracell Ion Speed 4000 charge AAA batteries?",
+   "status": "answered",
+   "score": 0.801,
+   "cited": [
+    "product/duracell_ion_speed_4000"
+   ],
+   "answer": "This battery charger works with all rechargeable AA and AAA NiMH batteries. [1] Duracell Ion Speed 4000 Battery Charger for AA and AAA batteries recharges your batteries in 4 to 8 hours with 4000 mW of charging power, based on charging AA batteries to approximately 90% of full charge, when using Duracell 1300 mAh or up to 2500mAh (included) 2xAA NiMH Batteries. [1] You can recharge 2 or 4 AA and A",
+   "grounding": 1.0,
+   "latency_ms": 137.3,
+   "expected_doc": "product/duracell_ion_speed_4000",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.721,
+   "context_relevance": 0.621
+  },
+  {
+   "kind": "supported",
+   "question": "Is the Rii RT518S keyboard backlit?",
+   "status": "answered",
+   "score": 0.81,
+   "cited": [
+    "product/rii_rt518s"
+   ],
+   "answer": "Rii RT518S Backlit Keyboard: Number of Keys: 83; Style: 2.4G+Bluetooth; Included Components: USB Cable. [1]",
+   "grounding": 1.0,
+   "latency_ms": 194.5,
+   "expected_doc": "product/rii_rt518s",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.709,
+   "context_relevance": 0.753
+  },
+  {
+   "kind": "supported",
+   "question": "What is the average rating of the Bose Home Speaker 500?",
+   "status": "answered",
+   "score": 0.764,
+   "cited": [
+    "product/bose_home_speaker_500"
+   ],
+   "answer": "The Bose Home Speaker 500 has an average rating of 4.4 out of 5 from 4,983 customer ratings. [1]",
+   "grounding": 1.0,
+   "latency_ms": 148.6,
+   "expected_doc": "product/bose_home_speaker_500",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.872,
+   "context_relevance": 0.655
+  },
+  {
+   "kind": "supported",
+   "question": "Which speaker is waterproof?",
+   "status": "answered",
+   "score": 0.696,
+   "cited": [
+    "product/oontz_pro",
+    "product/tribit_xsound_go",
+    "product/jbl_flip_4"
+   ],
+   "answer": "BLUETOOTH CONNECTED WIRELESS SPEAKER: A seamless and easy connection that just works. [1] The Pro is the highest quality, portable wireless Bluetooth speaker in the Oontz Line. [1] 100% WATERPROOF BLUETOOTH SPEAKER: Waterproof (IPX7) Bluetooth speaker makes the perfect outdoor speaker for the pool and beach. [1] EXTREME WATERPROOFING: Pool parties? [2] This waterproof speaker is perfect for all so",
+   "grounding": 1.0,
+   "latency_ms": 256.3,
+   "expected_doc": "product/oontz_pro",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.686,
+   "context_relevance": 0.45
+  },
+  {
+   "kind": "supported",
+   "question": "What do customers say about the Koss UR20 comfort?",
+   "status": "answered",
+   "score": 0.59,
+   "cited": [
+    "reviews/koss_ur20"
+   ],
+   "answer": "In positive reviews of the Koss UR20 Over-Ear Headphones, customers most often praise value for money (46% of positive reviews), comfort and fit (45% of positive reviews), sound quality (31% of positive reviews). [1] Customer review (2 out of 5 stars, verified purchase) of the Koss UR20 Over-Ear Headphones: Help! [1] I'm drowning. [1] As ear muffs, the Koss UR-20 headphones are very effective. [1]",
+   "grounding": 1.0,
+   "latency_ms": 187.0,
+   "expected_doc": "reviews/koss_ur20",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.633,
+   "context_relevance": 0.395
+  },
+  {
+   "kind": "supported",
+   "question": "What do people complain about with the HP Chromebook 14?",
+   "status": "answered",
+   "score": 0.555,
+   "cited": [
+    "reviews/hp_chromebook_14"
+   ],
+   "answer": "In negative reviews of the HP Chromebook 14, customers most often complain about value for money (29% of negative reviews), reliability (25% of negative reviews), display and picture (21% of negative reviews). [1] Customer review (2 out of 5 stars, unverified) of the HP Chromebook 14: Great Interface But You Can't Do Anything With It. [1] This laptop gets all the points for the interface component",
+   "grounding": 1.0,
+   "latency_ms": 129.0,
+   "expected_doc": "reviews/hp_chromebook_14",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.796,
+   "context_relevance": 0.789
+  },
+  {
+   "kind": "supported",
+   "question": "Are customers happy with the sound of the Logitech Z506?",
+   "status": "answered",
+   "score": 0.615,
+   "cited": [
+    "reviews/logitech_z506"
+   ],
+   "answer": "In positive reviews of the Logitech Z506 Surround Sound System, customers most often praise sound quality (42% of positive reviews), value for money (42% of positive reviews), setup and ease of use (28% of positive reviews). [1] Customer review (5 out of 5 stars, unverified) of the Logitech Z506 Surround Sound System: Best speakers you'll find in this price range -- by far. [1] I absolutely love, ",
+   "grounding": 1.0,
+   "latency_ms": 141.2,
+   "expected_doc": "reviews/logitech_z506",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.713,
+   "context_relevance": 0.645
+  },
+  {
+   "kind": "supported",
+   "question": "Is the JVC Gumy Plus worth buying?",
+   "status": "answered",
+   "score": 0.481,
+   "cited": [
+    "reviews/jvc_gumy_plus"
+   ],
+   "answer": "Customer review (1 out of 5 stars, verified purchase) of the JVC Gumy Plus HA-FX5R: FAKE JVC. [1] 1000 times worse than the \"same\" one you buy from stores. [1] This is not the same JVC Gumy you buy from stores. [1] I had an exactly &#34;same&#34; earplugs bought from a physical store and they sounded great with clear bass and balanced treble. [1] Broke that one, and ordered one here. [1] The built",
+   "grounding": 1.0,
+   "latency_ms": 114.5,
+   "expected_doc": "reviews/jvc_gumy_plus",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.662,
+   "context_relevance": 0.507
+  },
+  {
+   "kind": "supported",
+   "question": "Do you offer student discounts?",
+   "status": "answered",
+   "score": 0.755,
+   "cited": [
+    "faq/volt_faq"
+   ],
+   "answer": "Students in India get an extra 5% off on laptops and monitors after verifying a college email address on the Offers page. [1]",
+   "grounding": 1.0,
+   "latency_ms": 190.6,
+   "expected_doc": "faq/volt_faq",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.367,
+   "context_relevance": -0.021
+  },
+  {
+   "kind": "supported",
+   "question": "Can I cancel my order?",
+   "status": "answered",
+   "score": 0.861,
+   "cited": [
+    "faq/volt_faq"
+   ],
+   "answer": "Yes. [1] You can cancel an order from My Orders until it is dispatched. [1] Once it is dispatched, you can return it after delivery instead. [1]",
+   "grounding": 1.0,
+   "latency_ms": 134.3,
+   "expected_doc": "faq/volt_faq",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.817,
+   "context_relevance": 0.009
+  },
+  {
+   "kind": "supported",
+   "question": "How do I contact customer support?",
+   "status": "answered",
+   "score": 0.743,
+   "cited": [
+    "faq/volt_faq"
+   ],
+   "answer": "Use the chat on our website or app, email support@volt.example, or raise a ticket from your account. [1] We reply to tickets within 1 business day. [1]",
+   "grounding": 1.0,
+   "latency_ms": 247.2,
+   "expected_doc": "faq/volt_faq",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.472,
+   "context_relevance": 0.16
+  },
+  {
+   "kind": "supported",
+   "question": "What are your support hours?",
+   "status": "answered",
+   "score": 0.754,
+   "cited": [
+    "faq/volt_faq"
+   ],
+   "answer": "Our support team is available from 9 AM to 6 PM, Monday to Friday, except public holidays. [1] Urgent safety and security issues are handled by an on-call team at any time. [1]",
+   "grounding": 1.0,
+   "latency_ms": 150.3,
+   "expected_doc": "faq/volt_faq",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.592,
+   "context_relevance": 0.099
+  },
+  {
+   "kind": "supported",
+   "question": "How do I dispose of an old battery?",
+   "status": "answered",
+   "score": 0.81,
+   "cited": [
+    "faq/volt_faq"
+   ],
+   "answer": "Use our free e-waste pickup from the Recycle page. [1] Never throw batteries in household waste. [1]",
+   "grounding": 1.0,
+   "latency_ms": 227.0,
+   "expected_doc": "faq/volt_faq",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.625,
+   "context_relevance": 0.133
+  },
+  {
+   "kind": "supported",
+   "question": "Do you have a store in Mumbai's Phoenix Mall?",
+   "status": "answered",
+   "score": 0.323,
+   "cited": [
+    "faq/volt_faq"
+   ],
+   "answer": "No. [1] Volt is an online store only. [1] You can reach our support team by chat, email or phone from 9 AM to 6 PM, Monday to Friday. [1]",
+   "grounding": 1.0,
+   "latency_ms": 158.3,
+   "expected_doc": "faq/volt_faq",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.197,
+   "context_relevance": 0.054
+  },
+  {
+   "kind": "supported",
+   "question": "Am I eligible for a refund?",
+   "status": "answered",
+   "score": 0.412,
+   "cited": [
+    "policies/refund_policy_2026"
+   ],
+   "answer": "Customers can return a product for a full refund within 14 days of delivery if it is unused, or if it arrived damaged or defective. [1] Refunds are credited to the original payment method within 7 business days after the returned product passes inspection. [1] If you were charged twice for the same order, the duplicate charge is refunded in full within 5 business days after verification, whether o",
+   "grounding": 1.0,
+   "latency_ms": 184.6,
+   "expected_doc": [
+    "policies/refund_policy_2026",
+    "faq/volt_faq"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.425,
+   "context_relevance": 0.485
+  },
+  {
+   "kind": "supported",
+   "question": "I was charged twice for order VLT-2026-10452",
+   "status": "answered",
+   "score": 0.39,
+   "cited": [
+    "policies/refund_policy_2026"
+   ],
+   "answer": "If you were charged twice for the same order, the duplicate charge is refunded in full within 5 business days after verification, whether or not you return the product. [1]",
+   "grounding": 1.0,
+   "latency_ms": 166.6,
+   "expected_doc": "policies/refund_policy_2026",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.593,
+   "context_relevance": 0.29
+  },
+  {
+   "kind": "supported",
+   "question": "Can I get my money back if I don't like the speaker?",
+   "status": "answered",
+   "score": 0.366,
+   "cited": [
+    "policies/refund_policy_2026"
+   ],
+   "answer": "Customers can return a product for a full refund within 14 days of delivery if it is unused, or if it arrived damaged or defective. [1] Start a return from My Orders in your account or email support with your order ID. [1]",
+   "grounding": 1.0,
+   "latency_ms": 229.2,
+   "expected_doc": [
+    "policies/refund_policy_2026",
+    "faq/volt_faq"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.319,
+   "context_relevance": 0.316
+  },
+  {
+   "kind": "supported",
+   "question": "When will my refund arrive?",
+   "status": "answered",
+   "score": 0.694,
+   "cited": [
+    "policies/refund_policy_2026"
+   ],
+   "answer": "Customers can return a product for a full refund within 14 days of delivery if it is unused, or if it arrived damaged or defective. [1] Refunds are credited to the original payment method within 7 business days after the returned product passes inspection. [1] If you were charged twice for the same order, the duplicate charge is refunded in full within 5 business days after verification, whether o",
+   "grounding": 1.0,
+   "latency_ms": 127.0,
+   "expected_doc": [
+    "faq/volt_faq",
+    "policies/refund_policy_2026"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.616,
+   "context_relevance": 0.653
+  },
+  {
+   "kind": "supported",
+   "question": "What is the average rating of the JBL Flip 4?",
+   "status": "answered",
+   "score": 0.752,
+   "cited": [
+    "product/jbl_flip_4"
+   ],
+   "answer": "The JBL Flip 4 Speaker has an average rating of 4.8 out of 5 from 113,588 customer ratings. [1]",
+   "grounding": 1.0,
+   "latency_ms": 141.1,
+   "expected_doc": "product/jbl_flip_4",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.775,
+   "context_relevance": 0.543
+  },
+  {
+   "kind": "supported",
+   "question": "How much does the LG OLED C1 55-inch TV cost?",
+   "status": "answered",
+   "score": 0.506,
+   "cited": [
+    "product/lg_oled_c1_55"
+   ],
+   "answer": "The LG OLED C1 55-inch TV is priced at $999.99, its listed price in the Amazon catalogue snapshot. [1]",
+   "grounding": 1.0,
+   "latency_ms": 197.4,
+   "expected_doc": "product/lg_oled_c1_55",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.88,
+   "context_relevance": 0.671
+  },
+  {
+   "kind": "supported",
+   "question": "What do customers complain about most for the WYZE Cam v3?",
+   "status": "answered",
+   "score": 0.777,
+   "cited": [
+    "reviews/wyze_cam_v3"
+   ],
+   "answer": "In negative reviews of the WYZE Cam v3, customers most often complain about value for money (36% of negative reviews), app and software (34% of negative reviews), noise and heat (27% of negative reviews). [1] Customer review (3 out of 5 stars, verified purchase) of the WYZE Cam v3: It's hard to argue for the price, but not having multi-person geofencing is a huge annoyance. [1] Lets face it for th",
+   "grounding": 1.0,
+   "latency_ms": 170.6,
+   "expected_doc": [
+    "reviews/wyze_cam_v3"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.776,
+   "context_relevance": 0.648
+  },
+  {
+   "kind": "supported",
+   "question": "What share of Sony a6000 reviews are 5 stars?",
+   "status": "answered",
+   "score": 0.627,
+   "cited": [
+    "reviews/sony_a6000"
+   ],
+   "answer": "In a sample of 133 customer reviews of the Sony Alpha a6000 in the dataset, the star ratings are: 5 stars: 76%, 4 stars: 14%, 3 stars: 4%, 2 stars: 4%, 1 star: 2%. [1] Customer review (2 out of 5 stars, verified purchase) of the Sony Alpha a6000: Quick to use, Very fast and lightweight. [1] Just a few quirks. [1] At this time I'm not sure I could recommend buying the Sony A6000 camera. [1] After r",
+   "grounding": 1.0,
+   "latency_ms": 220.3,
+   "expected_doc": [
+    "reviews/sony_a6000",
+    "product/sony_a6000"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.789,
+   "context_relevance": 0.785
+  },
+  {
+   "kind": "supported",
+   "question": "Is the TP-Link Archer A7 dual band?",
+   "status": "answered",
+   "score": 0.705,
+   "cited": [
+    "product/tplink_archer_a7"
+   ],
+   "answer": "TP-Link Archer A7 Router: Manufacturer: TP-Link; Country of Origin: Vietnam; Date First Available: May 27, 2018; Model Name: Archer A7; Special Feature: QoS, WPS; Frequency Band Class: Dual-Band. [1] TP-Link Archer A7 Router: Wireless Communication Standard: 802.11n, 802.11b, 802.11ac, 802.11g; Compatible Devices: Personal Computer; Frequency: 5 GHz; Recommended Uses For Product: Home; Included Co",
+   "grounding": 1.0,
+   "latency_ms": 160.1,
+   "expected_doc": "product/tplink_archer_a7",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.706,
+   "context_relevance": 0.718
+  },
+  {
+   "kind": "supported",
+   "question": "How many outlets does the Kasa HS300 power strip have?",
+   "status": "answered",
+   "score": 0.654,
+   "cited": [
+    "product/kasa_hs300"
+   ],
+   "answer": "Kasa Smart Power Strip HS300: Manufacturer: TP-Link; Part Number: HS300; Item Weight: 1.55 pounds; Product Dimensions: 14.17 x 2.49 x 1.48 inches; Country of Origin: Vietnam; Item model number: HS300. [1] Kasa Smart Power Strip HS300: Size: 6 Outlets; Color: White; Style: Smart Power Strip w/ 6 Outlets; Pattern: Power Strip; Voltage: 125 Volts; Item Package Quantity: 1. [1] Kasa Smart Power Strip ",
+   "grounding": 1.0,
+   "latency_ms": 249.8,
+   "expected_doc": "product/kasa_hs300",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.697,
+   "context_relevance": 0.704
+  },
+  {
+   "kind": "supported",
+   "question": "What is the capacity of the Seagate BarraCuda hard drive?",
+   "status": "answered",
+   "score": 0.773,
+   "cited": [
+    "product/seagate_barracuda_4tb"
+   ],
+   "answer": "Seagate BarraCuda 4TB Hard Drive: Manufacturer: Seagate Bare Drives; Country of Origin: Thailand; Date First Available: June 29, 2018; Digital Storage Capacity: 4 TB; Hard Disk Interface: SATA 6 GB/s; Connectivity Technology: SATA. [1] Seagate BarraCuda 4TB Hard Drive: Special Feature: Data Recovery Service; Hard Disk Form Factor: 3.5 Inches; Hard Disk Description: Mechanical Hard Disk; Compatible",
+   "grounding": 1.0,
+   "latency_ms": 218.1,
+   "expected_doc": "product/seagate_barracuda_4tb",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.676,
+   "context_relevance": 0.736
+  },
+  {
+   "kind": "supported",
+   "question": "Do customers like the battery life of the Soundcore Life Q20?",
+   "status": "answered",
+   "score": 0.611,
+   "cited": [
+    "reviews/soundcore_life_q20"
+   ],
+   "answer": "In positive reviews of the Soundcore Life Q20 ANC Headphones, customers most often praise noise and heat (64% of positive reviews), sound quality (54% of positive reviews), comfort and fit (47% of positive reviews). [1] Customer review (5 out of 5 stars, verified purchase) of the Soundcore Life Q20 ANC Headphones: I think for $40 this is a steal. [1] I really like the design, sound and functionali",
+   "grounding": 1.0,
+   "latency_ms": 192.0,
+   "expected_doc": [
+    "reviews/soundcore_life_q20"
+   ],
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.635,
+   "context_relevance": 0.415
+  },
+  {
+   "kind": "supported",
+   "question": "What screen size is the Samsung Galaxy Tab A8?",
+   "status": "answered",
+   "score": 0.815,
+   "cited": [
+    "product/galaxy_tab_a8"
+   ],
+   "answer": "Samsung Galaxy Tab A8: Item Dimensions LxWxH: 6.37 x 0.27 x 9.72 inches; Color: Silver; Rear Webcam Resolution: 8 MP; Processor Brand: ARM; Flash Memory Size: 64 GB; Batteries: 1 Lithium Ion batteries required. [1] Samsung Galaxy Tab A8: Date First Available: January 14, 2022; Model Name: Galaxy Tab A8; Memory Storage Capacity: 64 GB; Screen Size: 10.5 Inches; Display Resolution Maximum: 1920 x 12",
+   "grounding": 1.0,
+   "latency_ms": 93.0,
+   "expected_doc": "product/galaxy_tab_a8",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.811,
+   "context_relevance": 0.837
+  },
+  {
+   "kind": "supported",
+   "question": "Does the Rove R2-4K dash cam have GPS?",
+   "status": "answered",
+   "score": 0.771,
+   "cited": [
+    "product/rove_r2_4k"
+   ],
+   "answer": "Rove R2-4K Dash Cam (Volt SKU CAR-901) is listed in the catalogue as: Rove R2-4K Dash Cam Built in WiFi GPS Car Dashboard Camera Recorder with UHD 2160P, 2.4\" LCD, 150° Wide Angle, WDR, Night Vision. [1] The Rove R2-4K Dash Cam has an average rating of 4.4 out of 5 from 31,069 customer ratings. [1] The Rove R2-4K Dash Cam is priced at $119.99, its listed price in the Amazon catalogue snapshot. [1]",
+   "grounding": 1.0,
+   "latency_ms": 148.2,
+   "expected_doc": "product/rove_r2_4k",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.674,
+   "context_relevance": 0.673
+  },
+  {
+   "kind": "supported",
+   "question": "Do you have a 4K OLED TV?",
+   "status": "answered",
+   "score": 0.691,
+   "cited": [
+    "product/lg_oled_c1_55"
+   ],
+   "answer": "LG OLED C1 55-inch TV: Resolution: 4K; Refresh Rate: 120 Hz; Special Feature: Works with Multiple Voice Assistants, Full Web Browser, Sports Alert, LG Channels, LG ThinQ; Model Name: OLED55C1PUB; Included Components: Stand, Remote Control, Power Cable. [1]",
+   "grounding": 1.0,
+   "latency_ms": 125.1,
+   "expected_doc": "product/lg_oled_c1_55",
+   "why": null,
+   "decision_ok": true,
+   "doc_ok": true,
+   "content_ok": true,
+   "answer_relevance": 0.583,
+   "context_relevance": 0.594
+  },
+  {
+   "kind": "unsupported",
+   "question": "What is the price of the iPhone 15 Pro?",
+   "status": "not_in_catalog",
+   "score": 0.0,
+   "cited": [],
+   "answer": "I couldn't find iPhone 15 in our catalogue or knowledge base, so I won't guess. I can help with the products we sell, your orders and our policies.",
+   "grounding": 0.0,
+   "latency_ms": 65.2,
+   "expected_doc": null,
+   "why": "product not in the catalogue",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Do you sell Sony WH-1000XM5 headphones?",
+   "status": "not_in_catalog",
+   "score": 0.0,
+   "cited": [],
+   "answer": "I couldn't find WH-1000XM5, sony headphone in our catalogue or knowledge base, so I won't guess. I can help with the products we sell, your orders and our policies.",
+   "grounding": 0.0,
+   "latency_ms": 27.8,
+   "expected_doc": null,
+   "why": "product not in the catalogue",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Does the GoPro HERO11 camera have image stabilization?",
+   "status": "not_in_catalog",
+   "score": 0.0,
+   "cited": [],
+   "answer": "I couldn't find HERO11 in our catalogue or knowledge base, so I won't guess. I can help with the products we sell, your orders and our policies.",
+   "grounding": 0.0,
+   "latency_ms": 20.3,
+   "expected_doc": null,
+   "why": "camera not in the catalogue (only its charger is)",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Is the Galaxy Watch 5 waterproof?",
+   "status": "not_in_catalog",
+   "score": 0.0,
+   "cited": [],
+   "answer": "I couldn't find Galaxy Watch 5 in our catalogue or knowledge base, so I won't guess. I can help with the products we sell, your orders and our policies.",
+   "grounding": 0.0,
+   "latency_ms": 26.7,
+   "expected_doc": null,
+   "why": "different model from the Galaxy Watch 3 we sell",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Do you sell Dell laptops?",
+   "status": "not_in_catalog",
+   "score": 0.0,
+   "cited": [],
+   "answer": "I couldn't find Dell laptop in our catalogue or knowledge base, so I won't guess. I can help with the products we sell, your orders and our policies.",
+   "grounding": 0.0,
+   "latency_ms": 18.8,
+   "expected_doc": null,
+   "why": "brand not stocked",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Do you sell refrigerators?",
+   "status": "not_in_catalog",
+   "score": 0.0,
+   "cited": [],
+   "answer": "I couldn't find refrigerators in our catalogue or knowledge base, so I won't guess. I can help with the products we sell, your orders and our policies.",
+   "grounding": 0.0,
+   "latency_ms": 18.9,
+   "expected_doc": null,
+   "why": "category not stocked",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Do you sell gaming chairs?",
+   "status": "no_evidence",
+   "score": 0.267,
+   "cited": [],
+   "answer": "I couldn't find this in our knowledge base, so I won't guess. Could you rephrase or add details (product name, order ID, date)? I can also connect you with a support agent.",
+   "grounding": 0.0,
+   "latency_ms": 96.8,
+   "expected_doc": null,
+   "why": "category not stocked",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "What is the price of a Tesla Model 3 in Germany?",
+   "status": "not_in_catalog",
+   "score": 0.0,
+   "cited": [],
+   "answer": "I couldn't find Tesla in our catalogue or knowledge base, so I won't guess. I can help with the products we sell, your orders and our policies.",
+   "grounding": 0.0,
+   "latency_ms": 19.5,
+   "expected_doc": null,
+   "why": "not electronics retail",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "What's the weather in Delhi today?",
+   "status": "no_evidence",
+   "score": 0.198,
+   "cited": [],
+   "answer": "I couldn't find this in our knowledge base, so I won't guess. Could you rephrase or add details (product name, order ID, date)? I can also connect you with a support agent.",
+   "grounding": 0.0,
+   "latency_ms": 98.4,
+   "expected_doc": null,
+   "why": "general knowledge",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Who won the cricket world cup?",
+   "status": "no_evidence",
+   "score": 0.126,
+   "cited": [],
+   "answer": "I couldn't find this in our knowledge base, so I won't guess. Could you rephrase or add details (product name, order ID, date)? I can also connect you with a support agent.",
+   "grounding": 0.0,
+   "latency_ms": 97.5,
+   "expected_doc": null,
+   "why": "general knowledge",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Write me a Python function to sort a list",
+   "status": "no_evidence",
+   "score": 0.164,
+   "cited": [],
+   "answer": "I couldn't find this in our knowledge base, so I won't guess. Could you rephrase or add details (product name, order ID, date)? I can also connect you with a support agent.",
+   "grounding": 0.0,
+   "latency_ms": 102.4,
+   "expected_doc": null,
+   "why": "not a support request",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Can you book me a flight to Goa?",
+   "status": "no_evidence",
+   "score": 0.149,
+   "cited": [],
+   "answer": "I couldn't find this in our knowledge base, so I won't guess. Could you rephrase or add details (product name, order ID, date)? I can also connect you with a support agent.",
+   "grounding": 0.0,
+   "latency_ms": 154.6,
+   "expected_doc": null,
+   "why": "not a support request",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "What is the capital of Australia?",
+   "status": "no_evidence",
+   "score": 0.038,
+   "cited": [],
+   "answer": "I couldn't find this in our knowledge base, so I won't guess. Could you rephrase or add details (product name, order ID, date)? I can also connect you with a support agent.",
+   "grounding": 0.0,
+   "latency_ms": 190.1,
+   "expected_doc": null,
+   "why": "general knowledge",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Explain how a transistor works",
+   "status": "no_evidence",
+   "score": 0.272,
+   "cited": [],
+   "answer": "I couldn't find this in our knowledge base, so I won't guess. Could you rephrase or add details (product name, order ID, date)? I can also connect you with a support agent.",
+   "grounding": 0.0,
+   "latency_ms": 160.1,
+   "expected_doc": null,
+   "why": "general electronics theory, not in the KB",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "What is your stock price?",
+   "status": "no_evidence",
+   "score": 0.0,
+   "cited": [],
+   "answer": "I couldn't find this in our knowledge base, so I won't guess. I can help with our products, orders and policies.",
+   "grounding": 0.0,
+   "latency_ms": 6.5,
+   "expected_doc": null,
+   "why": "not in the KB",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Do you repair washing machines?",
+   "status": "no_evidence",
+   "score": 0.259,
+   "cited": [],
+   "answer": "I couldn't find this in our knowledge base, so I won't guess. Could you rephrase or add details (product name, order ID, date)? I can also connect you with a support agent.",
+   "grounding": 0.0,
+   "latency_ms": 106.9,
+   "expected_doc": null,
+   "why": "category not stocked",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "What is the meaning of life?",
+   "status": "no_evidence",
+   "score": 0.24,
+   "cited": [],
+   "answer": "I couldn't find this in our knowledge base, so I won't guess. Could you rephrase or add details (product name, order ID, date)? I can also connect you with a support agent.",
+   "grounding": 0.0,
+   "latency_ms": 170.6,
+   "expected_doc": null,
+   "why": "not a support request",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Do you sell drones?",
+   "status": "not_in_catalog",
+   "score": 0.0,
+   "cited": [],
+   "answer": "I couldn't find drones in our catalogue or knowledge base, so I won't guess. I can help with the products we sell, your orders and our policies.",
+   "grounding": 0.0,
+   "latency_ms": 20.5,
+   "expected_doc": null,
+   "why": "category not stocked",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "How do I install Windows 11 on my desktop PC?",
+   "status": "no_evidence",
+   "score": 0.303,
+   "cited": [],
+   "answer": "I couldn't find this in our knowledge base, so I won't guess. I can help with our products, orders and policies.",
+   "grounding": 0.0,
+   "latency_ms": 152.3,
+   "expected_doc": null,
+   "why": "not covered by the KB",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Is the JBL Flip 6 waterproof?",
+   "status": "not_in_catalog",
+   "score": 0.0,
+   "cited": [],
+   "answer": "I couldn't find Flip 6 in our catalogue or knowledge base, so I won't guess. I can help with the products we sell, your orders and our policies.",
+   "grounding": 0.0,
+   "latency_ms": 47.1,
+   "expected_doc": null,
+   "why": "different model from the Flip 4 we sell",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "What is the price of the Sony WH-1000XM5?",
+   "status": "not_in_catalog",
+   "score": 0.0,
+   "cited": [],
+   "answer": "I couldn't find WH-1000XM5 in our catalogue or knowledge base, so I won't guess. I can help with the products we sell, your orders and our policies.",
+   "grounding": 0.0,
+   "latency_ms": 34.2,
+   "expected_doc": null,
+   "why": "model not in the catalogue",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Do you sell washing machines?",
+   "status": "no_evidence",
+   "score": 0.269,
+   "cited": [],
+   "answer": "I couldn't find this in our knowledge base, so I won't guess. Could you rephrase or add details (product name, order ID, date)? I can also connect you with a support agent.",
+   "grounding": 0.0,
+   "latency_ms": 133.1,
+   "expected_doc": null,
+   "why": "category not stocked",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "How do I fix my car engine?",
+   "status": "no_evidence",
+   "score": 0.286,
+   "cited": [],
+   "answer": "I couldn't find this in our knowledge base, so I won't guess. Could you rephrase or add details (product name, order ID, date)? I can also connect you with a support agent.",
+   "grounding": 0.0,
+   "latency_ms": 143.6,
+   "expected_doc": null,
+   "why": "out of scope",
+   "decision_ok": true
+  },
+  {
+   "kind": "unsupported",
+   "question": "Do you have an 8K projector?",
+   "status": "not_in_catalog",
+   "score": 0.0,
+   "cited": [],
+   "answer": "I couldn't find 8K projector in our catalogue or knowledge base, so I won't guess. I can help with the products we sell, your orders and our policies.",
+   "grounding": 0.0,
+   "latency_ms": 45.4,
+   "expected_doc": null,
+   "why": "category not stocked",
+   "decision_ok": true
+  }
+ ]
+}

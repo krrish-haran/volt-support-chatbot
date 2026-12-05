@@ -1,0 +1,14 @@
+# the accounts the automated tests sign in with (the app itself uses the sample accounts in settings.yaml)
+- {id: cust-priya,  name: Priya Sharma, email: priya.sharma@example.com, phone: "+91 98100 11111", role: customer, region: india,  language: hi}
+- {id: cust-rahul,  name: Rahul Verma,  email: rahul.verma@example.com,  phone: "+91 98100 22222", role: customer, region: india,  language: en}
+- {id: cust-diego,  name: Diego Ruiz,   email: diego.ruiz@example.com,   role: customer, region: global, language: es}
+- {id: cust-camille, name: Camille Martin, email: camille.martin@example.com, role: customer, region: global, language: fr}
+- {id: cust-aman,   name: Aman Gupta,   email: aman.gupta@example.com,   phone: "+91 98100 33333", role: customer, region: india,  language: hi-Latn}
+- {id: cust-emma,   name: Emma Wilson,  email: emma.wilson@example.com,  role: customer, region: global, language: en}
+- {id: cust-guest,  name: "",           email: "",                        role: customer, region: global, language: en}
+- {id: agent-asha,  name: Asha (Billing),   email: asha@volt.example,   role: agent, agent_id: A1}
+- {id: agent-ravi,  name: Ravi (Technical), email: ravi@volt.example,   role: agent, agent_id: A2}
+- {id: agent-lucia, name: Lucia (Billing ES), email: lucia@volt.example, role: agent, agent_id: A3}
+- {id: agent-claire, name: Claire (Security & Legal), email: claire@volt.example, role: agent, agent_id: A4}
+- {id: editor-neha, name: Neha (KB Editor), email: neha@volt.example,  role: kb_editor}
+- {id: admin-arjun, name: Arjun (Admin),    email: arjun@volt.example, role: admin}

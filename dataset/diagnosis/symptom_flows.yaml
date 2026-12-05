@@ -1,0 +1,224 @@
+# Symptom-based diagnosis flows (Volt support team).
+#
+# Each flow starts from a symptom the customer describes, asks one or two short questions to narrow down the
+# cause, and ends at a cause that points to named sections of a troubleshooting manual in
+# knowledge_base/incoming/troubleshooting/. The answer at the end is retrieved from that manual section (and,
+# when "warranty: true", from the warranty policy as well) and cited like every other answer: the flow only
+# chooses WHERE to look, the facts always come from the knowledge base.
+#
+#   groups      product groups: which catalogue sub-categories (products.csv) and which words in a message
+#               ("earbuds", "router") put a product or question in the group
+#   flows       symptom regex -> questions (nodes with options) -> causes (leaves)
+#   guides      (optional) extra manuals for the first, general answer before the questions
+#   leaf        cause (shown to the customer), doc (manual), sections (paragraph headings to retrieve),
+#               warranty (also cite the warranty policy - cross-document answer), order (try order when the
+#               customer says the fix did not work and we move on to the next most likely cause)
+
+groups:
+  audio:
+    sub_categories: ["Speakers", "Earbud", "Headphones", "Sound Bars", "Subwoofers", "Portable Audio & Video"]
+    words: ["speaker", "earbud", "earbuds", "earphone", "headphone", "headphones", "headset", "soundbar", "sound bar", "subwoofer", "buds", "airpods"]
+  storage:
+    sub_categories: ["Solid State Drives", "Hard Drives", "Flash Drives", "Micro SD Cards"]
+    words: ["ssd", "drive", "hard disk", "hdd", "pendrive", "pen drive", "flash drive", "usb stick", "memory card", "sd card", "microsd"]
+  display:
+    sub_categories: ["Monitors", "TVs", "Gaming Monitors", "HDMI Cables"]
+    words: ["monitor", "tv", "television", "screen", "display"]
+  network:
+    sub_categories: ["Routers", "Modems", "Modem Router Combos", "Switches", "USB Network Adapters"]
+    words: ["router", "modem", "wifi", "wi-fi", "internet", "network", "switch", "wifi adapter"]
+  wearable:
+    sub_categories: ["Smartwatches"]
+    words: ["watch", "smartwatch", "fitness tracker", "band"]
+  camera:
+    sub_categories: ["Bullet Cameras", "Dome Cameras", "On-Dash Cameras", "Vehicle Backup Cameras", "Camera"]
+    words: ["camera", "cam", "dashcam", "dash cam", "cctv"]
+  battery:
+    sub_categories: ["Speakers", "Earbud", "Headphones", "Smartwatches", "Portable Audio & Video", "Battery Chargers", "Tablets", "Traditional Laptops"]
+    words: ["battery", "charge", "charging", "charger", "power bank"]
+
+flows:
+  - id: audio_disconnect
+    label: audio keeps disconnecting
+    group: audio
+    guides: [troubleshooting/bluetooth_pairing]
+    symptom: "disconnect|drops? out|keeps? dropping|cuts? out|cutting out|los(es|ing) (the )?connection|connection (drops|keeps dropping|lost)|keeps? unpairing"
+    start: where
+    nodes:
+      where:
+        ask: "To narrow it down: does it disconnect with every phone or laptop you try, only with one device, or only in some places?"
+        options:
+          - {label: "Only with one phone or laptop", words: ["one", "only", "single", "one device", "one phone"], next: one_device}
+          - {label: "With every device I try", words: ["every", "all", "any", "each", "both"], next: all_devices}
+          - {label: "Only in some rooms or places", words: ["some", "rooms", "room", "places", "outside", "outdoors", "far", "pocket", "distance"], next: range}
+    leaves:
+      one_device: {cause: "a setting on that phone or laptop", doc: troubleshooting/audio_devices, sections: ["Disconnects only from one phone or laptop"], order: 1}
+      range: {cause: "Bluetooth range or interference", doc: troubleshooting/audio_devices, sections: ["Disconnects only in some places"], order: 2}
+      all_devices: {cause: "the speaker or headphones themselves (battery or settings)", doc: troubleshooting/audio_devices, sections: ["Disconnects from every device"], warranty: true, order: 3}
+
+  - id: audio_no_sound
+    label: no sound
+    group: audio
+    guides: [troubleshooting/bluetooth_pairing]
+    symptom: "no sound|no audio|can'?t hear|cannot hear|not playing (any )?sound|silent|sound not (coming|working)|one (earbud|side)|left (earbud|side)|right (earbud|side)"
+    start: what
+    nodes:
+      what:
+        ask: "To narrow it down: is only one earbud silent, is it a soundbar connected to a TV, or is the whole speaker or headset silent with a phone?"
+        options:
+          - {label: "Only one earbud is silent", words: ["one", "earbud", "left", "right", "single"], next: one_bud}
+          - {label: "A soundbar connected to a TV", words: ["soundbar", "sound bar", "tv", "television"], next: soundbar}
+          - {label: "The whole speaker or headset, with a phone", words: ["whole", "speaker", "headset", "headphones", "phone", "both", "all"], next: volume}
+    leaves:
+      one_bud: {cause: "the earbuds are out of sync or one is not charging", doc: troubleshooting/audio_devices, sections: ["Only one earbud plays"], order: 1}
+      soundbar: {cause: "the soundbar is on the wrong input", doc: troubleshooting/audio_devices, sections: ["No sound - wrong input on a soundbar"], order: 2}
+      volume: {cause: "volume or audio output on the phone", doc: troubleshooting/audio_devices, sections: ["No sound - volume and output"], order: 3}
+
+  - id: audio_distorted
+    label: crackling or distorted sound
+    group: audio
+    symptom: "crackl|distort|buzz|static|rattl|sounds? (bad|broken|muffled)"
+    start: when
+    nodes:
+      when:
+        ask: "To narrow it down: does it crackle only at high volume, or at every volume and with every phone?"
+        options:
+          - {label: "Only at high volume", words: ["high", "loud", "max", "only"], next: loud}
+          - {label: "At every volume, with every phone", words: ["every", "all", "always", "low", "any"], next: always}
+    leaves:
+      loud: {cause: "the volume or bass boost is overdriving the speaker", doc: troubleshooting/audio_devices, sections: ["Crackling or distorted sound"], order: 1}
+      always: {cause: "a damaged speaker driver", doc: troubleshooting/audio_devices, sections: ["Crackling or distorted sound"], warranty: true, order: 2}
+
+  - id: storage_not_detected
+    label: drive not detected
+    group: storage
+    symptom: "not (being )?(detected|recogni[sz]ed|showing|showing up|visible|mounting|reading)|does(n'?t| not) (show|appear|mount|read)|won'?t (show|mount|read)|can'?t see|cannot see"
+    start: computer
+    nodes:
+      computer:
+        ask: "To narrow it down: are you connecting it to a Mac or a Windows PC - or does no computer detect it at all?"
+        options:
+          - {label: "A Mac", words: ["mac", "macbook", "imac", "apple", "macos"], next: mac}
+          - {label: "A Windows PC", words: ["windows", "pc", "dell", "hp", "lenovo", "asus", "acer"], next: windows}
+          - {label: "No computer detects it", words: ["no", "none", "any", "every", "nothing", "all"], next: dead}
+    leaves:
+      mac: {cause: "the drive is formatted for Windows only, or a cable/port problem", doc: troubleshooting/storage_devices, sections: ["Drive not detected on a Mac", "Drive not detected - cable and port"], order: 1}
+      windows: {cause: "the drive has no drive letter or is not initialised, or a cable/port problem", doc: troubleshooting/storage_devices, sections: ["Drive not detected on Windows", "Drive not detected - cable and port"], order: 2}
+      dead: {cause: "a hardware fault in the drive", doc: troubleshooting/storage_devices, sections: ["Drive detected on no computer"], warranty: true, order: 3}
+
+  - id: storage_transfer
+    label: slow or failing file transfers
+    group: storage
+    symptom: "slow (transfer|copy|copying|speed|write|read)|transfer(s)? (is |are )?slow|can'?t copy|cannot copy|file (is )?too (large|big)|(larger|bigger|more) than 4 ?gb|over 4 ?gb|\\b4 ?gb (file|limit)"
+    start: which
+    nodes:
+      which:
+        ask: "To narrow it down: is the problem the transfer speed, or files larger than 4 GB that won't copy?"
+        options:
+          - {label: "The transfer speed", words: ["speed", "slow", "fast"], next: speed}
+          - {label: "Large files won't copy", words: ["large", "big", "4", "gb", "copy", "file"], next: fat32}
+    leaves:
+      speed: {cause: "a slower USB port or cable", doc: troubleshooting/storage_devices, sections: ["Slow transfer speed"], order: 1}
+      fat32: {cause: "the drive is formatted as FAT32", doc: troubleshooting/storage_devices, sections: ["Cannot copy files larger than 4 GB"], order: 2}
+
+  - id: display_no_picture
+    label: no picture
+    group: display
+    symptom: "no signal|black screen|blank screen|no display|no picture|nothing on (the )?screen|screen (is )?(black|blank)|won'?t turn on|doesn'?t turn on|not turning on"
+    start: what
+    nodes:
+      what:
+        ask: "To narrow it down: does the screen show a \"no signal\" message, or does it not turn on at all?"
+        options:
+          - {label: "It shows \"no signal\"", words: ["signal", "message", "says", "shows"], next: no_signal}
+          - {label: "It doesn't turn on at all", words: ["turn", "power", "dead", "nothing", "off", "light"], next: no_power}
+    leaves:
+      no_signal: {cause: "the wrong input, cable or graphics port", doc: troubleshooting/displays_tvs, sections: ["No signal - input and cable", "No signal - computer settings"], order: 1}
+      no_power: {cause: "power, or the remote", doc: troubleshooting/displays_tvs, sections: ["TV will not turn on"], warranty: true, order: 2}
+
+  - id: display_flicker
+    label: flicker or refresh rate
+    group: display
+    symptom: "flicker|stuck at|only (shows?|runs?|goes|gets) (at |up to )?60|(refresh rate|hz) (is |stays )?(stuck|wrong|not|only|limited)|can'?t (get|set|select|choose) (the )?(1[0-9]{2}|2[0-9]{2}) ?hz|won'?t (go|run) (above|past|over) 60"
+    start: what
+    nodes:
+      what:
+        ask: "To narrow it down: is the screen flickering, or is it stuck at 60 Hz?"
+        options:
+          - {label: "It flickers", words: ["flicker", "flickers", "flickering", "flashing", "blinking"], next: flicker}
+          - {label: "Stuck at 60 Hz", words: ["60", "hz", "refresh", "stuck"], next: refresh}
+    leaves:
+      flicker: {cause: "a loose cable or a refresh rate the cable cannot carry", doc: troubleshooting/displays_tvs, sections: ["Flickering screen"], order: 1}
+      refresh: {cause: "the refresh rate is not selected, or the cable does not support it", doc: troubleshooting/displays_tvs, sections: ["Refresh rate stuck at 60 Hz"], order: 2}
+
+  - id: network_no_internet
+    label: no internet or weak Wi-Fi
+    group: network
+    symptom: "no internet|internet (is )?(not working|down|gone)|wi-?fi (is )?(not working|keeps dropping|drops)|keeps? (disconnecting|dropping)|can'?t connect to (the )?(internet|wi-?fi)|slow (wi-?fi|internet)|weak (wi-?fi|signal)"
+    start: scope
+    nodes:
+      scope:
+        ask: "To narrow it down: is the internet down on every device, only on one device, or does it work but stay slow or drop?"
+        options:
+          - {label: "Down on every device", words: ["every", "all", "any", "nothing", "down"], next: light}
+          - {label: "Only on one device", words: ["one", "only", "single", "one device"], next: one_device}
+          - {label: "Works but is slow or drops", words: ["slow", "drops", "dropping", "weak", "far"], next: slow}
+      light:
+        ask: "Is the modem's internet (or online) light on?"
+        options:
+          - {label: "The light is off or red", words: ["off", "red", "no", "not", "orange", "blinking"], next: provider}
+          - {label: "The light is on", words: ["on", "yes", "green", "white", "blue"], next: router}
+    leaves:
+      one_device: {cause: "that device's Wi-Fi settings", doc: troubleshooting/network_devices, sections: ["No internet on one device only"], order: 1}
+      router: {cause: "the router lost its connection to the modem", doc: troubleshooting/network_devices, sections: ["Wi-Fi connected but no internet"], order: 2}
+      slow: {cause: "Wi-Fi range, interference or old firmware", doc: troubleshooting/network_devices, sections: ["Slow Wi-Fi far from the router", "Wi-Fi keeps dropping"], order: 3}
+      provider: {cause: "the internet provider's connection is down", doc: troubleshooting/network_devices, sections: ["No internet on any device"], order: 4}
+
+  - id: wearable_sync
+    label: watch not pairing, syncing or notifying
+    group: wearable
+    symptom: "not (pairing|syncing|connecting)|won'?t (pair|sync|connect)|no notifications?|notifications? (not|don'?t)|doesn'?t sync"
+    start: what
+    nodes:
+      what:
+        ask: "To narrow it down: does the watch not pair at all, pair but not sync, or sync but show no notifications?"
+        options:
+          - {label: "It won't pair", words: ["pair", "pairing", "connect"], next: pair}
+          - {label: "It pairs but won't sync", words: ["sync", "syncing", "data", "steps"], next: sync}
+          - {label: "No notifications", words: ["notification", "notifications", "messages", "calls", "alerts"], next: notify}
+    leaves:
+      pair: {cause: "pairing must start from the companion app", doc: troubleshooting/wearables, sections: ["Watch will not pair with the phone"], order: 1}
+      sync: {cause: "the companion app is blocked from running in the background", doc: troubleshooting/wearables, sections: ["Watch not syncing"], order: 2}
+      notify: {cause: "notification access or do-not-disturb", doc: troubleshooting/wearables, sections: ["No notifications on the watch"], order: 3}
+
+  - id: camera_offline
+    label: camera offline or not connecting
+    group: camera
+    symptom: "offline|won'?t connect|not connecting|can'?t connect|setup (fails|failed)|won'?t join|no video|not recording|stops recording|sd card error|memory card error"
+    start: when
+    nodes:
+      when:
+        ask: "To narrow it down: did the camera work before and is now offline, is it failing during first setup, or is recording the problem?"
+        options:
+          - {label: "It worked before, now offline", words: ["before", "offline", "worked", "stopped", "now"], next: offline}
+          - {label: "Failing during first setup", words: ["setup", "set up", "first", "new", "join"], next: setup}
+          - {label: "Recording or memory card", words: ["recording", "record", "card", "memory", "sd"], next: card}
+    leaves:
+      offline: {cause: "Wi-Fi signal or power at the camera", doc: troubleshooting/cameras, sections: ["Security camera offline"], order: 1}
+      setup: {cause: "the camera needs a 2.4 GHz network and the right password", doc: troubleshooting/cameras, sections: ["Camera will not join Wi-Fi during setup"], order: 2}
+      card: {cause: "the memory card", doc: troubleshooting/cameras, sections: ["Recording stops or memory card error"], order: 3}
+
+  - id: battery_charging
+    label: charging or battery problem
+    group: battery
+    symptom: "not charging|charge not|not charge|charge nahi|won'?t charge|doesn'?t charge|stopped charging|battery (drains|draining|dies|dying)|drains (fast|quickly)|battery life (is )?(bad|poor|short)"
+    start: what
+    nodes:
+      what:
+        ask: "To narrow it down: is it not charging at all, or charging but the battery runs out fast?"
+        options:
+          - {label: "It doesn't charge at all", words: ["not", "doesn't", "won't", "no", "at all", "dead"], next: no_charge}
+          - {label: "It charges but drains fast", words: ["drains", "fast", "quickly", "runs out", "dies"], next: drain}
+    leaves:
+      no_charge: {cause: "the cable, adapter or a dirty charging port", doc: troubleshooting/charging_battery, sections: ["Not charging"], warranty: true, order: 1}
+      drain: {cause: "features that use a lot of power, or old firmware", doc: troubleshooting/charging_battery, sections: ["Battery drains fast"], order: 2}

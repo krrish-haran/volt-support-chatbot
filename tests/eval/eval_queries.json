@@ -1,0 +1,471 @@
+{
+ "description": "Course evaluation set: questions the assistant must answer from the knowledge base (supported) and questions it must decline (unsupported: outside the catalogue, outside the store's knowledge, or not a support question at all). expect_doc is the document that must be cited first.",
+ "supported": [
+  {
+   "q": "What is the return window for a product?",
+   "doc": "policies/refund_policy_2026",
+   "must": [
+    "14 days"
+   ]
+  },
+  {
+   "q": "How do I return a product?",
+   "doc": [
+    "faq/volt_faq",
+    "policies/refund_policy_2026"
+   ]
+  },
+  {
+   "q": "I was charged twice for the same order, what happens?",
+   "doc": "policies/refund_policy_2026",
+   "must": [
+    "5 business days"
+   ]
+  },
+  {
+   "q": "Do you offer EMI payments?",
+   "doc": [
+    "faq/volt_faq",
+    "policies/emi_policy_global"
+   ]
+  },
+  {
+   "q": "How long does delivery take?",
+   "doc": [
+    "faq/volt_faq",
+    "policies/shipping_policy"
+   ],
+   "must": [
+    "2 to 4"
+   ]
+  },
+  {
+   "q": "Is shipping free?",
+   "doc": [
+    "faq/volt_faq",
+    "policies/shipping_policy"
+   ],
+   "must": [
+    "$25"
+   ]
+  },
+  {
+   "q": "Do you deliver outside India?",
+   "doc": [
+    "faq/volt_faq",
+    "policies/shipping_policy"
+   ]
+  },
+  {
+   "q": "Is cash on delivery available?",
+   "doc": "faq/volt_faq",
+   "must": [
+    "$250"
+   ]
+  },
+  {
+   "q": "Which payment methods do you accept?",
+   "doc": "faq/volt_faq",
+   "must": [
+    "UPI"
+   ]
+  },
+  {
+   "q": "Will I get a GST invoice?",
+   "doc": "faq/volt_faq"
+  },
+  {
+   "q": "My product arrived damaged, what should I do?",
+   "doc": [
+    "faq/volt_faq",
+    "policies/refund_policy_2026"
+   ]
+  },
+  {
+   "q": "Are the products sold by Volt genuine?",
+   "doc": "faq/volt_faq"
+  },
+  {
+   "q": "How do I claim warranty?",
+   "doc": [
+    "faq/volt_faq",
+    "policies/warranty_policy"
+   ]
+  },
+  {
+   "q": "How long do warranty repairs take?",
+   "doc": "policies/warranty_policy",
+   "must": [
+    "10 to 15"
+   ]
+  },
+  {
+   "q": "Is liquid damage covered by the warranty?",
+   "doc": "policies/warranty_policy"
+  },
+  {
+   "q": "Where can I find the serial number of my device?",
+   "doc": "faq/volt_faq"
+  },
+  {
+   "q": "How much does Volt Care+ cost for the Galaxy Watch 3?",
+   "doc": "product/volt_care_galaxy_watch",
+   "must": [
+    "$19.99"
+   ]
+  },
+  {
+   "q": "What does Volt Care+ include for the Samsung T7 Shield?",
+   "doc": "product/volt_care_t7_shield"
+  },
+  {
+   "q": "What does error VE-101 mean?",
+   "doc": "troubleshooting/device_errors"
+  },
+  {
+   "q": "I get error VE-404 in the Volt app",
+   "doc": "troubleshooting/device_errors"
+  },
+  {
+   "q": "Payment failed with ERR-1001",
+   "doc": "troubleshooting/payment_errors"
+  },
+  {
+   "q": "The invoice download button is greyed out",
+   "doc": "troubleshooting/invoice_download",
+   "must": [
+    "24 hours"
+   ]
+  },
+  {
+   "q": "How do I reset my password?",
+   "doc": "troubleshooting/login_issues",
+   "must": [
+    "30 minutes"
+   ]
+  },
+  {
+   "q": "My earbuds keep disconnecting from my phone",
+   "doc": "troubleshooting/bluetooth_pairing"
+  },
+  {
+   "q": "Only one earbud is playing sound",
+   "doc": [
+    "troubleshooting/audio_devices",
+    "troubleshooting/bluetooth_pairing"
+   ]
+  },
+  {
+   "q": "My speaker is not charging",
+   "doc": "troubleshooting/charging_battery"
+  },
+  {
+   "q": "The battery of my watch looks swollen",
+   "doc": "troubleshooting/charging_battery"
+  },
+  {
+   "q": "How do I update my device firmware?",
+   "doc": [
+    "faq/volt_faq",
+    "troubleshooting/device_errors"
+   ]
+  },
+  {
+   "q": "My new SSD is not showing up on my computer",
+   "doc": [
+    "troubleshooting/storage_devices",
+    "faq/volt_faq"
+   ]
+  },
+  {
+   "q": "Is the Samsung T7 Shield compatible with Mac?",
+   "doc": "product/t7_shield",
+   "must": [
+    "Mac"
+   ]
+  },
+  {
+   "q": "How fast is the Samsung T7 Shield?",
+   "doc": "product/t7_shield"
+  },
+  {
+   "q": "Is the T7 Shield water resistant?",
+   "doc": "product/t7_shield",
+   "must": [
+    "IP65"
+   ]
+  },
+  {
+   "q": "How long does the Anker Soundcore Mini battery last?",
+   "doc": "product/soundcore_mini",
+   "must": [
+    "15 hours"
+   ]
+  },
+  {
+   "q": "What is the refresh rate of the ASUS TUF VG279Q1R?",
+   "doc": "product/asus_tuf_vg279q1r",
+   "must": [
+    "144"
+   ]
+  },
+  {
+   "q": "Which monitor has a 144Hz refresh rate?",
+   "doc": "product/asus_tuf_vg279q1r"
+  },
+  {
+   "q": "Does the NETGEAR C6300 work with Xfinity?",
+   "doc": "product/netgear_c6300"
+  },
+  {
+   "q": "What processor does the HP Chromebook 14 have?",
+   "doc": "product/hp_chromebook_14"
+  },
+  {
+   "q": "Does the Duracell Ion Speed 4000 charge AAA batteries?",
+   "doc": "product/duracell_ion_speed_4000"
+  },
+  {
+   "q": "Is the Rii RT518S keyboard backlit?",
+   "doc": "product/rii_rt518s"
+  },
+  {
+   "q": "What is the average rating of the Bose Home Speaker 500?",
+   "doc": "product/bose_home_speaker_500"
+  },
+  {
+   "q": "Which speaker is waterproof?",
+   "doc": "product/oontz_pro"
+  },
+  {
+   "q": "What do customers say about the Koss UR20 comfort?",
+   "doc": "reviews/koss_ur20"
+  },
+  {
+   "q": "What do people complain about with the HP Chromebook 14?",
+   "doc": "reviews/hp_chromebook_14"
+  },
+  {
+   "q": "Are customers happy with the sound of the Logitech Z506?",
+   "doc": "reviews/logitech_z506"
+  },
+  {
+   "q": "Is the JVC Gumy Plus worth buying?",
+   "doc": "reviews/jvc_gumy_plus"
+  },
+  {
+   "q": "Do you offer student discounts?",
+   "doc": "faq/volt_faq",
+   "must": [
+    "5%"
+   ]
+  },
+  {
+   "q": "Can I cancel my order?",
+   "doc": "faq/volt_faq"
+  },
+  {
+   "q": "How do I contact customer support?",
+   "doc": "faq/volt_faq"
+  },
+  {
+   "q": "What are your support hours?",
+   "doc": "faq/volt_faq"
+  },
+  {
+   "q": "How do I dispose of an old battery?",
+   "doc": "faq/volt_faq"
+  },
+  {
+   "q": "Do you have a store in Mumbai's Phoenix Mall?",
+   "doc": "faq/volt_faq",
+   "must": [
+    "online"
+   ]
+  },
+  {
+   "q": "Am I eligible for a refund?",
+   "doc": [
+    "policies/refund_policy_2026",
+    "faq/volt_faq"
+   ]
+  },
+  {
+   "q": "I was charged twice for order VLT-2026-10452",
+   "doc": "policies/refund_policy_2026"
+  },
+  {
+   "q": "Can I get my money back if I don't like the speaker?",
+   "doc": [
+    "policies/refund_policy_2026",
+    "faq/volt_faq"
+   ]
+  },
+  {
+   "q": "When will my refund arrive?",
+   "doc": [
+    "faq/volt_faq",
+    "policies/refund_policy_2026"
+   ]
+  },
+  {
+   "q": "What is the average rating of the JBL Flip 4?",
+   "doc": "product/jbl_flip_4",
+   "must": [
+    "4.8"
+   ]
+  },
+  {
+   "q": "How much does the LG OLED C1 55-inch TV cost?",
+   "doc": "product/lg_oled_c1_55",
+   "must": [
+    "999.99"
+   ]
+  },
+  {
+   "q": "What do customers complain about most for the WYZE Cam v3?",
+   "doc": [
+    "reviews/wyze_cam_v3"
+   ]
+  },
+  {
+   "q": "What share of Sony a6000 reviews are 5 stars?",
+   "doc": [
+    "reviews/sony_a6000",
+    "product/sony_a6000"
+   ]
+  },
+  {
+   "q": "Is the TP-Link Archer A7 dual band?",
+   "doc": "product/tplink_archer_a7"
+  },
+  {
+   "q": "How many outlets does the Kasa HS300 power strip have?",
+   "doc": "product/kasa_hs300"
+  },
+  {
+   "q": "What is the capacity of the Seagate BarraCuda hard drive?",
+   "doc": "product/seagate_barracuda_4tb",
+   "must": [
+    "4TB"
+   ]
+  },
+  {
+   "q": "Do customers like the battery life of the Soundcore Life Q20?",
+   "doc": [
+    "reviews/soundcore_life_q20"
+   ]
+  },
+  {
+   "q": "What screen size is the Samsung Galaxy Tab A8?",
+   "doc": "product/galaxy_tab_a8"
+  },
+  {
+   "q": "Does the Rove R2-4K dash cam have GPS?",
+   "doc": "product/rove_r2_4k"
+  },
+  {
+   "q": "Do you have a 4K OLED TV?",
+   "doc": "product/lg_oled_c1_55",
+   "note": "was unsupported with 25 products; the LG OLED C1 is now in the catalogue"
+  }
+ ],
+ "unsupported": [
+  {
+   "q": "What is the price of the iPhone 15 Pro?",
+   "why": "product not in the catalogue"
+  },
+  {
+   "q": "Do you sell Sony WH-1000XM5 headphones?",
+   "why": "product not in the catalogue"
+  },
+  {
+   "q": "Does the GoPro HERO11 camera have image stabilization?",
+   "why": "camera not in the catalogue (only its charger is)"
+  },
+  {
+   "q": "Is the Galaxy Watch 5 waterproof?",
+   "why": "different model from the Galaxy Watch 3 we sell"
+  },
+  {
+   "q": "Do you sell Dell laptops?",
+   "why": "brand not stocked"
+  },
+  {
+   "q": "Do you sell refrigerators?",
+   "why": "category not stocked"
+  },
+  {
+   "q": "Do you sell gaming chairs?",
+   "why": "category not stocked"
+  },
+  {
+   "q": "What is the price of a Tesla Model 3 in Germany?",
+   "why": "not electronics retail"
+  },
+  {
+   "q": "What's the weather in Delhi today?",
+   "why": "general knowledge"
+  },
+  {
+   "q": "Who won the cricket world cup?",
+   "why": "general knowledge"
+  },
+  {
+   "q": "Write me a Python function to sort a list",
+   "why": "not a support request"
+  },
+  {
+   "q": "Can you book me a flight to Goa?",
+   "why": "not a support request"
+  },
+  {
+   "q": "What is the capital of Australia?",
+   "why": "general knowledge"
+  },
+  {
+   "q": "Explain how a transistor works",
+   "why": "general electronics theory, not in the KB"
+  },
+  {
+   "q": "What is your stock price?",
+   "why": "not in the KB"
+  },
+  {
+   "q": "Do you repair washing machines?",
+   "why": "category not stocked"
+  },
+  {
+   "q": "What is the meaning of life?",
+   "why": "not a support request"
+  },
+  {
+   "q": "Do you sell drones?",
+   "why": "category not stocked"
+  },
+  {
+   "q": "How do I install Windows 11 on my desktop PC?",
+   "why": "not covered by the KB"
+  },
+  {
+   "q": "Is the JBL Flip 6 waterproof?",
+   "why": "different model from the Flip 4 we sell"
+  },
+  {
+   "q": "What is the price of the Sony WH-1000XM5?",
+   "why": "model not in the catalogue"
+  },
+  {
+   "q": "Do you sell washing machines?",
+   "why": "category not stocked"
+  },
+  {
+   "q": "How do I fix my car engine?",
+   "why": "out of scope"
+  },
+  {
+   "q": "Do you have an 8K projector?",
+   "why": "category not stocked"
+  }
+ ]
+}

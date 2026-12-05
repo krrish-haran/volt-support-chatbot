@@ -1,0 +1,153 @@
+label,language,text
+neutral,en,What is the return window for headphones?
+neutral,en,How long does delivery take to Pune?
+neutral,en,Can I pay with UPI?
+neutral,en,Do you sell Bluetooth speakers?
+neutral,en,Where can I download my invoice?
+neutral,en,Is the Samsung T7 compatible with a Mac?
+neutral,en,I want to know the price of the JBL Flip 4
+neutral,en,How do I pair my earbuds with my laptop?
+neutral,en,What is the status of my order VLT-2026-10452?
+neutral,en,Can I change my delivery address?
+neutral,en,Which monitor has a 144 Hz refresh rate?
+neutral,en,My order number is VLT-2026-20011
+neutral,en,My name is Priya and my email is priya@example.com
+neutral,en,Is EMI available on orders above 40 dollars?
+neutral,en,Do you ship to Dubai?
+neutral,en,What does error VE-101 mean?
+neutral,en,How do I reset my password?
+neutral,en,ok
+neutral,en,and what about the warranty?
+neutral,en,Tell me about the Galaxy Watch 3
+neutral,en,What time does support open on Monday?
+neutral,en,I would like to return an unused product
+neutral,en,Does the speaker come with a charging cable?
+neutral,en,How many outlets does the power strip have?
+neutral,en,Please explain the refund policy
+neutral,hi-Latn,return policy kya hai?
+neutral,hi-Latn,delivery kitne din mein hogi?
+neutral,hi-Latn,EMI milega kya is order par?
+neutral,hi,रिटर्न विंडो कितने दिन की है?
+neutral,hi,मेरा ऑर्डर कब आएगा?
+neutral,es,¿Cuál es el plazo para devolver un producto?
+neutral,es,¿Hacen envíos a otros países?
+neutral,fr,Quel est le délai de livraison ?
+neutral,fr,Comment télécharger ma facture ?
+positive,en,"Thank you so much, that solved it!"
+positive,en,"Great, the speaker is working now. Thanks!"
+positive,en,"Perfect, that was really helpful"
+positive,en,"Awesome support, my refund arrived today"
+positive,en,"I love this watch, thanks for the quick help"
+positive,en,"That fixed it, you are a lifesaver"
+positive,en,"Excellent service, the replacement came in two days"
+positive,en,"Thanks, all good now"
+positive,en,Really happy with the delivery speed
+positive,en,"Nice, the drive shows up on my Mac now"
+positive,en,"Appreciate the help, have a nice day"
+positive,en,"Brilliant, exactly what I needed"
+positive,hi-Latn,"bahut accha laga, shukriya"
+positive,hi-Latn,"thank you bhai, ho gaya kaam"
+positive,hi-Latn,"mast service hai, dhanyavaad"
+positive,hi,"बहुत बढ़िया, धन्यवाद"
+positive,hi,"शुक्रिया, अब काम कर रहा है"
+positive,es,"Muchas gracias, ya funciona perfectamente"
+positive,es,"Excelente atención, muy amables"
+positive,fr,"Merci beaucoup, tout fonctionne maintenant"
+positive,fr,"Service génial, merci pour votre aide"
+negative,en,The speaker stopped working after a week
+negative,en,This product is terrible and the sound is poor
+negative,en,I am not happy with the quality of these earbuds
+negative,en,My order arrived damaged
+negative,en,The refund amount is wrong
+negative,en,"The monitor has dead pixels, very disappointing"
+negative,en,The watch strap broke on day two
+negative,en,I received the wrong product
+negative,en,The charger does not work at all
+negative,en,"Bad experience, the courier was rude"
+negative,en,The app keeps crashing and I can't log in
+negative,en,This SSD is much slower than advertised
+negative,hi-Latn,product bilkul bekaar hai
+negative,hi-Latn,"speaker kharab nikla, kaam nahi kar raha"
+negative,hi,"प्रोडक्ट खराब निकला, बहुत निराश हूँ"
+negative,hi,आवाज़ बहुत घटिया है
+negative,es,"El producto llegó roto, muy mala calidad"
+negative,es,"Estoy decepcionado, no funciona bien"
+negative,fr,"Le produit est arrivé cassé, très déçu"
+negative,fr,"La qualité est mauvaise, ça ne marche pas"
+frustrated,en,I have asked this three times already and nobody helps
+frustrated,en,STILL NOT FIXED. I am sick of this
+frustrated,en,How many times do I have to explain the same problem???
+frustrated,en,"I'm fed up, this is the fourth email with no reply"
+frustrated,en,Again the same error. This is ridiculous
+frustrated,en,I've been waiting for days and nothing happens
+frustrated,en,Why is no one responding to my complaint?!
+frustrated,en,This is a complete waste of my time
+frustrated,en,I already sent the screenshot twice. Read it!
+frustrated,en,"Seriously, it is still broken after your so called fix"
+frustrated,en,"I am so annoyed, the refund is still pending after 3 weeks"
+frustrated,en,You keep giving me the same useless answer
+frustrated,hi-Latn,"kitni baar bataun, abhi tak kuch nahi hua"
+frustrated,hi-Latn,"phir se wahi problem, pak gaya hoon"
+frustrated,hi-Latn,"teen din se wait kar raha hoon, koi jawab nahi"
+frustrated,hi,"कितनी बार बोलूँ, अब तक ठीक नहीं हुआ"
+frustrated,hi,"फिर से वही दिक्कत, मैं परेशान हो गया हूँ"
+frustrated,es,"Otra vez el mismo problema, estoy harto"
+frustrated,es,"Ya lo expliqué tres veces, nadie me ayuda"
+frustrated,fr,"Toujours pas réglé, j'en ai assez"
+frustrated,fr,"Encore la même erreur, c'est ridicule"
+urgent,en,"I need this fixed immediately, it is an emergency"
+urgent,en,"Please reply ASAP, my presentation is in one hour"
+urgent,en,Urgent: my order must arrive today
+urgent,en,"Need help right now, the device is not starting before my flight"
+urgent,en,"This is critical, please call me immediately"
+urgent,en,"Help quickly please, deadline is tonight"
+urgent,en,"I need the replacement before tomorrow morning, very urgent"
+urgent,hi-Latn,"jaldi help karo please, bahut urgent hai"
+urgent,hi-Latn,"abhi ke abhi chahiye, turant karo"
+urgent,hi,"तुरंत मदद चाहिए, बहुत ज़रूरी है"
+urgent,es,"Es urgente, necesito ayuda ahora mismo"
+urgent,es,"Por favor respondan cuanto antes, es una emergencia"
+urgent,fr,"C'est urgent, aidez-moi tout de suite"
+urgent,fr,J'ai besoin d'une réponse immédiatement
+sarcastic,en,"Oh wonderful, it broke again. Love it 🙄"
+sarcastic,en,"Great job, the third replacement is also dead"
+sarcastic,en,"Wow, two weeks for a reply. Amazing service"
+sarcastic,en,"Thanks for nothing, really helpful as always"
+sarcastic,en,"Yeah right, the refund is 'on its way'"
+sarcastic,en,"Fantastic, another error message. Just what I needed"
+sarcastic,en,"Sure, keep telling me to restart it, that totally works"
+sarcastic,en,"Brilliant support, I've been on hold for an hour"
+sarcastic,en,"Perfect, the brand new speaker died in a day 🙃"
+sarcastic,en,"What a fantastic service, nobody answers the phone"
+sarcastic,en,"Lovely, charged twice and still no product"
+sarcastic,hi-Latn,"wah kya service hai, ek mahine se refund nahi aaya"
+sarcastic,hi-Latn,"kya baat hai, phir se kharab ho gaya"
+sarcastic,es,"Qué maravilla, se rompió otra vez"
+sarcastic,es,"Genial, otra semana esperando respuesta"
+sarcastic,fr,"Bravo, encore une panne. Vraiment génial"
+sarcastic,fr,"Super service, trois semaines sans réponse"
+frustrated,en,"still the same problem, nothing has changed"
+frustrated,en,I keep getting the same error again and again
+frustrated,en,This is the second time I am writing about this!!
+frustrated,en,No reply for a week. Unbelievable
+frustrated,hi-Latn,"ab tak refund nahi aaya, kitna wait karun"
+frustrated,hi-Latn,"har baar yahi bolte ho, kuch nahi hota"
+negative,en,Someone hacked my account and changed my email
+negative,en,My money was deducted but the order failed
+negative,en,The product quality is really bad
+negative,en,"The earbuds stopped charging, very poor"
+negative,en,I am unhappy with the service I received
+negative,hi-Latn,mera paisa kat gaya par order nahi hua
+positive,hi-Latn,"badhiya service, maza aa gaya"
+positive,en,"Super, everything is sorted now"
+sarcastic,en,"Wonderful, waited three weeks and got nothing"
+sarcastic,en,"Great, another broken one. Exactly what I wanted"
+sarcastic,es,"Perfecto, tres semanas sin respuesta"
+sarcastic,hi-Latn,"wah, phir se band ho gaya, kamaal hai"
+urgent,en,"Need it today itself, it's very important"
+neutral,en,My account email is sam@example.com
+neutral,en,Can someone check order VLT-2026-30001 for me?
+neutral,en,I'd like to know if this works with Windows
+neutral,en,Is the warranty one year or two?
+neutral,hi-Latn,warranty kitne saal ki hai?
+neutral,es,¿Cuánto cuesta el envío?

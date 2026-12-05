@@ -1,0 +1,42 @@
+# Volt Electronics Support - core requirements (the vector-search extras are in requirements-vector.txt)
+# Versions in comments are the exact versions the automated test suite was run with.
+# Ranges allow patch/minor updates within the tested major version.
+
+# --- core -----------------------------------------------------------------
+numpy>=2.0,<3                    # tested 2.5.3
+scipy>=1.11,<2                   # tested 1.18.1
+scikit-learn>=1.4,<2             # tested 1.9.1   (TF-IDF retrieval)
+PyYAML>=6.0,<7                   # tested 6.0.3   (config, document front matter)
+PyJWT>=2.8,<3                    # tested 2.15.0  (signed bearer tokens)
+python-dotenv>=1.0,<2            # tested 1.2.3   (kept from the original project)
+requests>=2.31,<3                # tested 2.34.2  (Gemini REST provider)
+
+# --- multimodal ------------------------------------------------------------
+Pillow>=10.0,<13                 # tested 12.3.0
+opencv-python-headless>=4.9      # tested 5.0.0.93 (blur detection)
+pytesseract>=0.3.10,<0.4         # tested 0.3.13  (needs the Tesseract binary, see README)
+pypdf>=4.0,<7                    # tested 6.17.0  (KB PDFs)
+pdfplumber>=0.11,<0.12           # tested 0.11.10 (uploaded PDFs, scanned-page rasterising)
+
+# --- API -------------------------------------------------------------------
+starlette>=0.37,<2               # tested 1.7.0
+uvicorn>=0.29,<1                 # tested 0.54.0
+python-multipart>=0.0.9          # tested 0.0.32  (file uploads)
+
+# --- UI ------------------------------------------------------------------
+streamlit>=1.40                  # tested 1.68.0 (app.py; tests/test_streamlit_ui.py drives it headlessly)
+pandas>=2.0                      # tested with the catalogue and dashboards
+pyarrow>=14                      # reads the dataset parquet file
+
+# --- tests -----------------------------------------------------------------
+pytest>=8,<10                    # tested 9.1.1
+reportlab>=4.0                   # tested 5.0.1   (generates test PDFs)
+
+# --- vector search -------------------------------------------------------
+# sentence-transformers + faiss-cpu are in requirements-vector.txt. START_HERE.bat installs them too; if that
+# install fails (e.g. no internet), the app still runs on the TF-IDF channel and says so in the logs.
+
+# vector search (also in requirements-vector.txt) - listed here too so one-file installers (Streamlit Community
+# Cloud, Hugging Face Spaces) get the real MiniLM + FAISS retrieval, not the TF-IDF fallback
+fastembed>=0.4
+faiss-cpu>=1.8

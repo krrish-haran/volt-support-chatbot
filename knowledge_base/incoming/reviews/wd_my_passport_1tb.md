@@ -1,0 +1,62 @@
+---
+doc_id: "reviews/wd_my_passport_1tb"
+title: "WD My Passport 1TB Portable Drive - Customer Reviews"
+doc_type: "review"
+policy_key: "customer_reviews"
+version: 1
+product: "wd_my_passport_1tb"
+aliases: ["my passport", "wd my passport"]
+region: "global"
+access_level: "public"
+effective_date: "2024-01-01"
+expiry_date: "null"
+source_dataset: "McAuley-Lab/Amazon-Reviews-2023 (Hugging Face), Electronics category"
+source_url: "https://www.amazon.com/dp/B007TISRBK"
+---
+In a sample of 150 customer reviews of the WD My Passport 1TB Portable Drive in the dataset, the star ratings are: 5 stars: 63%, 4 stars: 14%, 3 stars: 7%, 2 stars: 1%, 1 star: 16%.
+
+Of the 150 sampled reviews of the WD My Passport 1TB Portable Drive, 89% are verified purchases, 77% are positive (4-5 stars) and 17% are negative (1-2 stars); 7% mention returning the product.
+
+In positive reviews of the WD My Passport 1TB Portable Drive, customers most often praise speed and performance (23% of positive reviews), value for money (22% of positive reviews), noise and heat (19% of positive reviews).
+
+In negative reviews of the WD My Passport 1TB Portable Drive, customers most often complain about reliability (40% of negative reviews), value for money (32% of negative reviews), speed and performance (24% of negative reviews).
+
+Customer review (1 out of 5 stars, verified purchase) of the WD My Passport 1TB Portable Drive: UPDATE: RETURNED IT AND BOUGHT THE BEST DRIVE EVER "Seagate FreeAgent GoFlex". Alright, first off I purchased this product because Western Digital is supposedly one of the biggest manufacturers when it comes to hard drives so I figured I couldn't go wrong and I steered clear of the Chinese Seagate drives. Shipping took a while to get here but there was no rush. OK, so here we go.
+
+Customer review (1 out of 5 stars, verified purchase) of the WD My Passport 1TB Portable Drive: Don't count on it for backup. I purchased this drive 3 years ago. I made a backup image of my laptop once at that time and put the drive away for safe keeping thinking I was all set in case of a laptop HD failure. Yesterday, I wanted to do another image backup of my laptop (second time use in 3 years) and the drive didn't show up in Device Manager on Windows 7. I spent hours Googling what could be wrong. Tried it on another laptop. Changed the cable. No joy.
+
+Customer review (1 out of 5 stars, verified purchase) of the WD My Passport 1TB Portable Drive: Very very practical reason not to buy one of these drives. The reason is that internally, this drive has no SATA interface. It's strictly USB 3.0, hard wired to the drive. Why is this a problem? Well, I've had two of these 2TB drives and they both have wonky USB interfaces. Very temperamental, one stopped working completely, the other connects only intermittently, if the stars align and you hold your tongue just so. The data is fine, it's still all on the drive, and the disk drive itself seems perfectly fine, when it deigns to connect.
+
+Customer review (1 out of 5 stars, unverified) of the WD My Passport 1TB Portable Drive: READ BEFORE BUYING. Passport to a rip-off. Short version: If a WD product proves defective and you don't return it in *better* package than they ship it in, they void your warrantee and you lose!!! Background: I purchased a WD 2TB "My Passport" (for Mac) in the first quarter 2013. The drive began failing just outside of Amazon's return window. I went to acquire an RMA # from the WD support site.
+
+Customer review (1 out of 5 stars, verified purchase) of the WD My Passport 1TB Portable Drive: Doesn't work. I was able to load a few files and then it died. My computers recognize the device for a few seconds and then stops working. I talked to WD support three times. They sent me a 3.0 Y USB cable and it still didn't work. They deemed the Passport defective. They offered to replace it but I would have to give them my credit card number for a &#34;hold&#34; until they got the old one back. No thanks!
+
+Customer review (5 out of 5 stars, verified purchase) of the WD My Passport 1TB Portable Drive: The PERFECT External Storage Drive For My Macbook Pro. Wow. So many mixed reviews here, and like those of you who are pondering over whether it is worth purchasing this Western Digital MY PASSPORT, there may not be a clear answer. Let me tell you my story. Recently bought the new Retina Macbook Pro with its 500GB SSD drive. For a person like me who puts a lot of software on my laptop and does quite a bit of movie editing, hard drive space is a premium.
+
+Customer review (5 out of 5 stars, unverified) of the WD My Passport 1TB Portable Drive: This one is a winner. I exercised this little drive pretty hard and it performed. Here is what I did: I used my Apple iMac to test the drive. This computer only offers USB 2.0, so that is what I used. I used this drive as a Time Machine backup device, with data encryption. Unless you are an Apple user, that won't mean much to you. But this is relevant to any customer: Using the drive for the first time kept it writing, without interruption, for 48 hours straight.
+
+Customer review (4 out of 5 stars, unverified) of the WD My Passport 1TB Portable Drive: High Capacity, Easy to Use Backup Drive. Let's face it. Computers break and hard drives fail. If you're like me, you have your entire music collection, countless photos, and important documents on your home computer. It's important to back up your files in at least one, if not two, places. Cloud services are becoming more popular, with the Amazon Cloud, the iCloud, Box, Dropbox, Google Drive and others offering free and paid cloud storage.
+
+Customer review (4 out of 5 stars, verified purchase) of the WD My Passport 1TB Portable Drive: Have a Mac? Want to save $30? Read this. I purchased this WD 1TB My Passport because I needed a backup drive. I knew Western Digital would be a good fit because Apple, in fact, used WD's My Passport as their recommended drive for some time (Labeled WD My Passport... for Mac and marked up to $129.00). guess what, the only difference is the formatting of the drive. This drive is $99.00 (cheaper in other colors), and the one "for Mac" was $129.00. That's Apple for you.
+
+Customer review (5 out of 5 stars, unverified) of the WD My Passport 1TB Portable Drive: 2 Terabytes in your pocket? Astounding. Arthur C. Clarke said, not so many decades ago that "any sufficiently advanced technology is indistinguishable from magic". Two Terabytes of storage in a package small enough to hold in your hand is, indeed, magic. Western Digital's engineers have packed this into a small housing measuring 3.24 x 4.37 x 0.82 inches. According to Western Digital, you could store 400,000 photos or 150 hours of video or 500,000 songs in this 2 Terabytes. Astounding.
+
+Customer review (5 out of 5 stars, verified purchase) of the WD My Passport 1TB Portable Drive: Phenomenally Fast, Reliable, As Compact as a Compact, and No "Installation". After 6 years, my wife's computer crashed last week. It was so bad, you could hear the "Thud" downstairs. After ordering a new computer, we also ordered this 500 GB USB Passport to replace the 3 year-old Passport we used to back up her files (and some programs). Now she has a 500GB backup for a 250GB internal drive.
+
+Customer review (5 out of 5 stars, verified purchase) of the WD My Passport 1TB Portable Drive: WD My Passport 2TB Portable External Hard Drive Storage USB 3.0 Black. This drive is very small and could fit into a man's shirt pocket. It is a usb3 drive which makes the transfer of files very fast. It uses the power from your usb port. You can plug it into a usb2 or usb3 port. Please keep in mind that because it is powered by the usb port, that some older laptop computers cannot power some of the external hard drives that need power from them. I have had this drive for several months and it gets a work out.
+
+Customer review (4 out of 5 stars, unverified) of the WD My Passport 1TB Portable Drive: I would definitely recommend this external drive. As someone who has been backing up data for years, I was pleasantly surprised to discover that this 2TB unit does not require a separate power supply like older versions did (I still have one of those WDBook units that are quite large and require to be plugged to a power outlet) These days everything seems to be pointing to the cloud, but when you have data you have been keeping for years (I still have a few DVD folders filled with discs), you are talking about a size of data that may not be practical to upload somewhere to keep as a backup.
+
+Customer review (4 out of 5 stars, verified purchase) of the WD My Passport 1TB Portable Drive: Disk Conflict Problem. Let me make it clear that I like this product. Its AFT that somebody came up with a 2TB portable, and it comes as no surprise that WD was the one to do it. I like it so much that I now have three of them. BUT there is a problem with these drives if you try to load more than one. I do not know if this is true for XP, but if you have W7/64 like me, you may run into some problems.
+
+Customer review (5 out of 5 stars, unverified) of the WD My Passport 1TB Portable Drive: Impressive Little Drive. I've had this drive now for a couple of weeks, I put it through some tests before I set it up for what I really intend for it to be. First I connected to my PC laptop just to see how it responds. I didn't install any of the software and it connected just fine. Copying data to and from it is fast, though I didn't run any speed tests. Then I connected it to my Synology NAS, and it worked just like an extra volume on the NAS.
+
+Customer review (5 out of 5 stars, unverified) of the WD My Passport 1TB Portable Drive: Best in its class. I give this drive five stars for its size - its physical dimensions - because although I have the same quibbles about it as I do with all other external drives, its size is smaller than other 2.5" external hard drives I've seen, including the 1.5TB Seagate that I own.
+
+Customer review (4 out of 5 stars, unverified) of the WD My Passport 1TB Portable Drive: super fast. This drive has amazing capacity - 2 terabytes, and runs a category backup very fast. I used this device with a Win XP laptop and I had to download the driver for it from their website instead of windows being able to install it automatically, hence the -1 star. It has some great software as it will do a category backup instead of just files and directories. It backed up about 250 MB of files in a couple of minutes over USB 2.0 .
+
+Customer review (3 out of 5 stars, verified purchase) of the WD My Passport 1TB Portable Drive: Fast, portable drive, but be aware of its limitations. I have purchased this drive (the smallest, 320GB version) for transferring different files from different devices I have at home. I have no need for included software (I've erased all of it during the formatting) so I can't comment on this redundant fluff. From what I've tested, the drive performs pretty fast, especially when connected to USB 3.0 port (more than 2x transfer speeds compared to when it was connected to USB 2.0 port), and from that point I have no complains.
+
+Customer review (4 out of 5 stars, unverified) of the WD My Passport 1TB Portable Drive: Big data capacity, absurdly short data cord and downright dumb disk activity light placement. I use an external hard drive as one of three backup techniques (internal hard drive, external hard drive and networked attached storage). This was selected as a preemptive replacement for a [[ASIN:B0041OSQ9S 1 TB WD external drive]] that begin experiencing bad sectors (just two months out of warranty; but that's another story...). Pros: -Big capacity -Small footprint -Bus powered (no power cable!) -Fast data transfer (~35 MB/SEC; probably limited by hard drive speeds) -Reasonably priced Cons: -Short short short USB cable (approximately 17").
+
+Customer review (5 out of 5 stars, verified purchase) of the WD My Passport 1TB Portable Drive: great Product. I have an extensive music and photo library that has grown over the years. I've migrated from several external storage devices as their capacity and reliability became in question. I have all my media on my iMac - one note on this product - you will need to reformat it before you can begin using it. I transferred a little over 1TB when I set this up. It is very small - which is why they promote it as portable.
