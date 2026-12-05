@@ -127,7 +127,7 @@ class OpenAICompatibleLLM:
                     wait = float((getattr(r, "headers", None) or {}).get("retry-after") or 2 ** attempt)
                 except ValueError:
                     wait = float(2 ** attempt)
-                wait = min(max(wait, 0.0), 60.0)
+                wait = min(max(wait, 0.0), float(os.environ.get("LLM_MAX_WAIT") or 60.0))
                 log.warning("%s rate limited, retrying in %.0fs (attempt %d of %d)", self.name, wait, attempt + 1, retries)
                 time.sleep(wait)
                 r = requests.post(f"{self.base_url}/chat/completions", json=body, headers=headers, timeout=self.timeout)

@@ -16,6 +16,10 @@ import html
 import json
 import time
 import os
+# a customer waiting in the chat should not sit through minutes of rate-limit back-off (evaluation scripts keep
+# the longer defaults): at most 2 retries, 10 s apart, then the answer falls back to the quoted source
+os.environ.setdefault("LLM_MAX_RETRIES", "2")
+os.environ.setdefault("LLM_MAX_WAIT", "10")
 import re
 import sys
 import uuid
@@ -612,6 +616,30 @@ def assistant_page(platform: SupportPlatform, pr: Principal) -> None:
             res = platform.feedback(pr, bool(queued_fb))
         _append_reply(platform, pr, conv, log, res)
         return
+    resume = None
+    if log and log[-1]["role"] == "user" and log[-1].get("pending") is not None and queued is None:
+        # the last question never got its answer (the page reran or the connection dropped mid-answer, which left
+        # the chat stuck on the question): answer it now instead of making the customer type it again
+        resume = log[-1]
+    if resume is not None and raw is None:
+        resume["attempts"] = resume.get("attempts", 0) + 1
+        if resume["attempts"] > 2 or not resume["pending"]:
+            resume.pop("pending", None)
+            log.append({"role": "assistant", "text": "Sorry, that message didn't go through. Please send it again.",
+                        "error": True})
+            save_chat(platform, pr.id, conv)
+            st.rerun()
+        text = resume["pending"]
+        if not _within_limit(pr.id):
+            st.warning(f"This shared demo allows {RATE_LIMIT} questions per 10 minutes per account. Please try "
+                       "again in a few minutes.")
+            return
+        with col, st.spinner("Searching the knowledge base and writing a grounded answer..."):
+            res = platform.chat(pr, text)
+        _append_reply(platform, pr, conv, log, res)
+        return
+    if resume is not None:
+        resume.pop("pending", None)          # a new message was sent: the old one is left as it was
     if queued:
         text = queued
     elif rec is not None and rec.getvalue():
@@ -641,13 +669,20 @@ def assistant_page(platform: SupportPlatform, pr: Principal) -> None:
         st.warning(f"This shared demo allows {RATE_LIMIT} questions per 10 minutes per account, so everyone gets a "
                    "turn. Please try again in a few minutes.")
         return
-    log.append({"role": "user", "text": shown})
+    # saved as "pending" first, so a rerun or dropped connection while the answer is written resumes it
+    log.append({"role": "user", "text": shown, "pending": text if upload is None else ""})
+    save_chat(platform, pr.id, conv)
     with col, st.spinner("Searching the knowledge base and writing a grounded answer..."):
         res = platform.chat(pr, text, upload=upload)
     _append_reply(platform, pr, conv, log, res)
 
 
 def _append_reply(platform: SupportPlatform, pr: Principal, conv: dict, log: list, res: dict) -> None:
+    for x in reversed(log):              # the question has its answer now
+        if x["role"] == "user":
+            x.pop("pending", None)
+            x.pop("attempts", None)
+            break
     view = public_view(res)
     reply = view["reply"]
     lang = view.get("language") or "en"

@@ -146,3 +146,18 @@ def test_public_link_hides_the_sample_list_and_limits_questions(public_app):
     assert "14 days" in app.chat_message[-1].markdown[0].value
     app.chat_input[0].set_value("How much does Volt Care+ cost?").run()     # limit is 1 per 10 minutes here
     assert any("questions per 10 minutes" in w.value for w in app.warning)
+
+
+def test_a_question_left_without_an_answer_is_answered_on_the_next_run(app):
+    """A rerun or dropped connection while the answer was being written left the chat stuck on the question:
+    the next run answers it, without the customer typing it again."""
+    sign_in(app, "customer")
+    app.chat_input[0].set_value("What is the return window?").run()
+    conv = app.session_state["conv"]
+    conv["turns"].append({"role": "user", "text": "Price of Volt Care+", "pending": "Price of Volt Care+"})
+    app.session_state["conv"] = conv
+    app.run()
+    assert not app.exception
+    assert app.chat_message[-1].name == "assistant"
+    assert app.chat_message[-2].markdown[0].value == "Price of Volt Care+"
+    assert "pending" not in app.session_state["conv"]["turns"][-2]
