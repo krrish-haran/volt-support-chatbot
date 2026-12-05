@@ -654,3 +654,22 @@ for _lang, _txt in (("en", "**Separate, optional paid plan for this product (not
                     ("es", "**Plan opcional de pago para este producto (no forma parte de la garantía):**"),
                     ("fr", "**Formule payante facultative pour ce produit (ne fait pas partie de la garantie) :**")):
     T.setdefault(_lang, {})["plan_option"] = _txt
+
+# out-of-scope questions (not about the store, its products or electronics support): a clear guardrail, never a ticket
+for _lang, _txt in (
+        ("en", "I'm Volt Support's assistant for consumer electronics, so I can't help with that. I can help with "
+               "orders, returns and refunds, payments and EMI, warranty and Volt Care+, our products, and fixing "
+               "device problems - what would you like to know?"),
+        ("hi", "मैं Volt Support का कंज़्यूमर इलेक्ट्रॉनिक्स असिस्टेंट हूँ, इसलिए इसमें मदद नहीं कर सकता। मैं ऑर्डर, रिटर्न और "
+               "रिफंड, पेमेंट और EMI, वारंटी और Volt Care+, हमारे प्रोडक्ट्स और डिवाइस की समस्याओं में मदद कर सकता हूँ - "
+               "आप क्या जानना चाहेंगे?"),
+        ("hi-Latn", "Main Volt Support ka consumer electronics assistant hoon, isliye isme madad nahi kar sakta. Main "
+                    "orders, return aur refund, payment aur EMI, warranty aur Volt Care+, hamare products aur device "
+                    "problems mein madad kar sakta hoon - aap kya jaanna chahenge?"),
+        ("es", "Soy el asistente de Volt Support para electrónica de consumo, así que no puedo ayudar con eso. Puedo "
+               "ayudarle con pedidos, devoluciones y reembolsos, pagos y plazos, garantía y Volt Care+, nuestros "
+               "productos y problemas con sus dispositivos. ¿Qué le gustaría saber?"),
+        ("fr", "Je suis l'assistant de Volt Support pour l'électronique grand public, je ne peux donc pas vous aider "
+               "sur ce sujet. Je peux vous aider pour les commandes, retours et remboursements, paiements, garantie "
+               "et Volt Care+, nos produits et les problèmes d'appareils. Que souhaitez-vous savoir ?")):
+    T.setdefault(_lang, {})["off_topic"] = _txt

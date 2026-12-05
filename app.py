@@ -287,6 +287,8 @@ div[data-testid="stChatMessage"]:has(.v-done) { padding-bottom: 1.4rem !importan
    border-left: 3px solid var(--accent); border-radius: 12px; padding: .7rem 1rem; }
 .v-ticket .tk-ico { font-size: 1.2rem; } .v-ticket .tk-id { font-weight: 600; color: #fff; font-size: .92rem; margin-bottom: .35rem; }
 .v-ticket .tk-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+[data-testid="stElementContainer"]:has(.v-ticket) { margin-bottom: .7rem; }
+[data-testid="stElementContainer"]:has(.v-chips) { margin-top: .2rem; }
 
 /* ---------- input */
 div[data-testid="stBottom"] > div { background: var(--bg); }

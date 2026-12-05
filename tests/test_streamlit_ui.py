@@ -18,6 +18,8 @@ def app(tmp_path, monkeypatch):
     monkeypatch.setenv("SUPPORT__APP__DATA_DIR", str(tmp_path / "data"))
     monkeypatch.setenv("SUPPORT_DISABLE_SCHEDULER", "1")
     monkeypatch.delenv("SUPPORT_DEMO_PASSWORD", raising=False)       # the app's default: sample2026
+    import streamlit as st
+    st.cache_resource.clear()                                         # no platform left over from another test
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=300)
     at.run()
     assert not at.exception
@@ -111,6 +113,8 @@ def public_app(tmp_path, monkeypatch):
     monkeypatch.setenv("SUPPORT_QUESTIONS_PER_10_MIN", "1")
     monkeypatch.delenv("SUPPORT_DEMO_PASSWORD", raising=False)
     monkeypatch.delenv("SUPPORT_JWT_SECRET", raising=False)
+    import streamlit as st
+    st.cache_resource.clear()
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=300)
     at.run()
     assert not at.exception

@@ -598,14 +598,23 @@ class SupportPlatform:
             wants_human = wants_human or any(i.name == "human_agent" for i in intents)
             wants_ticket = bool(re.search(TICKET_REQUEST, clean, re.I))
             complaint = sent.is_negative or sent.label == "urgent" or wants_ticket
+            genuine = self._genuine_issue(state, intents, ents)
+            off_topic = bool(state.pop("_off_topic_turn", False))
             triggered = self.escalations.evaluate(state, sent, risk_list, now, wants_human, complaint)
+            if not genuine or off_topic:
+                # mood alone never opens a ticket: only a real support issue does (risks and an explicit request
+                # for a person or a ticket always do)
+                triggered = [x for x in triggered if x[0] not in
+                             ("repeated_negative", "urgent_complaint", "after_hours_complaint",
+                              "unresolved_negative_timeout")]
             for g in guard_triggers:
                 if g[0] not in state["escalated_conditions"] and g[0] not in [x[0] for x in triggered]:
                     triggered.append(g)
                 if g[0] not in state["handled_guards"]:
                     state["handled_guards"].append(g[0])
             unanswered_limit = int(cfg.get("tickets.unanswered_before_ticket", 2))
-            if (wants_ticket or len(state.get("unanswered", [])) >= unanswered_limit) and \
+            if (wants_ticket or (unanswered_limit > 0 and genuine and
+                                 len(state.get("unanswered", [])) >= unanswered_limit)) and \
                     "unresolved_conversation" not in state["escalated_conditions"] and not triggered:
                 triggered.append(("unresolved_conversation", "Conversation could not be resolved by the assistant"
                                   if not wants_ticket else "Customer asked to raise a ticket", state["last_urgent"]))
@@ -1014,10 +1023,48 @@ class SupportPlatform:
                 replies.append(t(lang, "clarify_intent"))
             elif quiet_miss:
                 pass   # the file itself was answered above; no "couldn't find this" on top of it
+            elif self._off_topic(intent, res, state):
+                # not about the store, its products or electronics support ("what is hypothesis testing?"): a clear
+                # guardrail - no "shall I connect you with an agent?", never counted towards a ticket
+                replies.append(t(lang, "off_topic"))
+                state["_off_topic_turn"] = True
+                return
             else:
                 replies.append(t(lang, "no_evidence"))
                 state["pending"] = {"type": "confirm", "offer": "agent"}
             state.setdefault("unanswered", []).append(intent.text)
+
+    SUPPORT_INTENTS = {"refund", "payment", "duplicate_payment", "emi", "warranty", "delivery", "technical",
+                       "order_status", "account_access", "account_compromise", "safety", "legal", "product_info",
+                       "ticket_status", "human_agent"}
+
+    def _off_topic(self, intent, res, state: dict | None = None) -> bool:
+        """A question outside the assistant's domain: no support intent, no product or brand of ours, no code, and
+        nothing in the knowledge base answered it. Questions about the store itself (opening hours, stock price,
+        a showroom) are in-domain and keep their own answer or decline."""
+        if intent.name in self.SUPPORT_INTENTS:
+            return False
+        if state and (state.get("support_topic") or state.get("issue") or state.get("active_issue")
+                      or state.get("last_topic")):
+            return False      # a follow-up in a real support conversation ("again the same problem") is in scope
+        trace = getattr(res, "trace", {}) or {}
+        if trace.get("products_detected") or trace.get("codes") or getattr(res, "unknown_models", None):
+            return False
+        words = intent.text.lower()
+        if re.search(r"\b(volt|order|store|shop|deliver|refund|return|warrant|product|device|gadget|electronic|"
+                     r"speaker|headphone|earbud|laptop|tv|monitor|camera|watch|phone|charger|cable|ssd|drive|router|"
+                     r"battery|bluetooth|wi-?fi|app|account|ticket|invoice|price|discount|offer)\w*", words):
+            return False
+        return float(getattr(res, "retrieval_score", 0) or 0) < float(self.cfg.get("rag.min_relevance", 0.30))
+
+    def _genuine_issue(self, state: dict, intents, ents) -> bool:
+        """Tickets are for real support problems: a support intent in this conversation, an order ID, a device
+        problem being diagnosed, or an open issue - not frustration about an off-topic question."""
+        if any(i.name in self.SUPPORT_INTENTS - {"product_info"} for i in intents):
+            state["support_topic"] = True
+        if ents.order_ids or state.get("issue") or state.get("active_issue"):
+            state["support_topic"] = True
+        return bool(state.get("support_topic"))
 
     DAMAGE = re.compile(r"\b(accident\w*|drop(ped)?|fell|crack\w*|broken screen|screen (broke|replacement)|liquid|water damage|"
                         r"spill\w*|physical damage|data (loss|recovery)|drive fail\w*)\b", re.I)

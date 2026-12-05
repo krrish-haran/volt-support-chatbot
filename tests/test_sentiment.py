@@ -69,7 +69,7 @@ def test_high_risk_detected_in_any_language(platform, customer, msg, risk):
 
 def test_repeated_negative_messages_escalate(platform, customer):
     platform.chat(customer, "My name is Kiran Das, kiran@example.com")
-    platform.chat(customer, "The quiz page is broken and useless")
+    platform.chat(customer, "My new laptop is not working, the screen is broken and useless")   # a real support problem
     r2 = platform.chat(customer, "Still not working, this is terrible")
     assert not any(e["condition"] == "repeated_negative" for e in r2["escalations"])
     r3 = platform.chat(customer, "Again the same problem, I am fed up")
@@ -79,7 +79,7 @@ def test_repeated_negative_messages_escalate(platform, customer):
 
 def test_sarcasm_counts_as_negative_for_escalation(platform, customer):
     platform.chat(customer, "I'm Sam Roy, sam@example.com")
-    platform.chat(customer, "Oh great, the video crashed again 🙄")
+    platform.chat(customer, "Oh great, my new laptop is not working again 🙄")
     platform.chat(customer, "Wow, thanks a lot for nothing")
     r = platform.chat(customer, "Just perfect, still broken")
     assert any(e["condition"] == "repeated_negative" for e in r["escalations"])
@@ -96,7 +96,8 @@ def test_urgent_complaint_after_hours_goes_to_on_call(platform, customer, clock)
 
 def test_normal_complaint_after_hours_scheduled_next_working_day(platform, customer, clock):
     clock.set(datetime(2026, 10, 30, 19, 0))  # Friday evening -> next working day is Monday
-    r = platform.chat(customer, "The quiz scores are wrong, this is disappointing. I'm Omar Khan, omar@example.com")
+    r = platform.chat(customer, "My new laptop is not working properly, this is disappointing. "
+                                "I'm Omar Khan, omar@example.com")
     esc = r["escalations"][0]
     assert esc["condition"] == "after_hours_complaint" and esc["queue"] == "next_business_day"
     assert esc["scheduled_for"].startswith("2026-11-02T09:00")

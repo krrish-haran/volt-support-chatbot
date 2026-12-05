@@ -295,3 +295,34 @@ def test_model_failures_fall_back_to_the_checked_quote_never_crash(platform, cus
     assert "Traceback" not in r["reply"] and "error" not in r["reply"].lower()
     r = platform.chat(customer, "¿Cuál es el plazo de devolución?")          # translation path fails too
     assert r["answers"][0]["status"] == "answered" and "14" in r["reply"]
+
+
+@pytest.mark.parametrize("question", ["what is hypothesis testing", "What is the capital of France?",
+                                      "write me a poem about love", "how to cook pasta"])
+def test_off_topic_questions_get_a_clear_guardrail_and_never_a_ticket(platform, customer, question):
+    for _ in range(3):                                   # asking again (even annoyed) never turns into a ticket
+        r = platform.chat(customer, question + "?? answer me!!")
+        assert "Volt Support's assistant for consumer electronics" in r["reply"]
+        assert "can't help with that" in r["reply"] and "connect you" not in r["reply"]
+        assert not r.get("ticket")
+    assert not platform.db.query("SELECT ticket_id FROM tickets")
+
+
+def test_store_questions_are_not_treated_as_off_topic(platform, customer):
+    for q in ("Do you have a store in Mumbai's Phoenix Mall?", "What are your opening hours?",
+              "How do I install Windows 11 on my desktop PC?", "Do you sell refrigerators?"):
+        assert "can't help with that" not in platform.chat(customer, q)["reply"], q
+
+
+def test_a_genuine_problem_still_raises_a_ticket(platform, customer):
+    r = platform.chat(customer, "I was charged twice for order VLT-2026-10452, please fix this")
+    assert r.get("ticket") or "ticket" in r["reply"].lower() or "agent" in r["reply"].lower()
+
+
+def test_round_the_clock_support_in_the_app_settings():
+    """The shipped settings keep support open 24/7 (no 'outside business hours' replies) and never open a
+    ticket just because questions went unanswered."""
+    import yaml
+    cfg = yaml.safe_load((Path(__file__).resolve().parents[1] / "config" / "settings.yaml").read_text(encoding="utf-8"))
+    assert len(cfg["business_hours"]["workdays"]) == 7 and not cfg["business_hours"]["holidays"]
+    assert cfg["tickets"]["unanswered_before_ticket"] == 0

@@ -68,8 +68,10 @@ def test_full_journey_multilingual_unresolved_to_ticket(platform, customer):
     r = platform.chat(customer, "¿Cuál es el precio de un Tesla en Alemania?")
     assert r["answers"][0]["status"] in ("no_evidence", "not_in_catalog")
     r = platform.chat(customer, "¿Y el horario de la tienda física en Madrid?")
-    assert r["ticket"] is not None   # two unanswered questions -> ticket instead of guessing
-    assert r["language"] == "es"
+    # unanswered questions alone are not a support problem: no ticket, the customer is offered an agent instead
+    assert r["ticket"] is None and r["language"] == "es"
+    r = platform.chat(customer, "Sí, quiero hablar con una persona")
+    assert r["ticket"] is not None and r["language"] == "es"
 
 
 def test_agent_sees_internal_policy_customer_does_not(platform, customer):

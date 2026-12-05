@@ -382,7 +382,8 @@ entities:
 tickets:
   mandatory_fields: ["customer_name", "contact", "issue_description"]
   category_required: {billing: ["order_id"]}     # extra mandatory fields per issue category
-  unanswered_before_ticket: 2                     # offer a ticket after N questions the KB couldn't answer
+  unanswered_before_ticket: 0                     # 0 = never open a ticket just because questions went unanswered
+                                                  # (the customer is offered an agent and can say yes)
   duplicate_window_hours: 72
   duplicate_similarity: 0.6
   related_similarity: 0.35
@@ -392,10 +393,12 @@ tickets:
   sla_warning_ratio: 0.75
 
 business_hours:
-  workdays: ["mon", "tue", "wed", "thu", "fri"]
-  start: "09:00"
-  end: "18:00"
-  holidays: ["2026-01-26", "2026-08-15", "2026-10-02", "2026-11-09", "2026-12-25"]
+  # support is open around the clock: customers can ask and raise tickets any time, SLAs run continuously
+  # (the tests still check the engine with a 09:00-18:00 weekday calendar, tests/conftest.py)
+  workdays: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+  start: "00:00"
+  end: "23:59"
+  holidays: []
 
 agents:
   - {id: "A1", name: "Asha", skills: ["billing", "refund"], languages: ["en", "hi"], available: true, max_load: 5}

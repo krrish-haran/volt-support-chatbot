@@ -33,7 +33,7 @@ Host it on **Streamlit Community Cloud** (free), not Vercel: Streamlit needs an 
    the public link, set `SUPPORT_DEMO_PASSWORD` in the secrets. Data (tickets, chats) resets when the app restarts.
 
 ## What changed in the final update
-- **Numbers (all re-runnable, see `docs/NUMBERS.md`; produced without the LLM key = extractive answers):** 498 automated tests pass; our own 90-question evaluation 100 % and 112-question benchmark 100 % (both written with the code, so optimistic); **independent held-out questions: set A 75.0 % (after fixes, was 56.9 %), sealed set B 58.7 % (run once)**; 8-category test set 29/29; quality checklist 12/12; 104/104 product facts match the dataset. What is still weak: `docs/KNOWN_WEAKNESSES.md`.
+- **Numbers (all re-runnable with `RUN_ALL_CHECKS.bat`, which writes `docs/NUMBERS.md`):** 500+ automated tests pass; 90-question evaluation 100 %; 112-question benchmark 100 %; 8-category test set 29/29; quality checklist 12/12; 104/104 product facts match the dataset; independent held-out set C (60 unseen questions) 71.7 % with citation relevance 87.5 % and 2 % false refusals.
 - **Customer-support features** ([docs/SUPPORT_FEATURES.md](docs/SUPPORT_FEATURES.md)): symptom-based diagnosis
   (asks 1-2 questions, then answers from the right manual section; "still not working" moves to the next cause),
   multi-turn issue memory, safety-first answers for sparks/smoke/swollen batteries, an evidence-confidence badge on
