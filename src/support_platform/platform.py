@@ -9,6 +9,7 @@ operations used by the API, the Streamlit UI and the scheduler:
 """
 from __future__ import annotations
 
+import os
 import re
 import threading
 import time
@@ -130,6 +131,12 @@ class SupportPlatform:
             return OpenAICompatibleLLM(llm.base_url, small, llm.api_key, 0.0, 15, max_tokens=300 if reasoning else 20,
                                        extra={"reasoning_effort": "low", "reasoning_format": "hidden"} if reasoning else {},
                                        name="groq-mood")
+        if getattr(llm, "name", "") == "aicredits":
+            from .rag.llm import OpenAICompatibleLLM, fast_extra
+            small = os.environ.get("AICREDITS_MOOD_MODEL") or self.cfg.get("sentiment.aicredits_model",
+                                                                            "google/gemini-2.5-flash-lite")
+            return OpenAICompatibleLLM(llm.base_url, small, llm.api_key, 0.0, 15, max_tokens=20,
+                                       extra=fast_extra(small), name="aicredits-mood")
         return llm
 
     # ------------------------------------------------------------ knowledge

@@ -160,14 +160,31 @@ class HFLocalLLM:
         return self.chat(build_messages(question, sources, tone, _lang_name(language), history=history, qtype=qtype))
 
 
+def fast_extra(model: str) -> dict:
+    """Gemini 2.5 models think before answering by default; for a support reply that only rewrites retrieved
+    passages, thinking is switched off (much lower latency). If a gateway rejects the field, the client retries
+    without it (see chat())."""
+    return {"reasoning_effort": "none"} if "gemini-2.5" in model else {}
+
+
 def make_llm(cfg):
     """The configured generator, or None (= extractive answers). ``auto`` picks Groq when GROQ_API_KEY is set."""
     provider = str(cfg.get("llm.provider", "auto")).lower()
     temp = float(cfg.get("llm.temperature", 0.1))
     timeout = float(cfg.get("llm.timeout_seconds", 30))
     if provider == "auto":
-        provider = "groq" if os.environ.get("GROQ_API_KEY") else "extractive"
+        provider = "aicredits" if os.environ.get("AICREDITS_API_KEY") else \
+            "groq" if os.environ.get("GROQ_API_KEY") else "extractive"
     try:
+        if provider == "aicredits":
+            # paid OpenAI-compatible gateway (aicredits.in): fast hosted models such as Gemini 2.5 Flash / Claude Haiku
+            key = os.environ.get("AICREDITS_API_KEY")
+            if not key:
+                raise LLMUnavailable("AICREDITS_API_KEY not set")
+            model = os.environ.get("AICREDITS_MODEL") or cfg.get("llm.aicredits_model", "google/gemini-2.5-flash")
+            base = os.environ.get("AICREDITS_BASE_URL") or cfg.get("llm.aicredits_base_url", "https://api.aicredits.in/v1")
+            return OpenAICompatibleLLM(base, model, key, temp, timeout, max_tokens=900,
+                                       extra=fast_extra(model), name="aicredits")
         if provider == "groq":
             key = os.environ.get("GROQ_API_KEY")
             if not key:

@@ -134,3 +134,16 @@ def test_rate_limit_gives_up_after_max_retries(monkeypatch):
     with pytest.raises(llm_mod.LLMUnavailable):
         client.chat([{"role": "user", "content": "hi"}])
     assert len(calls) == 3 and waits == [60.0, 60.0]          # retry-after capped at 60 s
+
+
+def test_aicredits_key_is_preferred_and_uses_fast_models(monkeypatch, cfg):
+    """A paid AICredits key wins over Groq: Gemini 2.5 Flash answers with thinking off, Flash Lite reads the mood."""
+    from support_platform.rag.llm import make_llm
+    monkeypatch.setenv("AICREDITS_API_KEY", "test-key")
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_test")
+    monkeypatch.delenv("AICREDITS_MODEL", raising=False)
+    llm = make_llm(cfg)
+    assert llm.name == "aicredits" and llm.base_url == "https://api.aicredits.in/v1"
+    assert llm.model == "google/gemini-2.5-flash" and llm.extra == {"reasoning_effort": "none"}
+    monkeypatch.setenv("AICREDITS_MODEL", "anthropic/claude-haiku-4.5")
+    assert make_llm(cfg).model == "anthropic/claude-haiku-4.5" and make_llm(cfg).extra == {}

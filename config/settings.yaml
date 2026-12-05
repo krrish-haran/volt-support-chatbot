@@ -18,9 +18,13 @@ app:
   public_url: ""
 
 llm:
-  # auto = an open-weight model on Groq when GROQ_API_KEY is set (free key: https://console.groq.com/keys),
-  # otherwise extractive answers. Options: auto | groq | ollama | openai_compatible | hf_local | gemini | extractive
+  # auto = the paid AICredits gateway when AICREDITS_API_KEY is set (fastest), else an open-weight model on Groq
+  # when GROQ_API_KEY is set (free key: https://console.groq.com/keys), else extractive answers.
+  # Options: auto | aicredits | groq | ollama | openai_compatible | hf_local | gemini | extractive
   provider: "auto"
+  aicredits_base_url: "https://api.aicredits.in/v1"
+  aicredits_model: "google/gemini-2.5-flash"   # also allowed on the key: google/gemini-2.5-flash-lite,
+                                                # anthropic/claude-haiku-4.5, anthropic/claude-haiku-5.5
   groq_model: "openai/gpt-oss-120b"            # open-weight (Apache 2.0); faster: openai/gpt-oss-20b
   ollama_url: "http://localhost:11434/v1"      # provider: ollama - fully local, no key
   ollama_model: "llama3.2"
@@ -416,6 +420,7 @@ sentiment:
   # the mood is decided by retrieving the nearest labelled example messages (sentiment/rag_classifier.py); with an
   # LLM configured, a small fast model makes the final call from those retrieved examples (few-shot)
   use_llm: true
+  aicredits_model: google/gemini-2.5-flash-lite   # mood model when the AICredits key is used
   llm_model: openai/gpt-oss-20b   # small, fast, its own Groq rate limit (llama-3.1-8b-instant is not available on every key)
 
 diagnosis:

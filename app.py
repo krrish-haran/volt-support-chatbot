@@ -1340,11 +1340,17 @@ def model_page(platform: SupportPlatform, pr: Principal) -> None:
     stats([(getattr(cur, "model", "none - extractive") if cur else "none - extractive", "current generator"),
            (getattr(cur, "name", "-") if cur else "-", "provider"),
            (platform.cfg.get("llm.temperature", 0.1), "temperature")])
-    provider = st.radio("Provider", ["groq", "ollama", "extractive"], horizontal=True,
-                        format_func=lambda x: {"groq": "Groq (free API key, open-weight models)",
+    provider = st.radio("Provider", ["aicredits", "groq", "ollama", "extractive"], horizontal=True,
+                        format_func=lambda x: {"aicredits": "AICredits (paid key, fastest)",
+                                               "groq": "Groq (free API key, open-weight models)",
                                                "ollama": "Ollama (local, no key)", "extractive": "No model"}[x])
     key, model = None, None
-    if provider == "groq":
+    if provider == "aicredits":
+        st.caption("Paid key from aicredits.in. It is saved only in this computer's .env file.")
+        key = st.text_input("AICREDITS_API_KEY", type="password", value="")
+        model = st.selectbox("Model", ["google/gemini-2.5-flash", "google/gemini-2.5-flash-lite",
+                                       "anthropic/claude-haiku-4.5", "anthropic/claude-haiku-5.5"])
+    elif provider == "groq":
         st.caption("Get a free key at console.groq.com/keys. It is saved only in this computer's .env file.")
         key = st.text_input("GROQ_API_KEY", type="password", value="")
         model = st.selectbox("Model", ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.6-27b"])
@@ -1358,8 +1364,10 @@ def model_page(platform: SupportPlatform, pr: Principal) -> None:
             lines = [ln for ln in lines if not ln.startswith(k + "=")] + [f"{k}={v}"]
             os.environ[k] = v
         if key:
-            put("GROQ_API_KEY", key.strip())
+            put("AICREDITS_API_KEY" if provider == "aicredits" else "GROQ_API_KEY", key.strip())
         put("SUPPORT__LLM__PROVIDER", provider)
+        if provider == "aicredits" and model:
+            put("AICREDITS_MODEL", model)
         if provider == "groq" and model:
             put("SUPPORT__LLM__GROQ_MODEL", model)
         if provider == "ollama" and model:
