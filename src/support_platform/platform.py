@@ -465,7 +465,10 @@ class SupportPlatform:
             # 4a'. domain guardrail (domain_guard.py): a message about another subject entirely ("what is
             # hypothesis testing?", "explain Python programming") is declined before retrieval, memory,
             # escalation or tickets - an open ticket is never touched by it
-            named = self._names_a_product(clean) or bool(ents.products or ents.order_ids or ents.error_codes)
+            named = self._names_a_product(clean) or bool(ents.products or ents.order_ids or ents.error_codes) or \
+                bool((known.get("product") or state.get("last_topic") or state.get("active_issue")) and
+                     re.search(r"\b(this|that|it|its|these|those|same|the one)\b", clean, re.I))
+            # ("what is the price of this product?" right after the JBL Flip 4 is about that product)
             scope = classify_scope(pivot if pivot and pivot != clean else clean, named)
             if scope.verdict == "out_of_scope" and pivot != clean and classify_scope(clean, named).verdict == "in_scope":
                 scope = classify_scope(clean, named)
