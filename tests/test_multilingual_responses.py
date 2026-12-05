@@ -121,10 +121,12 @@ def test_explicit_request_holds_until_the_customer_switches(platform):
     assert c["language"] == "es"
 
 
-def test_saved_preference_overrides_detection_but_not_an_explicit_request(platform):
+def test_saved_preference_yields_to_the_message_language_and_to_an_explicit_request(platform):
+    # the customer's current message wins when its language is clear (an English question is never answered
+    # in French because of a saved setting); the preference covers short or unclear messages
     platform.accounts.update_self("cust-emma", {"language_pref": "fr"})
     a = chat(platform, "cust-emma", "What is the refund window?")
-    assert a["language"] == "fr" and "14 jours" in a["reply"]
+    assert a["language"] == "en" and "14 days" in a["reply"]
     b = chat(platform, "cust-emma", "Answer in English please: what is the refund window?")
     assert b["language"] == "en" and "14 days" in b["reply"]
 

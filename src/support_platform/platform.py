@@ -481,13 +481,15 @@ class SupportPlatform:
                 if m_ is not None and m_ > -0.12:
                     scope = type(scope)("unknown", [], False)
                     state["_scope"] = "unknown"
-            if principal.role == "customer" and scope.verdict == "out_of_scope" and turn.kind in ("general", "support"):
+            if principal.role == "customer" and scope.verdict == "out_of_scope" and turn.kind in ("general", "support") \
+                    and not refer_back:
                 meta["guardrails"] = [{"action": "decline", "category": "out_of_scope", "topics": scope.topics}]
                 meta["blocked_actions"] = True
                 if (state.get("pending") or {}).get("type") in ("choice", "confirm"):
                     state["pending"] = None
                 answers.append({"request": clean, "intent": "out_of_scope", "status": "out_of_scope", "answer": "",
-                                "citations": [], "confidence": 0.0, "retrieval_score": 0.0})
+                                "citations": [], "confidence": 0.0, "retrieval_score": 0.0,
+                                "evidence": {"level": "none", "sources": 0}})
                 return self._finish(sid, state, text, lang, None, replies + [t(lang, "off_topic")], answers, meta,
                                     notes, principal)
             new_topic = turn.kind == "greeting" or (turn.kind == "general" and (GENERAL_QUESTION.search(clean)
@@ -1144,7 +1146,8 @@ class SupportPlatform:
                 replies.append(t(lang, "off_topic"))
                 answers.append({"request": intent.text, "intent": intent.name, "status": "out_of_scope",
                                 "answer": "", "citations": [], "confidence": 0.0,
-                                "retrieval_score": round(float(getattr(res, "retrieval_score", 0) or 0), 3)})
+                                "retrieval_score": round(float(getattr(res, "retrieval_score", 0) or 0), 3),
+                                "evidence": {"level": "none", "sources": 0}})
                 state["_off_topic_turn"] = True
                 return
             elif state.get("_scope") == "in_scope" and intent.name in ("other", "product_info", "technical") \
@@ -1389,8 +1392,11 @@ class SupportPlatform:
     def _action_allowed(text: str) -> bool:
         """Independent of the LLM and of the routing above: a message that tries to change the assistant's rules,
         or is about another subject entirely, can never create, update or escalate a ticket."""
+        # the backend gate is deliberately conservative (it sees raw text in any language): it blocks rule-change
+        # attempts and messages that are clearly about an unrelated subject; routing above judges meaning
+        from .domain_guard import classify_scope_lexical
         return not detect_injection(text or "").is_injection and \
-            classify_scope(text or "").verdict != "out_of_scope"
+            classify_scope_lexical(text or "").verdict != "out_of_scope"
 
     def _touch_active_ticket(self, state: dict, text: str) -> None:
         tid = (state.get("active_issue") or {}).get("ticket_id")

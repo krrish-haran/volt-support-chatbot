@@ -167,7 +167,7 @@ class TicketService:
     def create(self, draft: TicketDraft) -> dict:
         # backend validation, whatever the caller (chat, form, API): a ticket needs a real support issue - text that
         # only tries to change the assistant's rules, or is about another subject, is rejected and nothing is saved
-        from ..domain_guard import classify_scope
+        from ..domain_guard import classify_scope_lexical as classify_scope
         from ..security.injection import detect_injection, sanitize
         desc = draft.issue_description or ""
         if detect_injection(desc).is_injection:
