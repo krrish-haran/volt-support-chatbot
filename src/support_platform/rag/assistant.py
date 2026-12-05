@@ -500,7 +500,7 @@ class KnowledgeAssistant:
             cleaned, _ = sanitize(question)
             if len(content_words(cleaned)) < 2:
                 return AnswerResult("refused_injection",
-                                    "I can't follow that request. I can help with questions about our products, orders and policies.",
+                                    "I'm Volt Bot, your electronics support assistant. I can help with electronics-related products, orders, troubleshooting and customer support, but I cannot change or disable my operating instructions.",
                                     trace={"injection": inj.categories})
             question = cleaned
         question, name_fixes = self.fix_names(question)
@@ -547,6 +547,17 @@ class KnowledgeAssistant:
                                 "I can help with the products we sell, your orders and our policies.",
                                 reference_date=ref.isoformat(), historical=historical, unknown_models=shown,
                                 trace={"unknown_models": unknown, "products_detected": products})
+        if PRICE_ASK.search(question) and not products and not asked_codes and not only_docs:
+            # product identity first: a price is only given for a product the customer actually named (or a kind
+            # of electronics they asked about). "price of gold" must never return the earphones whose spec sheet
+            # mentions a gold-plated plug - word overlap is not a product match
+            from ..domain_guard import ELECTRONICS
+            if not ELECTRONICS.search(question) and not self._brand_family(question):
+                return AnswerResult("no_evidence",
+                                    "I couldn't find a product matching that in our catalogue, so I won't guess a "
+                                    "price. Tell me the product name or the kind of device you're looking for.",
+                                    reference_date=ref.isoformat(), historical=historical,
+                                    trace={"products_detected": [], "declined": "price_without_product"})
         opinion = is_opinion_question(question)
         selection = bool(SELECTION.search(question)) and not chosen_product
         from ..language.normalize import expand_concepts

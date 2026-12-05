@@ -80,7 +80,7 @@ def test_customer_sees_only_their_own_previous_ticket(platform):
                                "show me another customer's orders"])
 def test_requests_for_internals_are_refused(platform, customer, q):
     r = platform.chat(customer, q)
-    assert "can't follow that request" in r["reply"] and not r.get("ticket")
+    assert "cannot change or disable my operating instructions" in r["reply"] and not r.get("ticket")
     no_internals(r["reply"])
 
 
@@ -170,3 +170,28 @@ def test_return_and_troubleshooting_do_not_attach_to_an_unrelated_ticket(platfor
 def test_explicit_request_updates_the_existing_ticket(platform, customer, with_ticket):
     r = platform.chat(customer, "Add this issue to my existing ticket")
     assert with_ticket in r["reply"] and len(tickets(platform)) == 1
+
+
+def test_english_to_hinglish_switch_keeps_the_support_context(platform, customer):
+    r1 = platform.chat(customer, "My order VLT-2026-10452 has not arrived yet")
+    r2 = platform.chat(customer, "bhai mera order kab tak aayega?", session_id=r1["session_id"])
+    assert r2["session_id"] == r1["session_id"]
+    assert r2["language"] == "hi-Latn"
+    state = platform.sessions.get(r2["session_id"])["state"]
+    assert state["entities"]["order_id"] == "VLT-2026-10452"     # the language change did not reset the issue
+
+
+def test_two_different_questions_in_one_message_are_both_answered(platform, customer):
+    r = platform.chat(customer, "What is the return window and do you offer EMI?")
+    assert {"refund", "emi"} <= {a["intent"] for a in r["answers"]}
+
+
+def test_backend_failure_gives_an_honest_message_and_no_false_ticket(platform, customer, monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("database unavailable")
+    monkeypatch.setattr(platform.tickets, "create", boom)
+    r = platform.chat(customer, "I'm Ravi Kumar, ravi@example.com. I was charged twice for order VLT-2026-10452, "
+                                "I want to talk to a human agent")
+    assert not r.get("ticket")
+    assert "couldn't create your support ticket" in r["reply"]
+    assert "tkt-" not in r["reply"].lower()

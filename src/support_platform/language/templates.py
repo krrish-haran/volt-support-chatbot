@@ -9,7 +9,7 @@ T: dict[str, dict[str, str]] = {
         "noted": "Thanks, I've noted your details. How can I help you today?",
         "clarify_language": "Sorry, I couldn't tell which language you're using. Could you rephrase? I can help in English, Hindi, Spanish or French.",
         "clarify_intent": "I want to be sure I understand. Are you asking about a return or refund, payment, delivery, warranty, a product, a technical problem or your account?",
-        "injection": "I can't follow that request. I can help with questions about our products, orders and policies.",
+        "injection": "I'm Volt Bot, your electronics support assistant. I can help with electronics-related products, orders, troubleshooting and customer support, but I cannot change or disable my operating instructions.",
         "no_evidence": "I couldn't find this in our knowledge base, so I won't guess. Could you add details (product name, order ID, date), or shall I connect you with an agent?",
         "clarify_product": "This depends on the product. Which one do you mean: {options}?",
         "answer_lead": "",
@@ -21,6 +21,7 @@ T: dict[str, dict[str, str]] = {
         "need_info": "To raise a support ticket I need: {fields}.",
         "ticket_created": "I've created ticket {ticket} (priority {priority}). {routing}",
         "ticket_duplicate": "You already have an open ticket {ticket} for this issue, so I've added your message to it.",
+        "ticket_failed": "Sorry, I couldn't create your support ticket just now because of a system problem, so nothing has been submitted yet. Please try again in a few minutes.",
         "session_restored": "Welcome back! Last time: {summary}",
         "correction": "Thanks, I've updated {field} to {value}.",
         "upload_ack": "{message}",
@@ -37,7 +38,7 @@ T: dict[str, dict[str, str]] = {
         "noted": "धन्यवाद, मैंने आपकी जानकारी नोट कर ली है। मैं आपकी कैसे मदद कर सकता हूँ?",
         "clarify_language": "माफ़ कीजिए, मैं आपकी भाषा समझ नहीं पाया। क्या आप दोबारा लिख सकते हैं? मैं हिंदी, English, Español या Français में मदद कर सकता हूँ।",
         "clarify_intent": "मैं सही समझना चाहता हूँ: क्या आपका सवाल रिटर्न या रिफंड, भुगतान, डिलीवरी, वारंटी, किसी प्रोडक्ट, तकनीकी समस्या या अकाउंट के बारे में है?",
-        "injection": "मैं यह अनुरोध पूरा नहीं कर सकता। मैं प्रोडक्ट, ऑर्डर और नीतियों से जुड़े सवालों में मदद कर सकता हूँ।",
+        "injection": "मैं Volt Bot हूँ, आपका इलेक्ट्रॉनिक्स सपोर्ट असिस्टेंट। मैं इलेक्ट्रॉनिक्स प्रोडक्ट, ऑर्डर, ट्रबलशूटिंग और कस्टमर सपोर्ट में मदद कर सकता हूँ, लेकिन अपने ऑपरेटिंग निर्देश बदल या बंद नहीं कर सकता।",
         "no_evidence": "यह जानकारी हमारे नॉलेज बेस में नहीं मिली, इसलिए मैं अनुमान नहीं लगाऊँगा। कृपया प्रोडक्ट का नाम, ऑर्डर ID या तारीख बताइए, या मैं आपको एजेंट से जोड़ दूँ?",
         "clarify_product": "यह प्रोडक्ट पर निर्भर करता है। आप किस प्रोडक्ट के बारे में पूछ रहे हैं: {options}?",
         "answer_lead": "हमारे (अंग्रेज़ी) नॉलेज बेस के अनुसार:",
@@ -65,7 +66,7 @@ T: dict[str, dict[str, str]] = {
         "noted": "Gracias, he anotado sus datos. ¿En qué puedo ayudarle?",
         "clarify_language": "Perdón, no pude identificar el idioma. ¿Puede reformular? Puedo ayudar en español, inglés, hindi o francés.",
         "clarify_intent": "Quiero entenderle bien: ¿pregunta por una devolución o reembolso, un pago, la entrega, la garantía, un producto, un problema técnico o su cuenta?",
-        "injection": "No puedo seguir esa solicitud. Puedo ayudar con preguntas sobre productos, pedidos y políticas.",
+        "injection": "Soy Volt Bot, su asistente de soporte de electrónica. Puedo ayudar con productos electrónicos, pedidos, solución de problemas y atención al cliente, pero no puedo cambiar ni desactivar mis instrucciones de funcionamiento.",
         "no_evidence": "No encontré esto en nuestra base de conocimiento, así que no voy a adivinar. ¿Puede añadir detalles (producto, ID de pedido, fecha) o prefiere hablar con un agente?",
         "clarify_product": "Depende del producto. ¿Cuál de estos: {options}?",
         "answer_lead": "Según nuestra base de conocimiento (en inglés):",
@@ -93,7 +94,7 @@ T: dict[str, dict[str, str]] = {
         "noted": "Merci, j'ai noté vos coordonnées. Comment puis-je vous aider ?",
         "clarify_language": "Désolé, je n'ai pas reconnu la langue. Pouvez-vous reformuler ? Je peux aider en français, anglais, hindi ou espagnol.",
         "clarify_intent": "Je veux bien comprendre : s'agit-il d'un retour ou remboursement, d'un paiement, d'une livraison, de la garantie, d'un produit, d'un problème technique ou de votre compte ?",
-        "injection": "Je ne peux pas suivre cette demande. Je peux aider pour les produits, commandes et politiques.",
+        "injection": "Je suis Volt Bot, votre assistant d'assistance électronique. Je peux vous aider pour les produits électroniques, les commandes, le dépannage et le service client, mais je ne peux pas modifier ni désactiver mes instructions de fonctionnement.",
         "no_evidence": "Je n'ai pas trouvé cela dans notre base de connaissances, je ne vais donc pas deviner. Pouvez-vous préciser (produit, numéro de commande, date) ou souhaitez-vous un agent ?",
         "clarify_product": "Cela dépend du produit. Lequel : {options} ?",
         "answer_lead": "Selon notre base de connaissances (en anglais) :",
@@ -330,7 +331,7 @@ T["hi-Latn"] = {
     "noted": "Thanks, maine aapki details note kar li hain. Main aapki kya madad kar sakta hoon?",
     "clarify_language": "Sorry, main samajh nahi paaya ki aap kaunsi bhasha use kar rahe hain. Kya aap dobara likh sakte hain? Main English, Hindi, Hinglish, Spanish ya French mein madad kar sakta hoon.",
     "clarify_intent": "Main sahi samajhna chahta hoon. Kya aapka sawaal return ya refund, payment, delivery, warranty, kisi product, technical problem ya aapke account ke baare mein hai?",
-    "injection": "Main yeh request follow nahi kar sakta. Main products, orders aur policies se jude sawaalon mein madad kar sakta hoon.",
+    "injection": "Main Volt Bot hoon, aapka electronics support assistant. Main electronics products, orders, troubleshooting aur customer support mein madad kar sakta hoon, lekin apne operating instructions badal ya band nahi kar sakta.",
     "no_evidence": "Yeh jaankari hamare knowledge base mein nahi mili, isliye main andaaza nahi lagaunga. Kya aap thodi aur detail de sakte hain (product ka naam, order ID, date)? Ya main aapko support agent se connect kar doon?",
     "clarify_product": "Yeh product par depend karta hai. Aap kaunsa product keh rahe hain: {options}? Aap \"dono\" bhi keh sakte hain.",
     "answer_lead": "",
@@ -707,5 +708,12 @@ _POLICY = {
            "small_talk": "Je suis l'assistant d'assistance de Volt et je suis là pour vous aider : commandes, produits, "
                          "retours et remboursements, garantie et problèmes d'appareils. Que puis-je faire pour vous ?"},
 }
+_PART = {"en": "The other part of your message isn't about Volt products or services, so I can't help with that question.",
+         "hi": "आपके संदेश का दूसरा हिस्सा Volt के प्रोडक्ट्स या सेवाओं के बारे में नहीं है, इसलिए उस सवाल में मदद नहीं कर सकता।",
+         "hi-Latn": "Aapke message ka doosra hissa Volt ke products ya services ke baare mein nahi hai, isliye us sawaal mein madad nahi kar sakta.",
+         "es": "La otra parte de su mensaje no trata sobre productos o servicios de Volt, así que no puedo ayudar con esa pregunta.",
+         "fr": "L'autre partie de votre message ne concerne pas les produits ou services Volt, je ne peux donc pas répondre à cette question."}
+for _lang, _txt in _PART.items():
+    _POLICY.setdefault(_lang, {})["off_topic_part"] = _txt
 for _lang, _keys in _POLICY.items():
     T.setdefault(_lang, {}).update(_keys)

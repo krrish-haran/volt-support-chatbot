@@ -165,6 +165,20 @@ class TicketService:
         return dup, related
 
     def create(self, draft: TicketDraft) -> dict:
+        # backend validation, whatever the caller (chat, form, API): a ticket needs a real support issue - text that
+        # only tries to change the assistant's rules, or is about another subject, is rejected and nothing is saved
+        from ..domain_guard import classify_scope
+        from ..security.injection import detect_injection, sanitize
+        desc = draft.issue_description or ""
+        if detect_injection(desc).is_injection:
+            desc = sanitize(desc)[0]
+            if not desc.strip() or detect_injection(desc).is_injection:
+                self.metrics.incr("ticket_rejected", reason="prompt_injection")
+                return {"status": "rejected", "reason": "prompt_injection"}
+            draft.issue_description = desc
+        if desc.strip() and classify_scope(desc).verdict == "out_of_scope":
+            self.metrics.incr("ticket_rejected", reason="out_of_scope")
+            return {"status": "rejected", "reason": "out_of_scope"}
         missing = self.missing_fields(draft)
         if missing:
             return {"status": "needs_info", "missing": missing}
@@ -394,6 +408,9 @@ class TicketService:
             raise ValueError("this ticket is closed; please raise a new ticket")
         if not (text or "").strip():
             raise ValueError("write a message first")
+        from ..security.injection import detect_injection
+        if detect_injection(text).is_injection:
+            raise ValueError("this message can't be added to a ticket")
         self._event(ticket_id, "customer_message", text.strip()[:2000])
         self.customer_replied(ticket_id)
         self.db.execute("UPDATE tickets SET updated_at=? WHERE ticket_id=?", (self.clock.now().isoformat(), ticket_id))

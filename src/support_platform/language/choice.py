@@ -139,7 +139,10 @@ def response_language(detected: str, confidence: float, script: str, *, supporte
         # an earlier "answer in X" stays in force while the customer keeps writing as they did then
         if confidence < min_conf or detected == override.get("written_in") or detected not in supported:
             return override["language"], "explicit_request_continued"
-    if pref and pref != "auto" and pref in RESPONSE_LANGUAGES:
+    clear = detected in supported and confidence >= max(min_conf, 0.6)
+    if pref and pref != "auto" and pref in RESPONSE_LANGUAGES and not (clear and variant(detected) != pref):
+        # the saved reply language is used for short or unclear messages; a message clearly written in another
+        # language is answered in that language (an English question never gets a Spanish reply)
         return pref, "saved_preference"
     if detected in supported and confidence >= min_conf:
         return variant(detected), "detected"

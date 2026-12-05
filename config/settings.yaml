@@ -23,7 +23,7 @@ llm:
   # Options: auto | aicredits | groq | ollama | openai_compatible | hf_local | gemini | extractive
   provider: "auto"
   aicredits_base_url: "https://api.aicredits.in/v1"
-  aicredits_model: "google/gemini-2.5-flash"   # also allowed on the key: google/gemini-2.5-flash-lite,
+  aicredits_model: "anthropic/claude-haiku-4.5"   # falls back to haiku-5.5 / gemini if a model is unavailable;
                                                 # anthropic/claude-haiku-4.5, anthropic/claude-haiku-5.5
   groq_model: "openai/gpt-oss-120b"            # open-weight (Apache 2.0); faster: openai/gpt-oss-20b
   ollama_url: "http://localhost:11434/v1"      # provider: ollama - fully local, no key
@@ -421,7 +421,7 @@ sentiment:
   # the mood is decided by retrieving the nearest labelled example messages (sentiment/rag_classifier.py); with an
   # LLM configured, a small fast model makes the final call from those retrieved examples (few-shot)
   use_llm: true
-  aicredits_model: google/gemini-2.5-flash-lite   # mood model when the AICredits key is used
+  aicredits_model: anthropic/claude-haiku-4.5   # mood model when the AICredits key is used
   llm_model: openai/gpt-oss-20b   # small, fast, its own Groq rate limit (llama-3.1-8b-instant is not available on every key)
 
 diagnosis:

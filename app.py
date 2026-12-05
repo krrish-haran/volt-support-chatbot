@@ -1354,8 +1354,8 @@ def model_page(platform: SupportPlatform, pr: Principal) -> None:
     if provider == "aicredits":
         st.caption("Paid key from aicredits.in. It is saved only in this computer's .env file.")
         key = st.text_input("AICREDITS_API_KEY", type="password", value="")
-        model = st.selectbox("Model", ["google/gemini-2.5-flash", "google/gemini-2.5-flash-lite",
-                                       "anthropic/claude-haiku-4.5", "anthropic/claude-haiku-5.5"])
+        model = st.selectbox("Model", ["anthropic/claude-haiku-4.5", "anthropic/claude-haiku-5.5",
+                                       "google/gemini-2.5-flash", "google/gemini-2.5-flash-lite"])
     elif provider == "groq":
         st.caption("Get a free key at console.groq.com/keys. It is saved only in this computer's .env file.")
         key = st.text_input("GROQ_API_KEY", type="password", value="")

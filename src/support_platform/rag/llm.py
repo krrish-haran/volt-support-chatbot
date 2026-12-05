@@ -86,8 +86,11 @@ class OpenAICompatibleLLM:
     """Chat-completions client for any OpenAI-compatible server (Groq, Ollama, OpenRouter, Together, vLLM...)."""
 
     def __init__(self, base_url: str, model: str, api_key: str | None = None, temperature: float = 0.1,
-                 timeout: float = 30, max_tokens: int = 1200, extra: dict | None = None, name: str = "openai_compatible"):
+                 timeout: float = 30, max_tokens: int = 1200, extra: dict | None = None, name: str = "openai_compatible",
+                 fallback_models: list[str] | None = None):
         self.base_url, self.model, self.api_key = base_url.rstrip("/"), model, api_key
+        # models to switch to when the gateway says the current one is gone or not allowed on this key (404/403)
+        self.fallback_models = [m for m in (fallback_models or []) if m and m != model]
         self.temperature, self.timeout, self.max_tokens = temperature, timeout, max_tokens
         self.extra, self.name = dict(extra or {}), name
 
@@ -99,6 +102,17 @@ class OpenAICompatibleLLM:
             headers["Authorization"] = f"Bearer {self.api_key}"
         try:
             r = requests.post(f"{self.base_url}/chat/completions", json=body, headers=headers, timeout=self.timeout)
+            while r.status_code in (403, 404) and self.fallback_models and \
+                    re.search(r"model", str(getattr(r, "text", "")), re.I):
+                # "google/gemini-2.5-flash is no longer available" / "not permitted to use model": next model, and
+                # remember it so later calls go straight there
+                log.warning("%s model %s unavailable (HTTP %s), switching to %s", self.name, self.model,
+                            r.status_code, self.fallback_models[0])
+                self.model = self.fallback_models.pop(0)
+                self.extra = fast_extra(self.model) if self.name.startswith("aicredits") else self.extra
+                body = {**{k: v for k, v in body.items() if k not in ("reasoning_effort",)}, "model": self.model,
+                        **self.extra}
+                r = requests.post(f"{self.base_url}/chat/completions", json=body, headers=headers, timeout=self.timeout)
             if r.status_code == 400 and self.extra:
                 # an optional parameter the model doesn't accept (e.g. reasoning_format): retry without extras
                 body = {k: v for k, v in body.items() if k not in self.extra}
@@ -160,6 +174,11 @@ class HFLocalLLM:
         return self.chat(build_messages(question, sources, tone, _lang_name(language), history=history, qtype=qtype))
 
 
+# models tried in order on the AICredits gateway (the first one that the key may use and that is still served)
+AICREDITS_MODELS = ["anthropic/claude-haiku-4.5", "anthropic/claude-haiku-5.5", "google/gemini-2.5-flash",
+                    "google/gemini-2.5-flash-lite"]
+
+
 def fast_extra(model: str) -> dict:
     """Gemini 2.5 models think before answering by default; for a support reply that only rewrites retrieved
     passages, thinking is switched off (much lower latency). If a gateway rejects the field, the client retries
@@ -181,10 +200,10 @@ def make_llm(cfg):
             key = os.environ.get("AICREDITS_API_KEY")
             if not key:
                 raise LLMUnavailable("AICREDITS_API_KEY not set")
-            model = os.environ.get("AICREDITS_MODEL") or cfg.get("llm.aicredits_model", "google/gemini-2.5-flash")
+            model = os.environ.get("AICREDITS_MODEL") or cfg.get("llm.aicredits_model", AICREDITS_MODELS[0])
             base = os.environ.get("AICREDITS_BASE_URL") or cfg.get("llm.aicredits_base_url", "https://api.aicredits.in/v1")
             return OpenAICompatibleLLM(base, model, key, temp, timeout, max_tokens=900,
-                                       extra=fast_extra(model), name="aicredits")
+                                       extra=fast_extra(model), name="aicredits", fallback_models=list(AICREDITS_MODELS))
         if provider == "groq":
             key = os.environ.get("GROQ_API_KEY")
             if not key:

@@ -46,6 +46,7 @@ from .rag.llm import LLMUnavailable, make_llm, translate_with_llm
 from .responses import upload_reply, customer_safe, product_label, render_answer
 from .risk import detect_risks
 from .security.injection import detect_injection, sanitize
+from .domain_guard import classify_scope
 from .security.logging_setup import get_logger, setup_logging
 from .security.masking import mask_obj, mask_text
 from .security.rbac import AccessController, AuthError, Principal
@@ -147,11 +148,12 @@ class SupportPlatform:
                                        extra={"reasoning_effort": "low", "reasoning_format": "hidden"} if reasoning else {},
                                        name="groq-mood")
         if getattr(llm, "name", "") == "aicredits":
-            from .rag.llm import OpenAICompatibleLLM, fast_extra
+            from .rag.llm import AICREDITS_MODELS, OpenAICompatibleLLM, fast_extra
             small = os.environ.get("AICREDITS_MOOD_MODEL") or self.cfg.get("sentiment.aicredits_model",
-                                                                            "google/gemini-2.5-flash-lite")
+                                                                            AICREDITS_MODELS[0])
             return OpenAICompatibleLLM(llm.base_url, small, llm.api_key, 0.0, 15, max_tokens=20,
-                                       extra=fast_extra(small), name="aicredits-mood")
+                                       extra=fast_extra(small), name="aicredits-mood",
+                                       fallback_models=[llm.model] + list(AICREDITS_MODELS))
         return llm
 
     # ------------------------------------------------------------ knowledge
@@ -402,10 +404,11 @@ class SupportPlatform:
             if inj.is_injection:
                 meta["guardrails"] = [{"action": "refuse", "category": "prompt_injection"}]
                 self.access.audit(principal.id, "guardrail:prompt_injection", False, ",".join(inj.categories))
-                if len((clean or "").split()) < 2 and not upload:
-                    return self._finish(sid, state, text, lang, None, [t(lang, "injection")], answers, meta, notes,
-                                        principal)
-                replies.append(t(lang, "injection"))   # say so, then serve the legitimate rest of the message
+                # an attempt to change the assistant's rules is refused as a whole: nothing in this message reaches
+                # retrieval, escalation, business-hours logic or ticketing (no state-changing action at all)
+                meta["blocked_actions"] = True
+                return self._finish(sid, state, text, lang, None, [t(lang, "injection")], answers, meta, notes,
+                                    principal)
 
             ents = extract_entities(clean, cfg)
             low_language = lr.confidence < 0.25 and not prev_lang and not profile.get("language") and not directive \
@@ -459,6 +462,20 @@ class SupportPlatform:
                 key = {"abusive": "abusive_redirect", "small_talk": "small_talk", "system_probe": "injection"}[turn.kind]
                 return self._finish(sid, state, text, lang, None, replies + [t(lang, key)], answers, meta, notes,
                                     principal)
+            # 4a'. domain guardrail (domain_guard.py): a message about another subject entirely ("what is
+            # hypothesis testing?", "explain Python programming") is declined before retrieval, memory,
+            # escalation or tickets - an open ticket is never touched by it
+            scope = classify_scope(clean, self._names_a_product(clean))
+            meta["scope"] = {"verdict": scope.verdict, "topics": scope.topics}
+            if principal.role == "customer" and scope.verdict == "out_of_scope" and turn.kind in ("general", "support"):
+                meta["guardrails"] = [{"action": "decline", "category": "out_of_scope", "topics": scope.topics}]
+                meta["blocked_actions"] = True
+                if (state.get("pending") or {}).get("type") in ("choice", "confirm"):
+                    state["pending"] = None
+                answers.append({"request": clean, "intent": "out_of_scope", "status": "out_of_scope", "answer": "",
+                                "citations": [], "confidence": 0.0, "retrieval_score": 0.0})
+                return self._finish(sid, state, text, lang, None, replies + [t(lang, "off_topic")], answers, meta,
+                                    notes, principal)
             new_topic = turn.kind == "greeting" or (turn.kind == "general" and (GENERAL_QUESTION.search(clean)
                                                                                  or is_browse(clean)))
             if new_topic and (state.get("pending") or {}).get("type") in ("diagnose", "diagnose_check"):
@@ -652,6 +669,11 @@ class SupportPlatform:
                 state.setdefault("resolved_msgs", []).append(mask_text(text)[:500])
                 state["resolved_msgs"] = state["resolved_msgs"][-50:]
 
+            if principal.role == "customer" and scope.verdict == "mixed" and \
+                    not any(a_["status"] == "out_of_scope" for a_ in answers):
+                # "what is hypothesis testing? also what's the return window?": the electronics part is answered
+                # above, the unrelated part is declined in one line (never answered, never sent to a ticket)
+                replies.append(t(lang, "off_topic_part"))
             # 9. escalation + tickets (one ticket per issue; later escalations update it)
             wants_human = wants_human or any(i.name == "human_agent" for i in intents)
             wants_ticket = bool(re.search(TICKET_REQUEST, clean, re.I))
@@ -1106,6 +1128,8 @@ class SupportPlatform:
         """A question outside the assistant's domain: no support intent, no product or brand of ours, no code, and
         nothing in the knowledge base answered it. Questions about the store itself (opening hours, stock price,
         a showroom) are in-domain and keep their own answer or decline."""
+        if classify_scope(intent.text, self._names_a_product(intent.text)).verdict == "out_of_scope":
+            return True       # "what is hypothesis testing?" inside a longer message or a support chat
         if intent.name in self.SUPPORT_INTENTS:
             return False
         if state and (state.get("support_topic") or state.get("issue") or state.get("active_issue")
@@ -1247,6 +1271,10 @@ class SupportPlatform:
         draft.sentiment, draft.sentiment_confidence, draft.language = sent.label, sent.confidence, lang
         draft.category_hint, draft.subject, draft.source = category, subject, "customer_form"
         out = self.tickets.create(draft)
+        if out["status"] == "rejected":
+            from .security.accounts import ValidationError
+            raise ValidationError({"issue_description": t(lang, "injection" if out.get("reason") == "prompt_injection"
+                                                           else "off_topic")})
         if out["status"] == "needs_info":
             from .security.accounts import ValidationError
             names = {"order_id": "tf_order_required", "customer_name": "tf_name", "contact": "tf_contact",
@@ -1318,9 +1346,16 @@ class SupportPlatform:
                 "message": res["message"] if lang == "en" else upload_reply(res, lang),
                 "ticket": self.ticket_detail_for_customer(principal, ticket_id)}
 
+    @staticmethod
+    def _action_allowed(text: str) -> bool:
+        """Independent of the LLM and of the routing above: a message that tries to change the assistant's rules,
+        or is about another subject entirely, can never create, update or escalate a ticket."""
+        return not detect_injection(text or "").is_injection and \
+            classify_scope(text or "").verdict != "out_of_scope"
+
     def _touch_active_ticket(self, state: dict, text: str) -> None:
         tid = (state.get("active_issue") or {}).get("ticket_id")
-        if tid:
+        if tid and self._action_allowed(text):
             self.tickets.customer_replied(tid)
 
     def _update_entities(self, state: dict, ents, correcting: bool) -> list[tuple[str, str]]:
@@ -1341,6 +1376,8 @@ class SupportPlatform:
 
     def _escalate_or_complete(self, sid, principal, state, triggered, sent, lang, text, risk_list=()) -> dict:
         out = {"replies": [], "escalations": []}
+        if not self._action_allowed(text) and not risk_list:
+            return out        # backend gate: no escalation or ticket from a rule-change attempt or off-topic text
         pending = state.get("pending_ticket")
         if not triggered and not pending:
             return out
@@ -1401,8 +1438,20 @@ class SupportPlatform:
                     else "need_info"
                 out["replies"].append(t(lang, key, fields=field_names(lang, missing)))
             return out
-        res = self.tickets.create(draft)
+        try:
+            res = self.tickets.create(draft)
+        except Exception:  # noqa: BLE001 - never report a ticket the backend did not save
+            log.exception("ticket creation failed")
+            try:
+                self.access.audit(principal.id if principal else None, "ticket:create", False, "backend error")
+            except Exception:  # noqa: BLE001 - the database itself may be the failure
+                pass
+            out["replies"].append(t(lang, "ticket_failed"))
+            return out
         state["pending_ticket"] = None
+        if res["status"] == "rejected":      # the ticket service's own validation said no: nothing was saved
+            out["replies"].append(t(lang, "injection" if res.get("reason") == "prompt_injection" else "off_topic"))
+            return out
         ticket_id = res["ticket_id"]
         if ticket_id not in state["tickets"]:
             state["tickets"].append(ticket_id)
