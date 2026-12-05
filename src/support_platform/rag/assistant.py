@@ -250,6 +250,9 @@ def opinion_detail(question: str) -> bool:
     return bool(re.search(r"\b(say|think|complain\w*|like|praise|review(s|ers)?)\b", question, re.I))
 
 
+EXPLAIN_Q = re.compile(r"^\s*(how (does|do|is|are)|what (is|are|does)( the)? (difference|meaning|purpose)|"
+                       r"explain|why (does|do|is|are)|what is an? |what are )", re.I)
+GENERIC_STEMS = {"work", "explain", "difference", "between", "mean", "purpose", "use", "used", "doe", "differ"}
 PRICE_ASK = re.compile(r"[$₹€£]\s?\d|\b\d+\s?(dollars?|bucks|usd)\b|\bprice|\bcost|how much\b|\bpriced\b|\bexpensive|\bcheap", re.I)
 _ROLE = r"(ceo|founder|owner|director|manager|employee|staff|boss|chairman|md|agent|executive|team lead)"
 _PRIVATE = r"(phone|mobile|number|email|e-mail|home address|address|salary|home|whatsapp|linkedin|instagram)"
@@ -812,6 +815,20 @@ class KnowledgeAssistant:
                                     + ", ".join(p.replace("_", " ") for p in prods) + "?",
                                     retrieval_score=top, reference_date=ref.isoformat(), historical=historical,
                                     clarify_options=prods, trace=trace)
+        if not products and not asked_codes and not only_docs and not compare and not selection and \
+                EXPLAIN_Q.search(question) and relevant[0].meta.get("doc_type") in ("product", "review"):
+            # an explanation question ("how does Wi-Fi 7 multi-link operation work?") answered only by a product
+            # fact sheet that shares a word or two with it is not evidence: most of what the customer asked about
+            # must appear in the passage, otherwise the question is in our domain but not documented
+            asked = stems(question) - GENERIC_STEMS
+            have = stems(" ".join(h.chunk.text for h in relevant[:3]))
+            if asked and len(asked & have) / len(asked) < 0.6:
+                return AnswerResult("no_evidence",
+                                    "That's an electronics question, but our product documents don't cover it, so I "
+                                    "won't guess.", retrieval_score=relevant[0].score, reference_date=ref.isoformat(),
+                                    historical=historical,
+                                    trace={**trace, "declined": "low_term_coverage",
+                                           "coverage": round(len(asked & have) / len(asked), 2)})
         primary = relevant[0]
         used: list[Hit] = [primary]
         if compare:

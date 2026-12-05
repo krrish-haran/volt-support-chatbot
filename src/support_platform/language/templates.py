@@ -713,6 +713,23 @@ _PART = {"en": "The other part of your message isn't about Volt products or serv
          "hi-Latn": "Aapke message ka doosra hissa Volt ke products ya services ke baare mein nahi hai, isliye us sawaal mein madad nahi kar sakta.",
          "es": "La otra parte de su mensaje no trata sobre productos o servicios de Volt, así que no puedo ayudar con esa pregunta.",
          "fr": "L'autre partie de votre message ne concerne pas les produits ou services Volt, je ne peux donc pas répondre à cette question."}
+_DOMAIN_GAP = {
+    "en": "That's an electronics question, but our product documents don't cover it, so I won't guess. I can help "
+          "with our products' features, setup and troubleshooting, orders, returns and warranty. Shall I connect "
+          "you with a support agent?",
+    "hi": "यह इलेक्ट्रॉनिक्स से जुड़ा सवाल है, लेकिन हमारे प्रोडक्ट दस्तावेज़ों में इसका जवाब नहीं है, इसलिए मैं अनुमान नहीं "
+          "लगाऊँगा। मैं प्रोडक्ट फ़ीचर, सेटअप, ट्रबलशूटिंग, ऑर्डर, रिटर्न और वारंटी में मदद कर सकता हूँ। क्या मैं आपको सपोर्ट एजेंट से जोड़ूँ?",
+    "hi-Latn": "Yeh electronics ka sawaal hai, lekin hamare product documents mein iska jawaab nahi hai, isliye main "
+               "guess nahi karunga. Main product features, setup, troubleshooting, orders, returns aur warranty mein "
+               "madad kar sakta hoon. Kya main aapko support agent se jod doon?",
+    "es": "Es una pregunta de electrónica, pero nuestros documentos de productos no la cubren, así que no voy a "
+          "adivinar. Puedo ayudar con funciones, configuración y solución de problemas, pedidos, devoluciones y "
+          "garantía. ¿Le conecto con un agente de soporte?",
+    "fr": "C'est une question d'électronique, mais nos documents produits ne la couvrent pas, je ne vais donc pas "
+          "deviner. Je peux aider pour les fonctions, l'installation et le dépannage, les commandes, les retours et "
+          "la garantie. Voulez-vous que je vous mette en relation avec un agent ?"}
+for _lang, _txt in _DOMAIN_GAP.items():
+    _POLICY.setdefault(_lang, {})["no_evidence_domain"] = _txt
 for _lang, _txt in _PART.items():
     _POLICY.setdefault(_lang, {})["off_topic_part"] = _txt
 for _lang, _keys in _POLICY.items():

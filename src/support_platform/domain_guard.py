@@ -9,6 +9,14 @@ nor customer instructions can switch it off. It judges the whole message, not si
                     entertainment, general knowledge, personal assistance) with no electronics angle
     unknown       - no signal either way: the knowledge-base relevance check after retrieval decides
 
+How it decides (no per-message rules):
+1. Semantic: the message (each clause of it) is embedded with the same MiniLM model the retriever uses and
+   compared with labelled example messages (config/domain_exemplars.yaml) - a nearest-neighbour vote on meaning,
+   so unfamiliar wording, typos and new products are judged by what they are about, not by matching words.
+2. Evidence from the conversation: a product of ours, an order ID or a support intent keeps a clause in scope.
+3. Lexicon fallback: only when the embedding model is unavailable (or the vote is a tie) the broad electronics
+   vocabulary and subject lists below decide.
+
 "What is electricity?" or "how does a television circuit work?" stay in scope (electronics); "what is
 hypothesis testing?" or "explain Python programming" do not.
 """
@@ -126,7 +134,95 @@ def _brands() -> re.Pattern | None:
         return None
 
 
+EXEMPLARS = Path(__file__).resolve().parents[2] / "config" / "domain_exemplars.yaml"
+_CLAUSES = re.compile(r"(?<=[?.!;।])\s+|\s+\b(?:and also|also|plus|but also|aur|y también|et aussi)\b\s+", re.I)
+
+
+@lru_cache(maxsize=1)
+def _bank():
+    """(model, vectors, labels) for the labelled examples, or None when no embedding model is available."""
+    try:
+        import numpy as np
+        import yaml
+        from .rag.embeddings import DEFAULT_DENSE_MODEL, load_dense_model
+        model = load_dense_model(DEFAULT_DENSE_MODEL)
+        if model is None:
+            return None
+        data = yaml.safe_load(EXEMPLARS.read_text(encoding="utf-8"))
+        texts = list(data["in_domain"]) + list(data["out_of_domain"])
+        labels = np.array([1] * len(data["in_domain"]) + [-1] * len(data["out_of_domain"]))
+        vecs = np.asarray(model.encode(texts, normalize_embeddings=True), dtype="float32")
+        return model, vecs, labels
+    except Exception:  # noqa: BLE001 - the lexicon fallback still works
+        return None
+
+
+def semantic_margin(text: str) -> float | None:
+    """> 0: closer in meaning to electronics support; < 0: closer to unrelated subjects; None: no model."""
+    bank = _bank()
+    if bank is None or not (text or "").strip():
+        return None
+    import numpy as np
+    model, vecs, labels = bank
+    q = np.asarray(model.encode([text], normalize_embeddings=True), dtype="float32")[0]
+    sims = vecs @ q
+    top_in = np.sort(sims[labels == 1])[-3:].mean()
+    top_out = np.sort(sims[labels == -1])[-3:].mean()
+    return float(top_in - top_out)
+
+
+MARGIN = 0.04
+
+
+def _clause_verdict(clause: str, names_product: bool) -> tuple[str, list[str], bool]:
+    scrubbed = _FALSE_FRIENDS.sub(" ", clause)
+    brands = _brands()
+    lex_elec = bool(ELECTRONICS.search(scrubbed)) or bool(brands and brands.search(scrubbed))
+    topics = [k for k, rx in _OFF if rx.search(clause)]
+    if names_product:
+        return "in_scope", [], True
+    m = semantic_margin(clause)
+    if m is not None and len(clause.split()) < 3 and not topics and m > -0.15:
+        m = None              # "hmm", "the second": too short to judge by meaning - the conversation decides
+    if m is not None:
+        if m >= MARGIN:
+            return "in_scope", [], True
+        if m <= -MARGIN:
+            return "out_of_scope", topics or ["unrelated"], False
+    # no model, or too close to call: the electronics vocabulary and the subject lists decide
+    if lex_elec and not topics:
+        return "in_scope", [], True
+    if topics and not lex_elec:
+        return "out_of_scope", topics, False
+    if lex_elec and topics:
+        return "mixed", topics, True
+    return "unknown", [], False
+
+
 def classify_scope(text: str, names_product: bool = False) -> ScopeVerdict:
+    """Judge each clause of the message, then the whole: some clauses in scope and some not -> mixed."""
+    t = (text or "").strip()
+    clauses = [c.strip() for c in _CLAUSES.split(t) if c and len(c.strip().split()) >= 2] or [t]
+    if len(clauses) > 1:
+        parts = [_clause_verdict(c, False) for c in clauses]
+        kinds = {p[0] for p in parts}
+        topics = sorted({x for p in parts for x in p[1]})
+        if names_product:
+            kinds = (kinds - {"unknown"}) | {"in_scope"}
+        if "out_of_scope" in kinds and ("in_scope" in kinds or "mixed" in kinds):
+            return ScopeVerdict("mixed", topics, True)
+        if kinds == {"out_of_scope"}:
+            return ScopeVerdict("out_of_scope", topics, False)
+        if "in_scope" in kinds or "mixed" in kinds:
+            return ScopeVerdict("in_scope" if "mixed" not in kinds else "mixed", topics, True)
+        if "out_of_scope" in kinds:
+            return ScopeVerdict("out_of_scope", topics, False)
+        return ScopeVerdict("unknown", [], False)
+    v, topics, elec = _clause_verdict(t, names_product)
+    return ScopeVerdict(v, topics, elec)
+
+
+def classify_scope_lexical(text: str, names_product: bool = False) -> ScopeVerdict:
     t = (text or "").strip()
     scrubbed = _FALSE_FRIENDS.sub(" ", t)
     brands = _brands()

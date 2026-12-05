@@ -21,7 +21,7 @@ from .business_calendar import BusinessCalendar
 from .clock import Clock, SimulatedClock
 from .config import PROJECT_ROOT, Config, get_config
 from .db import Database, dumps
-from .catalogue_browse import browse_reply, is_browse
+from .catalogue_browse import browse_reply, catalogue_query, is_browse, is_catalogue_query
 from .conversation_policy import EXPLICIT_TICKET, classify_turn, continues_ticket
 from .diagnosis import NOT_SOLVED, SOLVED, Diagnoser, issue_summary
 from .entities import extract_entities, strip_contact_sentences
@@ -465,8 +465,19 @@ class SupportPlatform:
             # 4a'. domain guardrail (domain_guard.py): a message about another subject entirely ("what is
             # hypothesis testing?", "explain Python programming") is declined before retrieval, memory,
             # escalation or tickets - an open ticket is never touched by it
-            scope = classify_scope(clean, self._names_a_product(clean))
+            named = self._names_a_product(clean) or bool(ents.products or ents.order_ids or ents.error_codes)
+            scope = classify_scope(pivot if pivot and pivot != clean else clean, named)
+            if scope.verdict == "out_of_scope" and pivot != clean and classify_scope(clean, named).verdict == "in_scope":
+                scope = classify_scope(clean, named)
             meta["scope"] = {"verdict": scope.verdict, "topics": scope.topics}
+            state["_scope"] = scope.verdict
+            if scope.verdict == "out_of_scope" and turn.kind == "support":
+                # a support intent was recognised: only a clearly unrelated meaning overrides it
+                from .domain_guard import semantic_margin
+                m_ = semantic_margin(pivot or clean)
+                if m_ is not None and m_ > -0.12:
+                    scope = type(scope)("unknown", [], False)
+                    state["_scope"] = "unknown"
             if principal.role == "customer" and scope.verdict == "out_of_scope" and turn.kind in ("general", "support"):
                 meta["guardrails"] = [{"action": "decline", "category": "out_of_scope", "topics": scope.topics}]
                 meta["blocked_actions"] = True
@@ -491,6 +502,25 @@ class SupportPlatform:
                 state["pending"] = None
                 return self._finish(sid, state, text, lang, None, replies + [self._tr(br["text"], lang)], answers,
                                     meta, notes, principal)
+            # 4b'. shopper requirements ("top rated product", "best headphones", "cheapest earbuds under $30",
+            # "waterproof speaker for travel"): a structured query over the catalogue's own fields (category,
+            # brand, price, rating, review count, listed features) - real rows only, nothing invented
+            if principal.role == "customer" and turn.kind in ("general", "support") and \
+                    (is_catalogue_query(pivot) or is_catalogue_query(clean)) and \
+                    not (set(i.name for i in analyse(pivot)) - {"other", "product_info", "payment", "greeting"}) and \
+                    len(extract_entities(pivot, cfg).products) < 1:
+                cq = catalogue_query(pivot if is_catalogue_query(pivot) else clean)
+                if cq is not None:
+                    meta["turn_kind"] = "catalogue_query"
+                    meta["catalogue"] = {"kind": cq["kind"], "products": cq["products"]}
+                    state["pending"] = None
+                    if cq["products"]:
+                        state["last_topic"] = {"text": clean, "products": cq["products"][:1]}
+                    answers.append({"request": clean, "intent": "product_info", "status": "answered",
+                                    "answer": cq["text"], "citations": [], "confidence": 0.9, "retrieval_score": 1.0,
+                                    "generator": "catalogue"})
+                    return self._finish(sid, state, text, lang, None, replies + [self._tr(cq["text"], lang)],
+                                        answers, meta, notes, principal)
             # 4c. symptom diagnosis in progress ("which device?" / "did this fix it?") and feedback on the last fix
             diag = self._diagnosis_turn(principal, state, clean, pivot, lang, audience, meta)
             if diag is not None:
@@ -708,7 +738,7 @@ class SupportPlatform:
             if esc_out["replies"]:
                 # we're handing over already: drop the "shall I connect you with an agent?" offer
                 replies = [r[:-len(t(lang, "offer_agent"))].rstrip() if r.endswith(t(lang, "offer_agent")) else r
-                           for r in replies if r != t(lang, "no_evidence")]
+                           for r in replies if r not in (t(lang, "no_evidence"), t(lang, "no_evidence_domain"))]
                 if (state.get("pending") or {}).get("offer") == "agent":
                     state["pending"] = None
             replies.extend(esc_out["replies"])
@@ -841,7 +871,7 @@ class SupportPlatform:
                     return True
                 # nothing in those manuals: fall back to the normal search
                 del answers[n0:]
-                while replies and replies[-1] in (t(lang, "no_evidence"),):
+                while replies and replies[-1] in (t(lang, "no_evidence"), t(lang, "no_evidence_domain")):
                     replies.pop()
                 if (state.get("pending") or {}).get("offer") == "agent":
                     state["pending"] = None
@@ -1114,6 +1144,12 @@ class SupportPlatform:
                                 "retrieval_score": round(float(getattr(res, "retrieval_score", 0) or 0), 3)})
                 state["_off_topic_turn"] = True
                 return
+            elif state.get("_scope") == "in_scope" and intent.name in ("other", "product_info", "technical") \
+                    and not getattr(res, "unknown_models", None):
+                # an electronics question our documents don't cover: say it is in scope but not documented,
+                # and offer what we can do - never treated as off-topic, never guessed
+                replies.append(t(lang, "no_evidence_domain"))
+                state["pending"] = {"type": "confirm", "offer": "agent"}
             else:
                 replies.append(t(lang, "no_evidence"))
                 state["pending"] = {"type": "confirm", "offer": "agent"}

@@ -1,0 +1,139 @@
+# Labelled example messages for the semantic domain classifier (src/support_platform/domain_guard.py).
+# They are training data for a nearest-neighbour vote in embedding space, NOT rules: a new message is judged by
+# how close its meaning is to each side, so unfamiliar wording works without adding a condition for it.
+# Add examples to either list to teach the classifier; nothing else needs to change.
+in_domain:
+  # discovery, specs, comparison, compatibility
+  - which wireless earbuds have the best battery life
+  - show me laptops under 50000 rupees
+  - compare these two bluetooth speakers
+  - does this charger support fast charging for my phone
+  - is this monitor compatible with a macbook
+  - what is the refresh rate of this tv
+  - how many watts is this soundbar
+  - recommend a good camera for vlogging
+  - what smartwatch works with android
+  - is the ssd faster than a hard drive
+  - what is the screen size and resolution of this television
+  - noise cancelling headphones for travel
+  - cheapest router for a small flat
+  - gold coloured headphones
+  - which power bank can charge a laptop
+  # how electronics work (education)
+  - what is electricity
+  - how does a television circuit work
+  - how does noise cancellation work in headphones
+  - what is the difference between oled and lcd screens
+  - why do lithium batteries lose capacity over time
+  - what does mah mean on a power bank
+  - how does wifi 6 differ from wifi 5
+  - what is hdmi arc
+  - how does a transistor work
+  - what is a gold plated connector for
+  - price of gold plated hdmi cables
+  - are gold plated electronics connectors better
+  # orders, payment, delivery
+  - where is my order
+  - my package has not arrived yet
+  - how long does delivery take
+  - can I pay with emi
+  - I was charged twice for my order
+  - how do I cancel my order
+  - can I change my delivery address
+  - is cash on delivery available
+  # setup, usage, troubleshooting
+  - how do I pair my earbuds with my phone
+  - my tv won't turn on
+  - the speaker keeps disconnecting from bluetooth
+  - laptop is overheating and shutting down
+  - router keeps dropping the internet connection
+  - phone is not charging with the cable
+  - how do I reset my smartwatch to factory settings
+  - the screen is flickering
+  - there is no sound from my soundbar
+  - how to update the firmware on my camera
+  - my headphones only play in one ear
+  # warranty, returns, refunds, complaints
+  - is my device still under warranty
+  - how do I claim warranty for a broken screen
+  - I want to return my headphones
+  - how do refunds work
+  - can I get a replacement for a damaged product
+  - the product I received is defective
+  - I want to talk to a human agent
+  - I want to raise a complaint about my order
+  - what does volt care plus cover
+  - what are your support hours
+  - which languages can you speak
+  - what can you help me with
+out_of_domain:
+  # maths, statistics, academic
+  - what is hypothesis testing
+  - explain the central limit theorem
+  - solve this quadratic equation
+  - what is the derivative of x squared
+  - how do I calculate standard deviation
+  - explain linear regression
+  - what is a p value
+  - help me with my maths homework
+  - write an essay on climate change
+  - explain photosynthesis
+  - what caused the first world war
+  - summarise the french revolution
+  - what is the theory of evolution
+  - explain supply and demand in economics
+  - what is the meaning of this word
+  # programming
+  - explain python programming
+  - write a python function to sort a list
+  - how do I reverse a linked list in java
+  - what is object oriented programming
+  - fix this sql query
+  - teach me javascript
+  - what is machine learning
+  # general knowledge, current affairs, politics
+  - what is the capital of france
+  - who is the prime minister of india
+  - who won the election
+  - what is the population of china
+  - who invented the telephone
+  - what is happening in the news today
+  - what do you think about the government
+  - which political party should I vote for
+  # money, markets, commodities (not electronics prices)
+  - price of gold
+  - what is the price of silver today
+  - current stock market price
+  - bitcoin price
+  - what is the dollar to rupee exchange rate
+  - should I invest in mutual funds
+  - petrol price in delhi
+  - property prices in mumbai
+  - how do I file my income tax return
+  # entertainment, sport, culture
+  - recommend a good movie to watch
+  - tell me a joke
+  - who won the cricket match yesterday
+  - write a poem about love
+  - lyrics of a popular song
+  - best netflix series this year
+  - who is the best football player
+  - tell me a story
+  # personal assistance, lifestyle, health
+  - give me a recipe for pasta
+  - how do I lose weight
+  - plan my trip to goa
+  - book a flight to london
+  - what is the weather tomorrow
+  - write a cover letter for a job
+  - how do I improve my relationship
+  - what are the symptoms of fever
+  - suggest a workout routine
+  - what should I name my dog
+  - how do I learn to drive a car
+  - help me write an email to my boss
+  - what is my horoscope today
+  - translate a phrase into spanish
+  - what is web3 and nfts
+  - give me career advice
+  - how do I prepare for a job
