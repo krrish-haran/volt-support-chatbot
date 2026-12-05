@@ -7,7 +7,7 @@ textColor = "#ececec"
 font = "sans serif"
 
 [server]
-headless = false
+headless = true          # no first-run e-mail prompt on hosted servers; START_HERE opens the browser itself
 runOnSave = false
 maxUploadSize = 10
 
