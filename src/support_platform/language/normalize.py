@@ -212,6 +212,8 @@ CONCEPTS = [
                 r"(store|shop|showroom)\b|\bmall\b|\bwalk[- ]in\b", re.I), "physical store"),
     (re.compile(r"\b(timings?|working hours|opening hours|office hours|open (on|at|till|until)|what time (do|are) you)\b", re.I),
      "customer support hours"),
+    (re.compile(r"\b(langs?|languages?|bhasha|idiomas?|langues?)\b|\b(speak|talk|reply|chat) in\b", re.I),
+     "which languages can the Volt assistant speak"),
     (re.compile(r"\b(instal+ments?|pay monthly|monthly payments?|plusieurs fois|en cuotas|a plazos|mensualités|"
                 r"kishton|kisht)\b", re.I), "EMI instalments"),
 ]

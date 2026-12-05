@@ -145,8 +145,14 @@ def css() -> None:
         --good:#22c55e; --mid:#eab308; --low:#f97316; --col:760px; }
 html, body, [class*="css"], .stMarkdown, button, input, textarea { font-family:'Inter',system-ui,sans-serif; }
 .stApp { background: var(--bg); color: var(--ink); }
-header[data-testid="stHeader"] { background: transparent; height: 0; }
-.block-container { padding: 1.4rem 2.2rem 7rem 2.2rem !important; max-width: 1120px; }
+/* the host's toolbar (Share, star, GitHub) lives in this header: give it its own strip so it never sits on top
+   of the page bar, and let clicks pass through the empty part of it */
+header[data-testid="stHeader"] { background: var(--bg); height: 3rem; pointer-events: none; z-index: 5; }
+header[data-testid="stHeader"] [data-testid="stToolbar"], header[data-testid="stHeader"] button,
+header[data-testid="stHeader"] a { pointer-events: auto; }
+.block-container { padding: 3.4rem 2.2rem 7rem 2.2rem !important; max-width: 1120px; }
+.st-key-topnav { position: relative; z-index: 6; }
+.st-key-topnav label, .st-key-topnav [data-testid="stRadioOption"] { cursor: pointer; pointer-events: auto; }
 p, li { line-height: 1.7; }
 .stMarkdown p { margin-bottom: .6rem; }
 [data-testid="stElementContainer"]:has(> .stMarkdown style:only-child) { display: none; }
@@ -993,7 +999,7 @@ def settings_page(platform: SupportPlatform, pr: Principal) -> None:
 
 # ======================================================================================= staff
 def queue_page(platform: SupportPlatform, pr: Principal) -> None:
-    hero("Ticket queue", "Priority, SLA consumption in business hours, masked handoff summaries. Contact details "
+    hero("Ticket queue", "Priority, SLA tracking (support is open 24/7), masked handoff summaries. Contact details "
          "stay masked; risk flags decide the team.", badge="Support agent")
     rows = platform.tickets.list()
     by_status = {}

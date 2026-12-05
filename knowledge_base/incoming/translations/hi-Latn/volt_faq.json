@@ -1,181 +1,185 @@
 {
- "metadata": {
-  "doc_id": "translations/hi-Latn/volt_faq",
-  "title": "Volt Electronics Customer FAQ",
-  "doc_type": "faq",
-  "version": 1,
-  "product": "all",
-  "region": "global",
-  "access_level": "public",
-  "effective_date": "2023-01-01",
-  "expiry_date": null,
-  "language": "hi-Latn",
-  "translation_of": "faq/volt_faq"
- },
- "faqs": [
-  {
-   "question": "FAQ 1",
-   "answer": "Haan. Volt har product seedha brand ya uske authorised distributor se khareedta hai, aur har product ke saath manufacturer ki warranty aur GST invoice milta hai."
+  "metadata": {
+    "doc_id": "translations/hi-Latn/volt_faq",
+    "title": "Volt Electronics Customer FAQ",
+    "doc_type": "faq",
+    "version": 1,
+    "product": "all",
+    "region": "global",
+    "access_level": "public",
+    "effective_date": "2023-01-01",
+    "expiry_date": null,
+    "language": "hi-Latn",
+    "translation_of": "faq/volt_faq"
   },
-  {
-   "question": "FAQ 2",
-   "answer": "Haan. Har product ke saath manufacturer ki warranty milti hai. Warranty period box par aur product page ke product facts mein likha hota hai."
-  },
-  {
-   "question": "FAQ 3",
-   "answer": "Order dispatch hone par email aur SMS se tracking link bheja jaata hai. Aap apne account mein My Orders khol kar Track par bhi click kar sakte hain."
-  },
-  {
-   "question": "FAQ 4",
-   "answer": "Metro cities mein delivery mein 2 se 4 business days aur India ki baaki jagahon par 5 se 7 business days lagte hain."
-  },
-  {
-   "question": "FAQ 5",
-   "answer": "Haan. Hum zyadatar countries mein ship karte hain. International orders 7 se 12 business days mein pahunchte hain aur shipping charge checkout par lagta hai."
-  },
-  {
-   "question": "FAQ 6",
-   "answer": "India mein $25 se zyada ke orders par shipping free hai. $25 se kam ke orders par $2.99 delivery charge lagta hai."
-  },
-  {
-   "question": "FAQ 7",
-   "answer": "Haan. Order dispatch hone tak aap use My Orders se cancel kar sakte hain. Dispatch hone ke baad aap delivery ke baad use return kar sakte hain."
-  },
-  {
-   "question": "FAQ 8",
-   "answer": "Order dispatch hone tak aap My Orders se address badal sakte hain. Dispatch ke baad support se contact kijiye, hum courier se check karenge."
-  },
-  {
-   "question": "FAQ 9",
-   "answer": "Hum UPI, debit aur credit cards, net banking, international orders ke liye PayPal, aur India mein $250 tak ke orders ke liye cash on delivery accept karte hain."
-  },
-  {
-   "question": "FAQ 10",
-   "answer": "India mein $250 tak ke orders par cash on delivery available hai. International orders ke liye yeh available nahi hai."
-  },
-  {
-   "question": "FAQ 11",
-   "answer": "India ke customers $40 se zyada ke orders par checkout mein no-cost EMI chun sakte hain. India ke bahar EMI available nahi hai."
-  },
-  {
-   "question": "FAQ 12",
-   "answer": "Haan. Har order ka GST invoice banta hai aur dispatch ke baad aapke account ke Orders tab se download kiya ja sakta hai."
-  },
-  {
-   "question": "FAQ 13",
-   "answer": "Haan. Checkout par billing details mein apna GSTIN daaliye. Invoice banne ke baad ise add nahi kiya ja sakta."
-  },
-  {
-   "question": "FAQ 14",
-   "answer": "My Orders kholiye, product chuniye aur Return par click kijiye. Courier 2 business days ke andar use pick up karta hai aur inspection ke baad refund shuru hota hai."
-  },
-  {
-   "question": "FAQ 15",
-   "answer": "Delivery ke 48 ghante ke andar My Orders se product aur box ki photos ke saath report kijiye. Hum free replacement ya poora refund arrange karenge."
-  },
-  {
-   "question": "FAQ 16",
-   "answer": "Delivery ke 48 ghante ke andar My Orders se report kijiye. Hum galat item free mein le jaate hain aur sahi product bhejte hain."
-  },
-  {
-   "question": "FAQ 17",
-   "answer": "Return kiya gaya product inspection mein pass hone ke baad refund original payment method mein aata hai. UPI aur card refunds dikhne mein 7 business days tak lag sakte hain."
-  },
-  {
-   "question": "FAQ 18",
-   "answer": "Nahi. Return policy ke hisaab se kiye gaye returns par Volt koi restocking fee nahi leta."
-  },
-  {
-   "question": "FAQ 19",
-   "answer": "Hum direct exchange nahi karte. Refund ke liye product return kijiye aur jo model chahiye uska naya order dijiye."
-  },
-  {
-   "question": "FAQ 20",
-   "answer": "Haan. Renewed products inspect kiye jaate hain aur unke saath kam se kam 6 mahine ki warranty milti hai, jo product page par dikhti hai."
-  },
-  {
-   "question": "FAQ 21",
-   "answer": "Apne order ID, serial number aur fault ki photo ya video ke saath warranty ticket banaiye. Hum brand ke service centre tak free pickup arrange karte hain."
-  },
-  {
-   "question": "FAQ 22",
-   "answer": "Serial number device ya uske box par lage sticker par likha hota hai, aur zyadatar devices ise settings ya Volt app mein bhi dikhate hain."
-  },
-  {
-   "question": "FAQ 23",
-   "answer": "Volt Care+ chune hue products ke liye ek optional protection plan hai. Product ke hisaab se yeh accidental damage ya data recovery cover karta hai aur ise delivery ke 30 din ke andar khareedna hota hai."
-  },
-  {
-   "question": "FAQ 24",
-   "answer": "Hum installation nahi karte. Monitors, speakers aur routers ke saath setup guide aati hai, aur hamari support team chat par help kar sakti hai."
-  },
-  {
-   "question": "FAQ 25",
-   "answer": "Yeh aapke laptop ke HDMI version par depend karta hai. Kai HDMI 1.4 ports 1080p par 60 Hz tak limited hote hain, isliye apne laptop ki specifications check kijiye ya available ho to DisplayPort use kijiye."
-  },
-  {
-   "question": "FAQ 26",
-   "answer": "Haan. Bluetooth earbuds aur headphones Bluetooth wale kisi bhi laptop ke saath kaam karte hain. Unhe laptop ki Bluetooth settings se pair kijiye."
-  },
-  {
-   "question": "FAQ 27",
-   "answer": "Yeh watch par depend karta hai. Kuch smartwatches Android aur iPhone dono ke saath kaam karti hain, jabki kuch ke saare features ke liye Android phone chahiye. Khareedne se pehle product facts check kijiye."
-  },
-  {
-   "question": "FAQ 28",
-   "answer": "Volt app kholiye, apna device chuniye aur Check for updates par tap kijiye. Update ke dauraan device ko charging par aur Wi-Fi se connected rakhiye."
-  },
-  {
-   "question": "FAQ 29",
-   "answer": "Nayi drive ko use karne se pehle format karna pad sakta hai. Windows par Disk Management aur Mac par Disk Utility kholiye, phir drive format kijiye."
-  },
-  {
-   "question": "FAQ 30",
-   "answer": "Haan. Packing slip par price chhupane aur message add karne ke liye checkout par Gift order chuniye. Gift cards return nahi hote."
-  },
-  {
-   "question": "FAQ 31",
-   "answer": "Nahi. Volt sirf online store hai. Aap Monday se Friday subah 9 AM se shaam 6 PM tak chat, email ya phone se hamari support team se contact kar sakte hain."
-  },
-  {
-   "question": "FAQ 32",
-   "answer": "Hamari support team Monday se Friday 9 AM se 6 PM tak available hai, public holidays ko chhodkar. Urgent safety aur security issues ko on-call team kabhi bhi dekhti hai."
-  },
-  {
-   "question": "FAQ 33",
-   "answer": "Hamari website ya app par chat kijiye, support@volt.example par email kijiye, ya apne account se ticket banaiye. Hum 1 business day ke andar tickets ka jawab dete hain."
-  },
-  {
-   "question": "FAQ 34",
-   "answer": "Haan. Renewed likhe products refurbished, inspected aur tested hote hain, aur unke saath kam se kam 6 mahine ki warranty milti hai."
-  },
-  {
-   "question": "FAQ 35",
-   "answer": "Haan. Payments certified payment gateways se process hote hain. Volt kabhi bhi aapka poora card number ya UPI PIN save nahi karta."
-  },
-  {
-   "question": "FAQ 36",
-   "answer": "Apne account se account delete karne ke liye ticket banaiye. Aapka account 30 din ke andar delete ho jaata hai, sivaay un invoices ke jo law ke hisaab se rakhne zaroori hain."
-  },
-  {
-   "question": "FAQ 37",
-   "answer": "India mein students ko Offers page par college email verify karne ke baad laptops aur monitors par 5% extra discount milta hai."
-  },
-  {
-   "question": "FAQ 38",
-   "answer": "Haan. 10 ya usse zyada units ke orders ke liye product list aur quantity ke saath quote ke liye corporate@volt.example par email kijiye."
-  },
-  {
-   "question": "FAQ 39",
-   "answer": "Recycle page se hamari free e-waste pickup use kijiye. Batteries ko kabhi bhi ghar ke kachre mein mat phenkiye."
-  },
-  {
-   "question": "FAQ 40",
-   "answer": "Brand offers, sales aur stock ke hisaab se prices badalte hain. Aap wahi price pay karte hain jo order karte waqt checkout par dikhta hai."
-  },
-  {
-   "question": "FAQ 41",
-   "answer": "Har product ke setup videos Volt help centre mein https://help.volt.example/setup-videos par hain. Purana video folder https://drive.google.com/drive/folders/volt-setup-videos ab update nahi hota."
-  }
- ]
+  "faqs": [
+    {
+      "question": "FAQ 1",
+      "answer": "Haan. Volt har product seedha brand ya uske authorised distributor se khareedta hai, aur har product ke saath manufacturer ki warranty aur GST invoice milta hai."
+    },
+    {
+      "question": "FAQ 2",
+      "answer": "Haan. Har product ke saath manufacturer ki warranty milti hai. Warranty period box par aur product page ke product facts mein likha hota hai."
+    },
+    {
+      "question": "FAQ 3",
+      "answer": "Order dispatch hone par email aur SMS se tracking link bheja jaata hai. Aap apne account mein My Orders khol kar Track par bhi click kar sakte hain."
+    },
+    {
+      "question": "FAQ 4",
+      "answer": "Metro cities mein delivery mein 2 se 4 business days aur India ki baaki jagahon par 5 se 7 business days lagte hain."
+    },
+    {
+      "question": "FAQ 5",
+      "answer": "Haan. Hum zyadatar countries mein ship karte hain. International orders 7 se 12 business days mein pahunchte hain aur shipping charge checkout par lagta hai."
+    },
+    {
+      "question": "FAQ 6",
+      "answer": "India mein $25 se zyada ke orders par shipping free hai. $25 se kam ke orders par $2.99 delivery charge lagta hai."
+    },
+    {
+      "question": "FAQ 7",
+      "answer": "Haan. Order dispatch hone tak aap use My Orders se cancel kar sakte hain. Dispatch hone ke baad aap delivery ke baad use return kar sakte hain."
+    },
+    {
+      "question": "FAQ 8",
+      "answer": "Order dispatch hone tak aap My Orders se address badal sakte hain. Dispatch ke baad support se contact kijiye, hum courier se check karenge."
+    },
+    {
+      "question": "FAQ 9",
+      "answer": "Hum UPI, debit aur credit cards, net banking, international orders ke liye PayPal, aur India mein $250 tak ke orders ke liye cash on delivery accept karte hain."
+    },
+    {
+      "question": "FAQ 10",
+      "answer": "India mein $250 tak ke orders par cash on delivery available hai. International orders ke liye yeh available nahi hai."
+    },
+    {
+      "question": "FAQ 11",
+      "answer": "India ke customers $40 se zyada ke orders par checkout mein no-cost EMI chun sakte hain. India ke bahar EMI available nahi hai."
+    },
+    {
+      "question": "FAQ 12",
+      "answer": "Haan. Har order ka GST invoice banta hai aur dispatch ke baad aapke account ke Orders tab se download kiya ja sakta hai."
+    },
+    {
+      "question": "FAQ 13",
+      "answer": "Haan. Checkout par billing details mein apna GSTIN daaliye. Invoice banne ke baad ise add nahi kiya ja sakta."
+    },
+    {
+      "question": "FAQ 14",
+      "answer": "My Orders kholiye, product chuniye aur Return par click kijiye. Courier 2 business days ke andar use pick up karta hai aur inspection ke baad refund shuru hota hai."
+    },
+    {
+      "question": "FAQ 15",
+      "answer": "Delivery ke 48 ghante ke andar My Orders se product aur box ki photos ke saath report kijiye. Hum free replacement ya poora refund arrange karenge."
+    },
+    {
+      "question": "FAQ 16",
+      "answer": "Delivery ke 48 ghante ke andar My Orders se report kijiye. Hum galat item free mein le jaate hain aur sahi product bhejte hain."
+    },
+    {
+      "question": "FAQ 17",
+      "answer": "Return kiya gaya product inspection mein pass hone ke baad refund original payment method mein aata hai. UPI aur card refunds dikhne mein 7 business days tak lag sakte hain."
+    },
+    {
+      "question": "FAQ 18",
+      "answer": "Nahi. Return policy ke hisaab se kiye gaye returns par Volt koi restocking fee nahi leta."
+    },
+    {
+      "question": "FAQ 19",
+      "answer": "Hum direct exchange nahi karte. Refund ke liye product return kijiye aur jo model chahiye uska naya order dijiye."
+    },
+    {
+      "question": "FAQ 20",
+      "answer": "Haan. Renewed products inspect kiye jaate hain aur unke saath kam se kam 6 mahine ki warranty milti hai, jo product page par dikhti hai."
+    },
+    {
+      "question": "FAQ 21",
+      "answer": "Apne order ID, serial number aur fault ki photo ya video ke saath warranty ticket banaiye. Hum brand ke service centre tak free pickup arrange karte hain."
+    },
+    {
+      "question": "FAQ 22",
+      "answer": "Serial number device ya uske box par lage sticker par likha hota hai, aur zyadatar devices ise settings ya Volt app mein bhi dikhate hain."
+    },
+    {
+      "question": "FAQ 23",
+      "answer": "Volt Care+ chune hue products ke liye ek optional protection plan hai. Product ke hisaab se yeh accidental damage ya data recovery cover karta hai aur ise delivery ke 30 din ke andar khareedna hota hai."
+    },
+    {
+      "question": "FAQ 24",
+      "answer": "Hum installation nahi karte. Monitors, speakers aur routers ke saath setup guide aati hai, aur hamari support team chat par help kar sakti hai."
+    },
+    {
+      "question": "FAQ 25",
+      "answer": "Yeh aapke laptop ke HDMI version par depend karta hai. Kai HDMI 1.4 ports 1080p par 60 Hz tak limited hote hain, isliye apne laptop ki specifications check kijiye ya available ho to DisplayPort use kijiye."
+    },
+    {
+      "question": "FAQ 26",
+      "answer": "Haan. Bluetooth earbuds aur headphones Bluetooth wale kisi bhi laptop ke saath kaam karte hain. Unhe laptop ki Bluetooth settings se pair kijiye."
+    },
+    {
+      "question": "FAQ 27",
+      "answer": "Yeh watch par depend karta hai. Kuch smartwatches Android aur iPhone dono ke saath kaam karti hain, jabki kuch ke saare features ke liye Android phone chahiye. Khareedne se pehle product facts check kijiye."
+    },
+    {
+      "question": "FAQ 28",
+      "answer": "Volt app kholiye, apna device chuniye aur Check for updates par tap kijiye. Update ke dauraan device ko charging par aur Wi-Fi se connected rakhiye."
+    },
+    {
+      "question": "FAQ 29",
+      "answer": "Nayi drive ko use karne se pehle format karna pad sakta hai. Windows par Disk Management aur Mac par Disk Utility kholiye, phir drive format kijiye."
+    },
+    {
+      "question": "FAQ 30",
+      "answer": "Haan. Packing slip par price chhupane aur message add karne ke liye checkout par Gift order chuniye. Gift cards return nahi hote."
+    },
+    {
+      "question": "FAQ 31",
+      "answer": "Nahi. Volt sirf online store hai. Hamara support assistant aur team chat, email ya phone par hafte ke 7 din, 24 ghante available hain."
+    },
+    {
+      "question": "FAQ 32",
+      "answer": "Volt support hafte ke 7 din, 24 ghante khula hai, weekends aur public holidays par bhi. Aap kabhi bhi hamare assistant se chat kar sakte hain ya ticket bana sakte hain, aur urgent safety aur security issues turant dekhe jaate hain."
+    },
+    {
+      "question": "FAQ 33",
+      "answer": "Hamari website ya app par chat karein, support@volt.example par email karein, ya kabhi bhi apne account se ticket banayein. Hum 24 ghante ke andar ticket ka jawab dete hain."
+    },
+    {
+      "question": "FAQ 34",
+      "answer": "Haan. Renewed likhe products refurbished, inspected aur tested hote hain, aur unke saath kam se kam 6 mahine ki warranty milti hai."
+    },
+    {
+      "question": "FAQ 35",
+      "answer": "Haan. Payments certified payment gateways se process hote hain. Volt kabhi bhi aapka poora card number ya UPI PIN save nahi karta."
+    },
+    {
+      "question": "FAQ 36",
+      "answer": "Apne account se account delete karne ke liye ticket banaiye. Aapka account 30 din ke andar delete ho jaata hai, sivaay un invoices ke jo law ke hisaab se rakhne zaroori hain."
+    },
+    {
+      "question": "FAQ 37",
+      "answer": "India mein students ko Offers page par college email verify karne ke baad laptops aur monitors par 5% extra discount milta hai."
+    },
+    {
+      "question": "FAQ 38",
+      "answer": "Haan. 10 ya usse zyada units ke orders ke liye product list aur quantity ke saath quote ke liye corporate@volt.example par email kijiye."
+    },
+    {
+      "question": "FAQ 39",
+      "answer": "Recycle page se hamari free e-waste pickup use kijiye. Batteries ko kabhi bhi ghar ke kachre mein mat phenkiye."
+    },
+    {
+      "question": "FAQ 40",
+      "answer": "Brand offers, sales aur stock ke hisaab se prices badalte hain. Aap wahi price pay karte hain jo order karte waqt checkout par dikhta hai."
+    },
+    {
+      "question": "FAQ 41",
+      "answer": "Har product ke setup videos Volt help centre mein https://help.volt.example/setup-videos par hain. Purana video folder https://drive.google.com/drive/folders/volt-setup-videos ab update nahi hota."
+    },
+    {
+      "question": "FAQ 42",
+      "answer": "Volt support assistant English, Hindi, Hinglish (English letters mein Hindi), Spanish aur French samajhta hai aur inhi mein jawab deta hai. Aap Settings mein reply ki language fix bhi kar sakte hain."
+    }
+  ]
 }

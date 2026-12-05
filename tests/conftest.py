@@ -47,7 +47,7 @@ def cfg(kb_dir, tmp_path):
                           # the tests sign in with their own fixed set of accounts (tests/demo_users.yaml)
                           "users": TEST_USERS, "retired_users": [],
                           # the engine tests use a weekday 09:00-18:00 calendar and the earlier ticket rules
-                          "business_hours": {"workdays": ["mon", "tue", "wed", "thu", "fri"], "start": "09:00",
+                          "business_hours": {"always_open": False, "workdays": ["mon", "tue", "wed", "thu", "fri"], "start": "09:00",
                                              "end": "18:00", "holidays": ["2026-01-26", "2026-08-15", "2026-10-02",
                                                                           "2026-11-09", "2026-12-25"]},
                           "tickets": {"unanswered_before_ticket": 2},

@@ -397,6 +397,7 @@ tickets:
   sla_warning_ratio: 0.75
 
 business_hours:
+  always_open: true      # 24/7: customers can ask and raise tickets any time; SLAs run on the clock
   # support is open around the clock: customers can ask and raise tickets any time, SLAs run continuously
   # (the tests still check the engine with a 09:00-18:00 weekday calendar, tests/conftest.py)
   workdays: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]

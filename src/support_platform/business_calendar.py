@@ -30,7 +30,14 @@ class BusinessCalendar:
         return (datetime.combine(d, _hm(bh.get("start", "09:00")), tzinfo=tz),
                 datetime.combine(d, _hm(bh.get("end", "18:00")), tzinfo=tz))
 
+    @property
+    def always_open(self) -> bool:
+        """business_hours.always_open: support runs 24/7 - every moment counts as open and SLAs run continuously."""
+        return bool(self._bh.get("always_open", False))
+
     def is_business_time(self, dt: datetime) -> bool:
+        if self.always_open:
+            return True
         if not self.is_workday(dt.date()):
             return False
         s, e = self._bounds(dt.date(), dt.tzinfo)
@@ -51,6 +58,8 @@ class BusinessCalendar:
         raise ValueError("no working day within a year - check business_hours config")
 
     def add_business_hours(self, start: datetime, hours: float) -> datetime:
+        if self.always_open:
+            return start + timedelta(hours=hours)
         remaining = timedelta(hours=hours)
         cur = self.next_business_start(start)
         for _ in range(200000):  # bounded even for very short configured business days
@@ -65,6 +74,8 @@ class BusinessCalendar:
     def business_hours_between(self, a: datetime, b: datetime) -> float:
         if b <= a:
             return 0.0
+        if self.always_open:
+            return (b - a).total_seconds() / 3600.0
         total = timedelta()
         cur = self.next_business_start(a)
         while cur < b:
