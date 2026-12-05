@@ -169,8 +169,10 @@ section[data-testid="stSidebar"] .st-key-chat_active .stButton>button { backgrou
 .st-key-newchat { margin-bottom: .3rem; }
 .v-brand .dot { width:30px; height:30px; border-radius:9px; background: #262626; border: 1px solid #3a3a3a; color: var(--accent); display:inline-flex;
    align-items:center; justify-content:center; font-size:.9rem; }
-.v-section { color: var(--dim); font-size:.72rem; font-weight:600; text-transform: uppercase; letter-spacing:.07em; margin: 1.3rem 0 .5rem .75rem; }
-.st-key-recents { max-height: calc(100vh - 300px); overflow-y: auto; }
+.v-section { display: block; color: var(--dim); font-size:.72rem; line-height: 1.2; font-weight:600; text-transform: uppercase;
+   letter-spacing:.07em; margin: 1.4rem 0 0 .75rem; padding: 0 0 .25rem 0; }
+section[data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.v-section) { margin-bottom: .55rem; overflow: visible; }
+.st-key-recents { max-height: calc(100vh - 300px); overflow-y: auto; padding-top: .1rem; }
 
 /* profile: one full-width button - avatar, name and role share one centred row */
 .st-key-profile { position: fixed; bottom: 0; left: 0; width: var(--sidebar-width, 300px); max-width: 300px; padding: .6rem .75rem .8rem;
