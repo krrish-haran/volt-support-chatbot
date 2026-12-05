@@ -159,7 +159,7 @@ def test_every_faq_row_has_an_approved_translation(platform, lang):
     retr = platform.assistant().retriever
     faq_rows = [c for c in retr.index.chunks if c.doc_id == "faq/volt_faq"]
     tr = retr.translation("faq/volt_faq", lang, faq_rows[0].doc_version)
-    assert tr is not None and len(tr.metadata["paragraphs"]) == len(faq_rows) == 42
+    assert tr is not None and len(tr.metadata["paragraphs"]) == len(faq_rows) == 48
     for c in faq_rows:
         row = int(c.chunk_id.rsplit("#", 1)[1])
         translated = tr.metadata["paragraphs"][row]

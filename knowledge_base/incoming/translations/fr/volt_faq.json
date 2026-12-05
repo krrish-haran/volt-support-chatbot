@@ -180,6 +180,30 @@
     {
       "question": "FAQ 42",
       "answer": "L'assistant d'assistance Volt comprend et répond en anglais, hindi, hinglish (hindi en lettres latines), espagnol et français. Vous pouvez aussi fixer la langue de réponse dans les Réglages."
+    },
+    {
+      "question": "FAQ 43",
+      "answer": "L'assistant Volt vous aide pour les commandes et la livraison, les retours et remboursements, les paiements et l'EMI, les demandes de garantie et les formules Volt Care+, les questions sur nos 104 produits (prix, caractéristiques, notes et avis clients), la comparaison de produits et la résolution pas à pas des problèmes d'appareils. Il répond à partir des documents de Volt, avec les sources, en 5 langues, et peut ouvrir un ticket ou vous mettre en relation avec un agent si nécessaire."
+    },
+    {
+      "question": "FAQ 44",
+      "answer": "Oui. Demandez à l'assistant de vous mettre en relation avec une personne à tout moment, ou ouvrez un ticket depuis Mes tickets. L'agent voit un résumé de votre conversation, vous n'avez donc pas à vous répéter."
+    },
+    {
+      "question": "FAQ 45",
+      "answer": "Oui. Touchez le micro dans la zone de message pour poser votre question à voix haute, ou le trombone pour envoyer une facture, une capture d'écran ou un PDF ; l'assistant y lit les numéros de commande, dates et montants. Le bouton haut-parleur sous une réponse la lit à voix haute."
+    },
+    {
+      "question": "FAQ 46",
+      "answer": "Oui. Décrivez le problème, par exemple une enceinte qui se déconnecte ou un disque non détecté. L'assistant pose une ou deux questions rapides, donne les étapes de notre manuel pour la cause la plus probable et passe à la cause suivante si le problème persiste."
+    },
+    {
+      "question": "FAQ 47",
+      "answer": "Oui. Demandez lequel de deux produits est le moins cher ou le mieux noté, ou ce que les clients aiment et n'aiment pas dans un produit. L'assistant répond à partir des fiches produit et de vrais avis clients, avec les sources."
+    },
+    {
+      "question": "FAQ 48",
+      "answer": "Chaque réponse provient des documents de Volt et indique ses sources. Si les documents ne couvrent pas une question, l'assistant le dit au lieu de deviner et vous propose de parler à un agent."
     }
   ]
 }

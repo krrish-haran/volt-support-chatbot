@@ -180,6 +180,30 @@
     {
       "question": "FAQ 42",
       "answer": "Volt support assistant English, Hindi, Hinglish (English letters mein Hindi), Spanish aur French samajhta hai aur inhi mein jawab deta hai. Aap Settings mein reply ki language fix bhi kar sakte hain."
+    },
+    {
+      "question": "FAQ 43",
+      "answer": "Volt assistant order aur delivery, return aur refund, payment aur EMI, warranty claim aur Volt Care+ plans, hamare 104 products ke sawaal (price, features, rating aur customers ki raay), products ki comparison aur device problems step by step theek karne mein madad karta hai. Yeh Volt ke apne documents se sources ke saath, 5 languages mein jawab deta hai, aur zaroorat ho to ticket bana sakta hai ya aapko support agent se connect kar sakta hai."
+    },
+    {
+      "question": "FAQ 44",
+      "answer": "Haan. Kabhi bhi assistant se kisi insaan se connect karne ko kahiye, ya My tickets se ticket banaiye. Support agent aapki baatcheet ka summary dekhta hai, isliye aapko baat dohraani nahi padti."
+    },
+    {
+      "question": "FAQ 45",
+      "answer": "Haan. Awaaz se poochne ke liye message box mein microphone dabaiye, ya invoice, screenshot ya PDF upload karne ke liye paperclip dabaiye; assistant usme se order ID, date aur amount padh leta hai. Jawab ke neeche speaker button use padhkar sunata hai."
+    },
+    {
+      "question": "FAQ 46",
+      "answer": "Haan. Problem batayiye, jaise speaker ka baar-baar disconnect hona ya drive ka detect na hona. Assistant ek-do chhote sawaal poochta hai, sabse sambhavit cause ke liye hamare manual se steps batata hai, aur problem theek na ho to agle cause par jaata hai."
+    },
+    {
+      "question": "FAQ 47",
+      "answer": "Haan. Poochiye ki do products mein kaun sasta hai ya kiski rating zyada hai, ya customers ko kisi product mein kya pasand aur kya napasand hai. Assistant product fact sheets aur asli customer reviews se sources ke saath jawab deta hai."
+    },
+    {
+      "question": "FAQ 48",
+      "answer": "Har jawab Volt ke apne documents se aata hai aur uske sources dikhata hai. Agar documents mein sawaal ka jawab nahi hai, to assistant andaaza lagane ke bajaye yeh bata deta hai, aur aapko support agent se connect karne ki offer karta hai."
     }
   ]
 }

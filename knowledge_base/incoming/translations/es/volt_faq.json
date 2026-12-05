@@ -180,6 +180,30 @@
     {
       "question": "FAQ 42",
       "answer": "El asistente de soporte de Volt entiende y responde en inglés, hindi, hinglish (hindi escrito con letras latinas), español y francés. También puede fijar el idioma de respuesta en Ajustes."
+    },
+    {
+      "question": "FAQ 43",
+      "answer": "El asistente de Volt ayuda con pedidos y entregas, devoluciones y reembolsos, pagos y plazos (EMI), reclamaciones de garantía y planes Volt Care+, preguntas sobre nuestros 104 productos (precios, características, valoraciones y opiniones de clientes), comparación de productos y solución paso a paso de problemas con dispositivos. Responde con fuentes a partir de los documentos de Volt, en 5 idiomas, y puede abrir un ticket o ponerle en contacto con un agente cuando haga falta."
+    },
+    {
+      "question": "FAQ 44",
+      "answer": "Sí. Pida al asistente que le comunique con una persona en cualquier momento, o abra un ticket desde Mis tickets. El agente ve un resumen de su conversación, así que no tendrá que repetirse."
+    },
+    {
+      "question": "FAQ 45",
+      "answer": "Sí. Toque el micrófono en el cuadro de mensaje para preguntar por voz, o el clip para subir una factura, captura de pantalla o PDF; el asistente lee los ID de pedido, fechas e importes. El botón de altavoz bajo una respuesta la lee en voz alta."
+    },
+    {
+      "question": "FAQ 46",
+      "answer": "Sí. Describa el problema, por ejemplo un altavoz que se desconecta o una unidad que no se detecta. El asistente hace una o dos preguntas rápidas, le da los pasos de nuestro manual para la causa más probable y pasa a la siguiente causa si el problema continúa."
+    },
+    {
+      "question": "FAQ 47",
+      "answer": "Sí. Pregunte cuál de dos productos es más barato o tiene mejor valoración, o qué les gusta y qué no a los clientes de un producto. El asistente responde con fuentes a partir de las fichas de producto y reseñas reales de clientes."
+    },
+    {
+      "question": "FAQ 48",
+      "answer": "Cada respuesta procede de los documentos de Volt y muestra sus fuentes. Si los documentos no cubren una pregunta, el asistente lo dice en lugar de adivinar y le ofrece hablar con un agente."
     }
   ]
 }

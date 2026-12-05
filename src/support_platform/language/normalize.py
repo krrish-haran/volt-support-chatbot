@@ -212,6 +212,16 @@ CONCEPTS = [
                 r"(store|shop|showroom)\b|\bmall\b|\bwalk[- ]in\b", re.I), "physical store"),
     (re.compile(r"\b(timings?|working hours|opening hours|office hours|open (on|at|till|until)|what time (do|are) you)\b", re.I),
      "customer support hours"),
+    (re.compile(r"\bwhat (all )?can (you|u|the (bot|assistant|chatbot)) do\b|\bwhat do you do\b|\bhow can (you|u) help\b|"
+                r"\bwhat (can|do) you help( me)? with\b|\b(your|the bot'?s?|chatbot'?s?) (capabilities|features|abilities)\b|"
+                r"\b(capabilities|features)\b.{0,20}\b(bot|assistant|chatbot|you)\b|\bwho are you\b|\bwhat are you\b|"
+                r"\bwhat all can you\b|\bhow (do|does) (you|this|the bot) work\b", re.I),
+     "what can the Volt assistant help me with"),
+    (re.compile(r"\b(voice (message|note|input)|microphone|\bmic\b|upload|attach|send (a |an )?(file|image|pdf|photo|screenshot))\b", re.I),
+     "send a voice message or upload a file to the assistant"),
+    (re.compile(r"\b(accurate|correct|reliable|trust|hallucinat\w*|make (stuff|things) up)\b.{0,30}\b(answers?|you|bot|assistant)\b|"
+                r"\b(are|is) (you|your answers?|the (bot|assistant)) (accurate|correct|reliable)\b", re.I),
+     "how does the assistant make sure its answers are correct"),
     (re.compile(r"\b(langs?|languages?|bhasha|idiomas?|langues?)\b|\b(speak|talk|reply|chat) in\b", re.I),
      "which languages can the Volt assistant speak"),
     (re.compile(r"\b(instal+ments?|pay monthly|monthly payments?|plusieurs fois|en cuotas|a plazos|mensualités|"
