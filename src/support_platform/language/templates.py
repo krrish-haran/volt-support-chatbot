@@ -673,3 +673,39 @@ for _lang, _txt in (
                "sur ce sujet. Je peux vous aider pour les commandes, retours et remboursements, paiements, garantie "
                "et Volt Care+, nos produits et les problèmes d'appareils. Que souhaitez-vous savoir ?")):
     T.setdefault(_lang, {})["off_topic"] = _txt
+
+# turn policy replies (conversation_policy.py): natural, no apology, no ticket, always a way back to support
+_POLICY = {
+    "en": {"off_topic": "I'm here to help with Volt products and services, so I can't help with that question. "
+                        "Do you have a question about an order, a product, a refund or a technical issue?",
+           "abusive_redirect": "I'm here to help with Volt products and services. If you have a question about an "
+                               "order, a product, a refund or a technical issue, tell me and I'll help right away.",
+           "small_talk": "I'm Volt's support assistant and I'm here to help. I can help with orders, products, "
+                         "returns and refunds, warranty and fixing device problems. What can I help you with?"},
+    "hi": {"off_topic": "मैं Volt के प्रोडक्ट्स और सेवाओं में मदद के लिए हूँ, इसलिए इस सवाल में मदद नहीं कर सकता। "
+                        "क्या आपका कोई सवाल ऑर्डर, प्रोडक्ट, रिफंड या किसी तकनीकी समस्या के बारे में है?",
+           "abusive_redirect": "मैं Volt के प्रोडक्ट्स और सेवाओं में मदद के लिए हूँ। अगर आपका कोई सवाल ऑर्डर, प्रोडक्ट, "
+                               "रिफंड या तकनीकी समस्या के बारे में है, तो बताइए, मैं तुरंत मदद करूँगा।",
+           "small_talk": "मैं Volt का सपोर्ट असिस्टेंट हूँ और मदद के लिए यहाँ हूँ। मैं ऑर्डर, प्रोडक्ट, रिटर्न और रिफंड, "
+                         "वारंटी और डिवाइस की समस्याओं में मदद कर सकता हूँ। बताइए, मैं क्या मदद करूँ?"},
+    "hi-Latn": {"off_topic": "Main Volt ke products aur services mein madad ke liye hoon, isliye is sawaal mein madad "
+                             "nahi kar sakta. Kya aapka koi sawaal order, product, refund ya technical problem ke baare mein hai?",
+                "abusive_redirect": "Main Volt ke products aur services mein madad ke liye hoon. Agar aapka koi sawaal order, "
+                                    "product, refund ya technical problem ke baare mein hai, to bataiye, main turant madad karunga.",
+                "small_talk": "Main Volt ka support assistant hoon aur madad ke liye yahan hoon. Main orders, products, "
+                              "return aur refund, warranty aur device problems mein madad kar sakta hoon. Bataiye, kya madad karoon?"},
+    "es": {"off_topic": "Estoy aquí para ayudar con los productos y servicios de Volt, así que no puedo ayudar con esa "
+                        "pregunta. ¿Tiene alguna pregunta sobre un pedido, un producto, un reembolso o un problema técnico?",
+           "abusive_redirect": "Estoy aquí para ayudar con los productos y servicios de Volt. Si tiene una pregunta sobre "
+                               "un pedido, un producto, un reembolso o un problema técnico, dígamela y le ayudo enseguida.",
+           "small_talk": "Soy el asistente de soporte de Volt y estoy aquí para ayudar con pedidos, productos, "
+                         "devoluciones y reembolsos, garantía y problemas con dispositivos. ¿En qué le puedo ayudar?"},
+    "fr": {"off_topic": "Je suis là pour vous aider avec les produits et services Volt, je ne peux donc pas répondre à "
+                        "cette question. Avez-vous une question sur une commande, un produit, un remboursement ou un problème technique ?",
+           "abusive_redirect": "Je suis là pour vous aider avec les produits et services Volt. Si vous avez une question "
+                               "sur une commande, un produit, un remboursement ou un problème technique, dites-le-moi et je vous aide tout de suite.",
+           "small_talk": "Je suis l'assistant d'assistance de Volt et je suis là pour vous aider : commandes, produits, "
+                         "retours et remboursements, garantie et problèmes d'appareils. Que puis-je faire pour vous ?"},
+}
+for _lang, _keys in _POLICY.items():
+    T.setdefault(_lang, {}).update(_keys)

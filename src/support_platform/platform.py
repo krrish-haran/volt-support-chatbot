@@ -21,6 +21,8 @@ from .business_calendar import BusinessCalendar
 from .clock import Clock, SimulatedClock
 from .config import PROJECT_ROOT, Config, get_config
 from .db import Database, dumps
+from .catalogue_browse import browse_reply, is_browse
+from .conversation_policy import EXPLICIT_TICKET, classify_turn, continues_ticket
 from .diagnosis import NOT_SOLVED, SOLVED, Diagnoser, issue_summary
 from .entities import extract_entities, strip_contact_sentences
 from .kb.manager import KBUpdateManager
@@ -76,6 +78,19 @@ CONDENSE_PROMPT = (
 log = get_logger("platform")
 FRAMING = re.compile(r"^\s*(please\s+)?(pretend|imagine|suppose|act as if|act like|role-?play)\b[^,.;]{0,40}?\b(and|then|,)\s+", re.I)
 TICKET_REQUEST = r"\b(raise|create|open|file) (a )?(ticket|complaint)|\bcomplaint\b|shikayat|शिकायत|queja|reclamación|réclamation|plainte"
+
+
+# a general-knowledge question form ("what is X", "explain X", "meaning of X", "write a poem") - off-topic when
+# nothing in the knowledge base answers it, even in the middle of a support conversation
+GENERAL_QUESTION = re.compile(r"^\s*(what('s| is| are| was| does)|who (is|was|are)|explain|define|definition|meaning|"
+                              r"tell me (a|an|about)|write|give me (a|an)|how (to|do i) (cook|make|learn|write|solve)|"
+                              r"why (is|are|do|does)|when (did|was|is)|where (is|was) (the )?(capital|country))\b|"
+                              r"\bmeaning of\b", re.I)
+
+
+# a payment *problem* (not a price question): only this kind of payment message counts as a support issue
+PAYMENT_PROBLEM = re.compile(r"\b(paid|charged|debited|deducted|payment (failed|declined|pending|stuck|issue|problem)|"
+                             r"transaction|invoice|refund|overcharged|wrong amount)\b", re.I)
 
 
 class SupportPlatform:
@@ -380,7 +395,8 @@ class SupportPlatform:
                                         notes, principal)
                 meta["referred_to"] = topic["text"]
             if event == "restored" and state.get("restored_summary"):
-                replies.append(t(lang, "session_restored", summary=state["restored_summary"]))
+                # the earlier context is used silently (follow-ups, open issue); it is never dumped into the reply -
+                # no ticket IDs, topics or old messages are shown back to the customer
                 state["restored_summary"] = None
 
             if inj.is_injection:
@@ -427,7 +443,38 @@ class SupportPlatform:
                 if more:
                     ents.products = list(ents.products) + more
                     known["product"] = more[-1]
-            # 4a. symptom diagnosis in progress ("which device?" / "did this fix it?") and feedback on the last fix
+            # 4a. kind of turn: greeting, small talk, abuse and requests for internals never reach retrieval,
+            # escalation or ticketing; a real support problem always does (see conversation_policy.py)
+            turn = classify_turn(clean, analyse(pivot), ents, self._names_a_product(clean))
+            meta["turn_kind"] = turn.kind
+            open_question = (state.get("pending") or {}).get("type") in ("choice", "confirm")
+            if principal.role == "customer" and (turn.kind in ("abusive", "system_probe") or
+                                                 (turn.kind == "small_talk" and not open_question)):
+                # ("ok" / "hmm" while we wait for an answer to our own question is a reply to it, not small talk)
+                if (state.get("pending") or {}).get("type") in ("diagnose", "diagnose_check", "choice", "confirm"):
+                    state["pending"] = None          # the open question is dropped, the issue itself is kept
+                if turn.kind == "system_probe":
+                    meta["guardrails"] = [{"action": "refuse", "category": "system_probe"}]
+                    self.access.audit(principal.id, "guardrail:system_probe", False, "")
+                key = {"abusive": "abusive_redirect", "small_talk": "small_talk", "system_probe": "injection"}[turn.kind]
+                return self._finish(sid, state, text, lang, None, replies + [t(lang, key)], answers, meta, notes,
+                                    principal)
+            new_topic = turn.kind == "greeting" or (turn.kind == "general" and (GENERAL_QUESTION.search(clean)
+                                                                                 or is_browse(clean)))
+            if new_topic and (state.get("pending") or {}).get("type") in ("diagnose", "diagnose_check"):
+                state["pending"] = None          # a new, different question ends the open diagnosis question
+            # 4b. catalogue browsing ("products in the electronics section", "do you have headphones?"): answered
+            # from the catalogue; never creates, updates or attaches to a ticket
+            if principal.role == "customer" and turn.kind in ("general", "support") and is_browse(clean) and \
+                    not (set(i.name for i in analyse(pivot)) - {"other", "product_info", "payment", "greeting"}) and \
+                    not self._names_a_product(clean):
+                br = browse_reply(pivot + " " + clean)
+                meta["turn_kind"] = "catalogue"
+                meta["catalogue"] = {"kind": br["kind"], "products": br["products"]}
+                state["pending"] = None
+                return self._finish(sid, state, text, lang, None, replies + [self._tr(br["text"], lang)], answers,
+                                    meta, notes, principal)
+            # 4c. symptom diagnosis in progress ("which device?" / "did this fix it?") and feedback on the last fix
             diag = self._diagnosis_turn(principal, state, clean, pivot, lang, audience, meta)
             if diag is not None:
                 return self._finish(sid, state, text, lang, None, replies + diag["replies"], diag["answers"], meta,
@@ -573,12 +620,16 @@ class SupportPlatform:
                         self._answer(intent, principal, state, lang, tone, replies, answers, min_ic, audience,
                                      product=prod, heading=t(lang, "for_product", product=product_label(prod, cfg))
                                      if len(forced_products) > 1 else None)
-                elif state.get("active_issue") and intent.name == "other" and self._live_ticket(state):
+                elif state.get("active_issue") and intent.name == "other" and self._live_ticket(state) \
+                        and continues_ticket(clean):
                     # a vague follow-up ("still nothing!") about the open issue: point to the ticket, don't re-ask
                     live = self._live_ticket(state)
                     self.tickets.customer_replied(live["ticket_id"])
                     self.tickets._event(live["ticket_id"], "customer_message", text[:300])
                     replies.append(t(lang, "ticket_updated", ticket=live["ticket_id"]))
+                elif intent.name == "other" and EXPLICIT_TICKET.search(clean):
+                    # "add this to my ticket" with no open ticket for this issue: show the customer's own tickets
+                    replies.append(self._ticket_status_reply(principal, clean, lang))
                 elif not upload and not refused and not risk_list and principal.role == "customer" \
                         and self._diagnosis_start(intent, principal, state, lang, tone, replies, answers, audience):
                     pass   # a described symptom: answered and narrowed down by the diagnosis flow
@@ -642,11 +693,13 @@ class SupportPlatform:
             meta["escalations"] = esc_out["escalations"]
             meta["ticket"] = esc_out.get("ticket")
             if not triggered and state.get("active_issue") and not any(i.name == "thanks" for i in intents) \
+                    and continues_ticket(clean) \
                     and not (answers and all(a["status"] == "answered" for a in answers)):
                 self._touch_active_ticket(state, text)   # customer wrote again about the open issue
 
             # 10. tone: wording only, never the policy content; a carried mood gets a lighter touch
             if tone != "neutral" and principal.role == "customer" and (answers or esc_out["escalations"]) \
+                    and not off_topic and turn.kind in ("support", "general") \
                     and not any(i.name == "thanks" for i in intents):
                 replies.insert(0, t(lang, "tone_carried" if carried else f"tone_{tone}"))
             if not replies:
@@ -1034,6 +1087,9 @@ class SupportPlatform:
                 # not about the store, its products or electronics support ("what is hypothesis testing?"): a clear
                 # guardrail - no "shall I connect you with an agent?", never counted towards a ticket
                 replies.append(t(lang, "off_topic"))
+                answers.append({"request": intent.text, "intent": intent.name, "status": "out_of_scope",
+                                "answer": "", "citations": [], "confidence": 0.0,
+                                "retrieval_score": round(float(getattr(res, "retrieval_score", 0) or 0), 3)})
                 state["_off_topic_turn"] = True
                 return
             else:
@@ -1041,6 +1097,7 @@ class SupportPlatform:
                 state["pending"] = {"type": "confirm", "offer": "agent"}
             state.setdefault("unanswered", []).append(intent.text)
 
+    SUPPORT_INTENTS_ = None   # (kept for reference; see conversation_policy.SUPPORT_INTENTS)
     SUPPORT_INTENTS = {"refund", "payment", "duplicate_payment", "emi", "warranty", "delivery", "technical",
                        "order_status", "account_access", "account_compromise", "safety", "legal", "product_info",
                        "ticket_status", "human_agent"}
@@ -1052,10 +1109,11 @@ class SupportPlatform:
         if intent.name in self.SUPPORT_INTENTS:
             return False
         if state and (state.get("support_topic") or state.get("issue") or state.get("active_issue")
-                      or state.get("last_topic")):
+                      or state.get("last_topic")) and not GENERAL_QUESTION.search(intent.text):
             return False      # a follow-up in a real support conversation ("again the same problem") is in scope
         trace = getattr(res, "trace", {}) or {}
-        if trace.get("products_detected") or trace.get("codes") or getattr(res, "unknown_models", None):
+        # a product named in this question (not one carried over from earlier turns) keeps it in scope
+        if self._names_a_product(intent.text) or trace.get("codes") or getattr(res, "unknown_models", None):
             return False
         words = intent.text.lower()
         if re.search(r"\b(volt|order|store|shop|deliver|refund|return|warrant|product|device|gadget|electronic|"
@@ -1067,7 +1125,9 @@ class SupportPlatform:
     def _genuine_issue(self, state: dict, intents, ents) -> bool:
         """Tickets are for real support problems: a support intent in this conversation, an order ID, a device
         problem being diagnosed, or an open issue - not frustration about an off-topic question."""
-        if any(i.name in self.SUPPORT_INTENTS - {"product_info"} for i in intents):
+        real = [i for i in intents if i.name in self.SUPPORT_INTENTS - {"product_info", "payment"}
+                or (i.name == "payment" and PAYMENT_PROBLEM.search(i.text or ""))]
+        if real:
             state["support_topic"] = True
         if ents.order_ids or state.get("issue") or state.get("active_issue"):
             state["support_topic"] = True

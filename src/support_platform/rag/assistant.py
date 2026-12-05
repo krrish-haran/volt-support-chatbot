@@ -770,7 +770,9 @@ class KnowledgeAssistant:
                 relevant.insert(0, ts)
                 trace["retrieval"]["conflicts_resolved"].append({"kept": ts.chunk.doc_id, "rule": "troubleshooting_for_problem"})
         if not chosen_product and not asked_codes and not selection and not only_docs and not compare \
-                and relevant[0].meta.get("doc_type") != "troubleshooting":
+                and relevant[0].meta.get("doc_type") != "troubleshooting" \
+                and not (prefer_policy and relevant[0].meta.get("doc_type") in ("policy", "faq")):
+            # "I want to return my headphones": the return policy answers it for every model, so no "which one?"
             margin = float(cfg.get("rag.ambiguity_margin", 0.03))
             top = relevant[0].score
             # options come from the same kind of document as the best hit (two protection plans, two fact sheets),

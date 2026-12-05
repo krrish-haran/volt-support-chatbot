@@ -37,7 +37,7 @@ def sign_in(at, who, password="sample2026"):
     at.text_input(key="login_email").input(SAMPLE[who])
     at.text_input(key="login_pw").input(password)
     [b for b in at.button if b.label == "Sign in"][0].click().run()
-    assert not at.exception and "principal" in at.session_state
+    assert not at.exception and "principal" in at.session_state, [e.value for e in at.error]
 
 
 def nav(at):

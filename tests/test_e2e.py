@@ -28,7 +28,7 @@ def test_original_sample_questions_still_answered(platform, customer, question, 
 def test_question_outside_kb_still_says_it_does_not_know(platform, customer):
     # original prompt: 'If the answer is not found in the context, kindly state "I don't know."'
     r = platform.chat(customer, "Who won the cricket world cup?")
-    assert r["answers"][0]["status"] == "no_evidence" and "Sources:" not in r["reply"]
+    assert r["answers"][0]["status"] in ("no_evidence", "out_of_scope") and "Sources:" not in r["reply"]
     r = platform.chat(customer, "Do you sell refrigerators?")
     assert r["answers"][0]["status"] == "not_in_catalog" and "refrigerators" in r["reply"]
     r = platform.chat(customer, "What is the price of the iPhone 15 Pro?")

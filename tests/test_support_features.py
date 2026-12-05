@@ -302,8 +302,9 @@ def test_model_failures_fall_back_to_the_checked_quote_never_crash(platform, cus
 def test_off_topic_questions_get_a_clear_guardrail_and_never_a_ticket(platform, customer, question):
     for _ in range(3):                                   # asking again (even annoyed) never turns into a ticket
         r = platform.chat(customer, question + "?? answer me!!")
-        assert "Volt Support's assistant for consumer electronics" in r["reply"]
+        assert "I'm here to help with Volt products and services" in r["reply"]
         assert "can't help with that" in r["reply"] and "connect you" not in r["reply"]
+        assert "sorry" not in r["reply"].lower()
         assert not r.get("ticket")
     assert not platform.db.query("SELECT ticket_id FROM tickets")
 

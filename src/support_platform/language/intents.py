@@ -12,7 +12,7 @@ INTENTS: dict[str, str] = {
     "legal": r"\blawyer|legal action|legal notice|consumer court|\bsue\b|lawsuit|abogado|avocat",
     "duplicate_payment": r"\b(charged|debited|deducted|paid)\b.{0,20}\btwice\b|\btwice\b.{0,20}\b(charged|debited|deducted|paid)\b|\bdouble (charge|payment)|duplicate (charge|payment)",
     "human_agent": r"\bhuman agent\b|\b(talk|speak) to (a )?(human|person|agent|someone)|real person|customer care executive",
-    "refund": r"\brefund|money back|\breturn(s|ed|ing)?\b|cancel(lation)? .*order",
+    "refund": r"\brefund|money back|(?<!\bin )\breturn(s|ed|ing)?\b(?! the favou?r)|cancel(lation)? .*order",
     "emi": r"\bemi\b|installment|instalment",
     "payment": r"\bpayment|\bpaid\b|\bcharged\b|invoice|gst|price|fee|cost|discount|coupon|cash on delivery|\bcod\b|\bupi\b",
     "warranty": r"\bwarrant|guarantee|volt care|care\+|\brepair|replacement|service cent(er|re)|serial number",

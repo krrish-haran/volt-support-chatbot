@@ -168,7 +168,8 @@ def test_return_within_24h_restores_summary(platform, customer, clock):
     clock.advance(hours=5)
     r2 = platform.chat(customer, "Hi again")
     assert r2["session_id"] != r["session_id"] and r2["session_event"] == "restored"
-    assert "Welcome back" in r2["reply"] and "VLT-2026-77777" in r2["reply"]
+    # the earlier context is kept silently (privacy: no history, topics or IDs are dumped into the reply)
+    assert "Last time" not in r2["reply"] and "TKT-" not in r2["reply"]
     assert platform.sessions.get(r2["session_id"])["state"]["entities"]["order_id"] == "VLT-2026-77777"
 
 
